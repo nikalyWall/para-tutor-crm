@@ -1,0 +1,370 @@
+import test, { before, after } from "node:test";
+import assert from "node:assert/strict";
+import { randomUUID, createHmac } from "node:crypto";
+import { DateTime } from "luxon";
+import { defaults, cents, cost, ledger } from "../lib/shared";
+import { miniId, update, connect } from "../lib/bot";
+import { tx, pool, sim, env } from "../lib/db";
+import { person, slots, free } from "../lib/schedule";
+import { createLesson, apply, execute, invite } from "../lib/actions";
+import { deliver, quiet } from "../lib/notices";
+let a: string, m: string, i: string, lesson: string;
+const time = (iso: string) =>
+  DateTime.fromISO("2027-01-" + iso, { zone: "Europe/Moscow" }).toUTC();
+const resetClock = (iso: string) =>
+  tx(async (d) => {
+    await d.rows(
+      "insert into demo_clock values(1,$1) on conflict(id) do update set stamp=$1",
+      [time(iso).toISO()],
+    );
+  });
+before(async () => {
+  assert(sim && env.CRM_TEST === "1", "Use npm test with isolated test schema");
+  await resetClock("11T08:00");
+  [a, m, i] = await tx(async (d) => {
+    const arr = [];
+    for (const name of ["anna", "max", "ilya"])
+      arr.push(
+        (
+          await d.one("select id from people where contact=$1", [
+            name + "@urok.test",
+          ])
+        ).id,
+      );
+    return arr;
+  });
+});
+after(async () => pool.end());
+test("Копейки, десятичная запятая, округление 0,5 вверх", () => {
+  assert.equal(cents("1,01"), 101);
+  assert.equal(cents("10.345"), 0);
+  assert.equal(cost(120000, 45), 90000);
+  assert.equal(cost(101, 30), 51);
+});
+test("Подпись и срок действия Mini App", () => {
+  function sign(at: number) {
+    const payload = "auth_date=" + at + '\nuser={"id":123}';
+    const key = createHmac("sha256", "WebAppData").update("bot").digest();
+    return new URLSearchParams({
+      user: '{"id":123}',
+      auth_date: String(at),
+      hash: createHmac("sha256", key).update(payload).digest("hex"),
+    }).toString();
+  }
+  const raw = sign(Math.floor(Date.now() / 1000));
+  assert.equal(miniId(raw, "bot"), "123");
+  assert.throws(() => miniId(raw, "another"));
+  assert.throws(() => miniId(sign(10), "bot"));
+});
+test("Тихие часы и часовой пояс пользователя", () => {
+  assert.equal(
+    +quiet(time("11T23:30"), defaults, "Europe/Moscow"),
+    +time("12T08:00"),
+  );
+  assert.equal(
+    +quiet(time("11T12:30"), defaults, "Europe/Moscow"),
+    +time("11T12:30"),
+  );
+});
+test("Две конкурентные заявки на пересекающиеся интервалы, победитель только один", async () => {
+  const race = await Promise.allSettled(
+    ["12T14:00", "12T14:30"].map((s) =>
+      tx((d) =>
+        apply(d, {
+          teacher: a,
+          name: "Гость",
+          contact: "nobody@example.test",
+          agree: true,
+          start: time(s).toISO(),
+        }),
+      ),
+    ),
+  );
+  assert.equal(race.filter((r) => r.status === "fulfilled").length, 1);
+  assert.equal(race.find((r) => r.status === "rejected")?.reason.code, 409);
+  await tx(async (d) => {
+    const items = await d.rows("select * from lessons where status='request'");
+    assert.equal(items.length, 1);
+    assert.equal(+items[0].expires - +d.now, 1800000);
+    await assert.rejects(free(d, await person(d, a), time("12T14:00"), 90));
+  });
+});
+test("База не позволяет обойти проверку пересечения прямой вставкой", async () => {
+  await assert.rejects(
+    tx((d) =>
+      d.rows(`insert into lessons(teacher,student,subject,place,begins,ends,minutes,rate,status)
+ select teacher,student,subject,place,begins,ends+interval '30 min',90,rate,'planned' from lessons limit 1`),
+    ),
+    { code: 409 },
+  );
+});
+test("Резерв истекает, запись остаётся в истории", async () => {
+  await resetClock("11T08:30");
+  await tx(async (d) => {
+    assert.equal((await d.one("select status from lessons")).status, "expired");
+    await free(d, await person(d, a), time("12T14:00"), 90);
+  });
+});
+test("Серия проверяется целиком до вставки, включая конфликты", async () => {
+  await tx(async (d) => {
+    lesson = await createLesson(
+      d,
+      await person(d, a),
+      m,
+      time("13T16:00"),
+      false,
+    );
+  });
+  await assert.rejects(
+    tx(async (d) =>
+      execute(d, await person(d, a), {
+        action: "create",
+        start: time("13T16:30").toISO(),
+        student: m,
+        minutes: 45,
+        count: 3,
+      }),
+    ),
+    { code: 409 },
+  );
+  await tx(async (d) => {
+    assert.equal(
+      (await d.rows("select id from lessons where status='planned'")).length,
+      1,
+    );
+  });
+});
+test("Прямой доступ authenticated с чужим UUID ограничен RLS", async () => {
+  for (const id of [a, m, i])
+    await tx(async (d) => {
+      await d.rows("select set_config('request.jwt.claim.sub',$1,true)", [id]);
+      await d.rows("set local role authenticated");
+      assert.equal(
+        (await d.rows("select id from lessons where id=$1", [lesson])).length,
+        id === i ? 0 : 1,
+      );
+      assert.equal(
+        (await d.rows("select notes from roster where teacher=$1", [a])).length,
+        id === a ? 1 : 0,
+      );
+    });
+  await assert.rejects(
+    tx(async (d) => {
+      await d.rows("set local role authenticated");
+      await d.rows("update lessons set rate=1");
+    }),
+    { code: "42501" },
+  );
+});
+test("Ученик и второй преподаватель не могут принимать решения за Анну", async () => {
+  for (const id of [m, i])
+    await assert.rejects(
+      tx(async (d) =>
+        execute(d, await person(d, id), {
+          action: "done",
+          id: lesson,
+          version: 1,
+        }),
+      ),
+      { code: 403 },
+    );
+  await assert.rejects(
+    tx(async (d) =>
+      execute(d, await person(d, m), {
+        action: "pay",
+        student: m,
+        amount: "1",
+      }),
+    ),
+    { code: 403 },
+  );
+});
+test("Дубли Telegram update, один ответ, перенос, две новые даты напоминания", async () => {
+  const u = {
+    update_id: 100,
+    callback_query: {
+      data: "yes:" + lesson + ":1",
+      from: { id: "demo-" + m },
+      message: { chat: { type: "private", id: "demo-" + m } },
+    },
+  };
+  await tx(async (d) => {
+    await update(d, u);
+    await update(d, u);
+    assert.equal(
+      (await d.rows("select * from notices where kind='yes'")).length,
+      1,
+    );
+    assert.equal(
+      (await d.one("select reply from lessons where id=$1", [lesson])).reply,
+      "yes",
+    );
+    await execute(d, await person(d, a), {
+      action: "propose",
+      id: lesson,
+      version: 1,
+      start: time("14T17:00").toISO(),
+    });
+    const old = await d.one("select * from lessons where id=$1", [lesson]);
+    assert.equal(+old.begins, +time("13T16:00"));
+    await execute(d, await person(d, m), {
+      action: "move",
+      id: lesson,
+      version: old.version,
+    });
+    const pending = await d.rows(
+      "select * from notices where lesson=$1 and delivery='pending' and kind like 'before%' order by due",
+      [lesson],
+    );
+    assert.deepEqual(
+      pending.map((n) => +n.due),
+      [+time("13T17:00"), +time("14T16:30")],
+    );
+  });
+});
+test("Очередь повторяемая, нет факта без отметки", async () => {
+  await resetClock("14T18:10");
+  await tx(async (d) => {
+    await deliver(d);
+    assert.equal(await deliver(d), 0);
+    const l = await d.one("select * from lessons where id=$1", [lesson]);
+    assert.equal(l.fact, 0);
+    assert.equal(l.cost, 0);
+    await execute(d, await person(d, a), {
+      id: lesson,
+      version: l.version,
+      action: "done",
+      fact: 45,
+    });
+    assert.equal(
+      (await d.one("select cost from lessons where id=$1", [lesson])).cost,
+      90000,
+    );
+  });
+});
+test("Оплата не дублируется, коррекция с причиной даёт аванс", async () => {
+  await tx(async (d) => {
+    const user = await person(d, a),
+      pay = {
+        action: "pay",
+        student: m,
+        key: randomUUID(),
+        amount: "900",
+        paid: "2027-01-14",
+      };
+    await execute(d, user, pay);
+    await execute(d, user, pay);
+    const cmd = {
+      id: lesson,
+      version: (
+        await d.one("select version from lessons where id=$1", [lesson])
+      ).version,
+      action: "correct",
+      fact: 30,
+    };
+    await assert.rejects(execute(d, user, cmd));
+    await execute(d, user, { ...cmd, reason: "Сократили занятие" });
+    const p = await d.rows("select * from payments"),
+      rows = await d.rows("select * from lessons where id=$1", [lesson]);
+    assert.equal(p.length, 1);
+    assert.equal(
+      ledger(JSON.parse(JSON.stringify(rows)), p)[0].balance,
+      -30000,
+    );
+    assert.equal((await d.rows("select * from changes")).length, 2);
+  });
+});
+test("Отказ ученика освобождает время и снимает напоминания", async () => {
+  await tx(async (d) => {
+    const t = await person(d, a),
+      id = await createLesson(d, t, m, time("16T11:00"), false);
+    await execute(d, await person(d, m), { action: "cancel", id, version: 1 });
+    await free(d, t, time("16T11:00"), 60);
+    assert.equal(
+      (
+        await d.rows(
+          "select 1 from notices where lesson=$1 and delivery='pending' and kind like 'before%' ",
+          [id],
+        )
+      ).length,
+      0,
+    );
+  });
+});
+test("Одноразовая привязка без настоящего чата", async () => {
+  await tx(async (d) => {
+    await execute(d, await person(d, m), { action: "unlink" });
+    const code = (await invite(d, m)).link.split("#")[1];
+    assert.equal(await connect(d, code), m);
+    await assert.rejects(connect(d, code));
+  });
+});
+test("Повторяющиеся уроки и независимый перенос одной даты", async () => {
+  await tx(async (d) => {
+    const u = await person(d, a),
+      start = time("17T16:00").toISO();
+    const { ids } = (await execute(d, u, {
+      action: "create",
+      student: m,
+      minutes: 60,
+      start,
+      count: 3,
+    })) as { ids: string[] };
+    const read = () =>
+      d.rows("select * from lessons where id=any($1) order by begins", [ids]);
+    const before = await read();
+    assert.equal(before.length, 3);
+    assert.equal(new Set(before.map((l) => l.series)).size, 1);
+    await execute(d, u, {
+      action: "propose",
+      id: ids[1],
+      version: 1,
+      start: time("24T18:00").toISO(),
+    });
+    await execute(d, await person(d, m), {
+      action: "move",
+      id: ids[1],
+      version: 2,
+    });
+    assert.deepEqual(
+      (await read()).map((l) => +l.begins),
+      [+before[0].begins, +time("24T18:00"), +before[2].begins],
+    );
+  });
+});
+test("Домашнее задание, свободные слоты и индивидуальная цена при отключённом Telegram", async () => {
+  await tx(async (d) => {
+    const u = await person(d, a);
+    await execute(d, await person(d, m), { action: "unlink" });
+    await execute(d, u, {
+      action: "card",
+      student: m,
+      notes: "Закрыто",
+      homework: "Страница 7",
+      price: "985,50",
+    });
+    const id = await createLesson(d, u, m, time("15T10:00"), false);
+    assert.equal(
+      (await d.one("select rate from lessons where id=$1", [id])).rate,
+      98550,
+    );
+    assert.equal(
+      (
+        await d.one(
+          "select delivery from notices where lesson=$1 and kind='invite'",
+          [id],
+        )
+      ).delivery,
+      "unlinked",
+    );
+    const available = await slots(d, u);
+    assert(
+      !available.some(
+        (x) =>
+          Date.parse(x.start) === +time("15T10:30") ||
+          Date.parse(x.start) === +time("15T13:00"),
+      ),
+    );
+    assert(available.some((x) => Date.parse(x.start) === +time("15T11:00")));
+  });
+});

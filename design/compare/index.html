@@ -1,0 +1,46 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#eff2f7"><title>Пара — два варианта экрана «Сегодня»</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233055df'/%3E%3Cpath d='M4 13L28 5 21 27 13 19 24 9 10 16Z' fill='white'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#141f36;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;background:#eff2f7}header,nav,.row,.tools,.meta,footer,button{display:flex;align-items:center}header,footer,.meta{justify-content:space-between}header{padding:14px 3.5vw;gap:14px;background:white;border-bottom:1px solid #dfe4ee}.row{gap:10px;font-weight:720;font-size:23px;letter-spacing:-.05em}.row span{border-left:1px solid #dce1ed;padding-left:16px;margin-left:6px;letter-spacing:0;font-size:14px;font-weight:560;color:#61718b}nav{background:#edf1f8;padding:4px;border-radius:12px;gap:3px}button{background:none;border:none;color:#53617a;cursor:pointer;min-height:37px;padding:8px 14px;justify-content:center;gap:6px;border-radius:9px;white-space:nowrap;font-size:14px;font-family:inherit;font-weight:600}button:hover{background:#e2e8f4}button[aria-pressed=true]{background:white;color:#284cd6;box-shadow:0 2px 6px #1934561a}button:focus-visible{outline:3px solid #4065ec}main{max-width:2200px;margin:auto;padding:26px 3.5vw 18px}.meta{margin-bottom:20px;gap:24px}h1{font-size:clamp(23px,2.1vw,36px);letter-spacing:-.04em;margin:0 0 5px}p,footer{margin:0;color:#5e6f87}footer{font-size:13px;margin-top:18px;gap:12px}.tools{gap:5px}.tools button{background:white;border:1px solid #dce3f0}.tools button:hover{background:#f9fbff}.tools button:first-child,.tools button:last-child{font-size:20px;padding:4px;width:40px}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.gallery.solo{grid-template-columns:minmax(0,1fr);max-width:1530px;margin:auto}.card{min-width:0}.caption{font-size:16px;margin-bottom:12px;font-weight:700;letter-spacing:-.015em;display:flex;align-items:center;justify-content:space-between}.caption button{padding:4px 0;color:#3155d8}.caption button:hover{background:transparent;text-decoration:underline}.win{overflow:auto;max-height:calc(100dvh - 185px);border:1px solid #d4ddea;background:white;border-radius:14px;box-shadow:0 6px 25px #28396c0d;overscroll-behavior:contain}.board{position:relative;overflow:hidden}.board iframe{height:990px;width:1440px;display:block;border:none;transform-origin:top left;pointer-events:none}.solo .caption{display:none}.solo .win{max-height:calc(100dvh - 193px)}[hidden]{display:none!important}.solo{width:100%}
+@media(max-width:980px){header{flex-wrap:wrap}nav{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}.gallery{grid-template-columns:minmax(0,1fr)}.meta{align-items:flex-start;flex-wrap:wrap;gap:14px}.caption{margin-bottom:6px}.row span{font-size:13px}main{padding-top:17px}p{font-size:14px}.win,.solo .win{max-height:70dvh}footer{flex-wrap:wrap}button{min-height:40px}nav button{padding:6px 4px;font-size:12px}.tools{width:100%;justify-content:flex-end}.tools button{flex:1}.tools button:first-child,.tools button:last-child{flex:.45}}
+</style></head>
+<body><header><div class="row"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#3055df"/><path d="M4 13L28 5 21 27 13 19 24 9 10 16Z" fill="white"/></svg>Пара<span>Кабинет преподавателя</span></div>
+<nav aria-label="Режим просмотра"><button data-tab="compare">Сравнить</button><button data-tab="a">Вариант А</button><button data-tab="b">Вариант Б</button><button data-tab="current">Сейчас</button></nav></header>
+<main><div class="meta"><div><h1></h1><p id="desc"></p></div><div class="tools"><button id="minus" aria-label="Уменьшить">−</button><button id="fit">Вписать</button><button id="percent" title="Оригинальный размер">100%</button><button id="plus" aria-label="Увеличить">+</button></div></div>
+<section class="gallery" aria-label="Макеты"></section>
+<footer><span>Макеты с учебными данными. Кнопки внутри экранов показаны для сравнения.</span><span>1440 × 990</span></footer></main>
+<script>
+const texts={compare:['Два взгляда на «Сегодня»','Выберите вариант, чтобы рассмотреть его крупнее.'],a:['А · День по часам','Весь день на одной шкале. Оранжевая линия показывает, сколько времени осталось до урока.'],b:['Б · Сначала отметка','Преподаватель сразу видит, по какому уроку нужно подтвердить время.'],current:['Сегодня · Текущая версия','Так выглядит экран преподавателя в локальной CRM.']}
+const $=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)]
+let zoom=0,mode='compare'
+for(const k of ['a','b','current']){
+ const el=document.createElement('article')
+ el.className='card';el.id='board-'+k
+ el.innerHTML='<div class="caption">'+texts[k][0]+'<button data-tab="'+k+'">Открыть ↗</button></div><div class="win"><div class="board"><iframe title="'+texts[k][0]+'" src="'+k+'.html" tabindex="-1"></iframe></div></div>'
+ $('.gallery').append(el)
+}
+function resize(){
+ all('.card:not([hidden]) .win').forEach(el=>{
+ const fit=el.clientWidth/1440
+ const z=zoom||Math.min(fit,(innerWidth>980&&mode!=='compare')?(innerHeight-200)/990:fit)
+ const frame=el.querySelector('iframe'), box=frame.parentElement
+ frame.style.transform='scale('+Math.max(.15,z)+')'
+ box.style.width=Math.floor(1440*z)+'px';box.style.height=Math.floor(990*z)+'px';box.style.margin='auto'
+ $('#percent').textContent=Math.round(z*100)+'%';$('#fit').setAttribute('aria-pressed',String(!zoom))
+ })
+}
+function draw(){
+ mode=Object.hasOwn(texts,location.hash.slice(1))?location.hash.slice(1):'compare';zoom=innerWidth<700&&mode!=='compare'?.60:0
+ $('h1').textContent=texts[mode][0];$('#desc').textContent=texts[mode][1]
+ $('.gallery').classList.toggle('solo',mode!=='compare')
+ all('nav button').forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.tab)))
+ all('.card').forEach(c=>{c.hidden=mode==='compare'?c.id==='board-current':c.id!=='board-'+mode;const w=c.querySelector('.win');w.scrollTo(0,0)})
+ resize();window.scrollTo(0,0)
+}
+all('[data-tab]').forEach(b=>b.onclick=()=>location.hash=b.dataset.tab)
+function change(n){zoom=Math.min(1.7,Math.max(.2,(zoom||parseInt($('#percent').textContent)/100)+n));resize()}
+$('#plus').onclick=()=>change(.2);$('#minus').onclick=()=>change(-.2);$('#fit').onclick=()=>{zoom=0;resize()};$('#percent').onclick=()=>{zoom=1;resize()}
+addEventListener('hashchange',draw);addEventListener('resize',resize);draw()
+</script></body></html>
