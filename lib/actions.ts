@@ -1,6 +1,6 @@
 import { DateTime, IANAZone } from "luxon";
 import { randomUUID } from "node:crypto";
-import { DB, ok, num, str, Problem, demo, sim, env } from "./db";
+import { DB, ok, num, str, Problem, demo, sim, env, trial } from "./db";
 import { free, person, lessonQuery } from "./schedule";
 import { Person, Profile, cents, Prefs } from "./shared";
 import { signal, reminders, notice } from "./notices";
@@ -408,6 +408,13 @@ export async function execute(d: DB, me: Person, x: Input) {
       return {};
     }
     case "unlink":
+      if (!d.space && !trial) {
+        await d.rows("delete from window_alerts where student=$1", [me.id]);
+        await d.rows(
+          "update notices set delivery='stale' where recipient=$1 and kind like 'window:%' and delivery='pending'",
+          [me.id],
+        );
+      }
       await d.rows("update people set chat=null where id=$1", [me.id]);
       await d.rows("delete from tokens where person=$1 and purpose='bind'", [
         me.id,

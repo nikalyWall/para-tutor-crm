@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { randomUUID, createHmac } from "node:crypto";
 import { DateTime } from "luxon";
 import { defaults, cents, cost, ledger } from "../lib/shared";
-import { miniId, update, connect } from "../lib/bot";
+import { bot, miniId, update, connect } from "../lib/bot";
 import { tx, pool, sim, env } from "../lib/db";
 import { person, slots, free } from "../lib/schedule";
 import { createLesson, apply, execute, invite } from "../lib/actions";
@@ -366,5 +366,204 @@ test("Домашнее задание, свободные слоты и инди
       ),
     );
     assert(available.some((x) => Date.parse(x.start) === +time("15T11:00")));
+  });
+});
+
+import { scanWindows } from "../lib/windows";
+let followers: string[] = [];
+test("Окна Telegram: только выбранный репетитор, без старых окон и повторов", async () => {
+  await resetClock("16T09:00");
+  await tx(async (d) => {
+    for (const chat of ["701", "702", "703"]) {
+      const { id } = await d.one(
+        "insert into people(name,role,chat) values('Тест','student',$1) returning id",
+        [chat],
+      );
+      followers.push(id);
+      await d.rows(
+        "insert into roster(teacher,student,price) values($1,$2,95000)",
+        [a, id],
+      );
+      if (chat !== "703") {
+        const s = await person(d, id);
+        await bot(d, s, "windows");
+        await bot(d, s, "watch:" + a);
+        await bot(d, s, "watch:" + a);
+        await assert.rejects(bot(d, s, "watch:" + i));
+      }
+    }
+    await scanWindows(d);
+    assert.equal(
+      (await d.rows("select * from notices where kind like 'window:%'")).length,
+      0,
+    );
+    const t = await person(d, a);
+    const id = await createLesson(d, t, followers[2], time("17T11:00"), false);
+    await execute(d, t, { action: "cancel", id, version: 1 });
+    await scanWindows(d);
+    await scanWindows(d);
+    await deliver(d);
+    const rows = await d.rows(
+      "select * from notices where kind like 'window:%'",
+    );
+    assert.equal(rows.length, 2);
+    for (const n of rows) {
+      assert.equal(n.delivery, "mock");
+      assert.match(n.body, /950/);
+      assert(followers.slice(0, 2).includes(n.recipient));
+      assert(n.buttons.every((b: any) => Buffer.byteLength(b.key) <= 64));
+      const btn = n.buttons.find((b: any) => b.label.includes("11:00"));
+      assert(btn);
+      await bot(d, await person(d, n.recipient), btn.key);
+    }
+  });
+});
+test("Один резерв двум подписчикам не выдаётся, преподаватель подтверждает в боте", async () => {
+  const start = time("17T11:00");
+  await Promise.all(
+    followers.slice(0, 2).map((id) =>
+      tx(async (d) => {
+        const n = await d.one(
+          "select buttons from notices where recipient=$1 and body like '%Резерв на 30 минут.%' and kind='menu'",
+          [id],
+        );
+        assert(n);
+        await bot(d, await person(d, id), n.buttons[0].key);
+      }),
+    ),
+  );
+  await tx(async (d) => {
+    const rows = await d.rows(
+      "select * from lessons where teacher=$1 and begins=$2 and status='request'",
+      [a, start.toISO()],
+    );
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].rate, 95000);
+    assert.equal(+rows[0].expires - +d.now, 1800000);
+    assert(
+      await d.one(
+        "select id from notices where body like 'Это время уже занято%' and recipient=any($1::uuid[])",
+        [followers],
+      ),
+    );
+    const n = await d.one(
+      "select buttons from notices where lesson=$1 and recipient=$2 and kind='request'",
+      [rows[0].id, a],
+    );
+    await bot(d, await person(d, a), n.buttons[0].key);
+    assert.equal(
+      (await d.one("select status from lessons where id=$1", [rows[0].id]))
+        .status,
+      "planned",
+    );
+  });
+});
+test("Окна: тихие часы, отписка, устаревшие кнопки и отключение Telegram", async () => {
+  await resetClock("16T23:00");
+  await tx(async (d) => {
+    const t = await person(d, a);
+    const id = await createLesson(d, t, followers[2], time("17T18:00"), false);
+    await execute(d, t, { action: "cancel", id, version: 1 });
+    await scanWindows(d);
+    await deliver(d);
+    const rows = await d.rows(
+      "select due from notices where delivery='pending' and kind like 'window:%'",
+    );
+    assert.equal(rows.length, 2);
+    assert.equal(+rows[0].due, +time("17T08:00"));
+    await bot(d, await person(d, followers[0]), "unwatch:" + a);
+    await createLesson(d, t, followers[2], time("17T18:00"), false);
+  });
+  await resetClock("17T08:01");
+  await tx(async (d) => {
+    await deliver(d);
+    assert.equal(
+      (
+        await d.rows(
+          "select id from notices where kind like 'window:%' and delivery='stale'",
+        )
+      ).length,
+      2,
+    );
+    await execute(d, await person(d, followers[1]), { action: "unlink" });
+    assert.equal((await d.rows("select * from window_alerts")).length, 0);
+  });
+});
+test("Telegram: повтор команды, новая цена, конец резерва и /stop", async () => {
+  await resetClock("18T09:00");
+  const who = followers[0];
+  await tx(async (d) => {
+    const me = await person(d, who);
+    const message = (text: string, update_id: number) => ({
+      message: { chat: { type: "private", id: 701 }, from: { id: 701 }, text },
+      update_id,
+    });
+    await update(d, message("/windows", 4101));
+    const click = {
+      update_id: 4102,
+      callback_query: {
+        data: "watch:" + a,
+        from: { id: 701 },
+        message: { chat: { type: "private", id: 701 } },
+      },
+    };
+    await update(d, click);
+    await update(d, click);
+    assert.equal(
+      (await d.rows("select * from window_alerts where student=$1", [who]))
+        .length,
+      1,
+    );
+    const start = time("18T16:00");
+    await bot(d, me, "slot:" + a + ":" + start.toSeconds());
+    const quote = await d.one(
+      "select buttons from notices where recipient=$1 and due=$2 and body like '%Урок подтвердит%'",
+      [who, d.now.toISO()],
+    );
+    const key = quote.buttons[0].key;
+    assert(Buffer.byteLength(key) <= 64);
+    await d.rows(
+      "update roster set price=130000 where teacher=$1 and student=$2",
+      [a, who],
+    );
+    await bot(d, me, key);
+    assert(
+      await d.one(
+        "select 1 from notices where recipient=$1 and body like 'Условия изменились%' ",
+        [who],
+      ),
+    );
+    assert(
+      !(await d.one("select 1 from lessons where teacher=$1 and begins=$2", [
+        a,
+        start.toISO(),
+      ])),
+    );
+    await apply(
+      d,
+      { teacher: a, start: start.toISO() },
+      await person(d, followers[2]),
+    );
+  });
+  await resetClock("18T09:31");
+  await tx(async (d) => {
+    await scanWindows(d);
+    await deliver(d);
+    const notification = await d.one(
+      "select body from notices where recipient=$1 and kind like 'window:%' and due=$2 and delivery='mock'",
+      [who, d.now.toISO()],
+    );
+    assert(notification);
+    await update(d, {
+      update_id: 4103,
+      message: {
+        chat: { type: "private", id: 701 },
+        from: { id: 701 },
+        text: "/stop",
+      },
+    });
+    assert(
+      !(await d.one("select 1 from window_alerts where student=$1", [who])),
+    );
   });
 });

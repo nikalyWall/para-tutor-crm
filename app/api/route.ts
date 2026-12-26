@@ -27,6 +27,7 @@ import {
   brandFields,
 } from "../../lib/samples";
 import { slots, person, lessons } from "../../lib/schedule";
+import { scanWindows } from "../../lib/windows";
 import { bot, connect, miniId, update } from "../../lib/bot";
 import { deliver, telegram } from "../../lib/notices";
 export const dynamic = "force-dynamic";
@@ -226,6 +227,7 @@ async function call(
         "menu",
         "next",
         "book",
+        "windows",
         "progress",
         "today",
         "requests",
@@ -260,6 +262,7 @@ async function call(
       key,
       result,
     ]);
+  if (sim && !d.space && x.action !== "bot") await scanWindows(d);
   await deliver(d);
   return result;
 }
@@ -399,6 +402,7 @@ async function worker(req: NextRequest) {
       env.CRON_SECRET ? "Bearer " + env.CRON_SECRET : undefined,
     ),
   );
+  await tx(scanWindows);
   let count = 0;
   for (let i = 0; i < 30; i++) {
     const n = await tx((d) => deliver(d, true));

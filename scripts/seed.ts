@@ -28,6 +28,13 @@ async function main() {
     !(await pool.query("select to_regclass('public.people') ok")).rows[0].ok
   )
     await pool.query(sql);
+  if (testing)
+    await pool.query(
+      readFileSync(
+        "supabase/migrations/20261226030000_window_alerts.sql",
+        "utf8",
+      ).replaceAll("public.", "crm_test."),
+    );
   const admin = createClient(
     env.SUPABASE_URL!,
     env.SUPABASE_SERVICE_ROLE_KEY!,

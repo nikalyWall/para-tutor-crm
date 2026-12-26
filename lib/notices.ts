@@ -1,5 +1,6 @@
 import { DateTime } from "luxon";
-import { DB, sim, env, ok } from "./db";
+import { validWindow } from "./windows";
+import { DB, sim, env, ok, trial } from "./db";
 import { Button, defaults, money, cost, Prefs } from "./shared";
 import { lessonQuery, person } from "./schedule";
 export const btn = (label: string, key: string): Button => ({ label, key });
@@ -111,6 +112,16 @@ export async function reminders(d: DB, l: any) {
 }
 export async function signal(d: DB, id: string, kind: string, actor?: string) {
   const l = await d.one(lessonQuery + " where l.id=$1", [id]);
+  if (!d.space && !trial && ["request", "planned"].includes(l.status)) {
+    // Even a booking cancelled between worker ticks must create a new opening.
+    await d.rows(
+      `update window_alerts w set available=array(
+      select x from unnest(w.available) as x where x::timestamptz >= $3 or
+      x::timestamptz + ((p.info->>'minutes')::int * interval '1 minute') <= $2
+    ) from people p where w.teacher=$1 and p.id=w.teacher`,
+      [l.teacher, l.begins, l.ends],
+    );
+  }
   const t = await person(d, l.teacher),
     s = await person(d, l.student);
   const stamp = (p: any, date = l.begins) =>
@@ -230,16 +241,35 @@ export async function telegram(method: string, data: object) {
 }
 export async function deliver(d: DB, real = false) {
   if (!sim && (!real || !env.BOT_TOKEN)) return 0;
+  return deliverBatch(d, sim ? undefined : telegram);
+}
+export type OutgoingNotice = {
+  chat_id: string;
+  text: string;
+  reply_markup: {
+    inline_keyboard: {
+      text: string;
+      callback_data?: string;
+      web_app?: { url: string };
+    }[][];
+  };
+};
+export async function deliverBatch(
+  d: DB,
+  send?: (method: "sendMessage", message: OutgoingNotice) => Promise<void>,
+) {
   const rows = await d.rows(
     `select n.*,p.chat,p.zone,p.prefs,l.status,l.begins,l.version actual from notices n join people p on p.id=n.recipient left join lessons l on l.id=n.lesson
  where n.delivery='pending' and n.due<=$1 order by n.due,n.id limit $2 for update of n skip locked`,
-    [d.now.toISO(), sim ? 200 : 1],
+    [d.now.toISO(), send ? 1 : 200],
   );
   for (const n of rows) {
     const prefs = { ...defaults, ...n.prefs };
     const reminder = n.kind === "mark" || n.kind.startsWith("before");
-    let result = sim ? "mock" : "sent";
-    if (n.lesson && n.actual !== n.version) result = "stale";
+    let result = send ? "sent" : "mock";
+    if (n.kind.startsWith("window:") && !(await validWindow(d, n)))
+      result = "stale";
+    else if (n.lesson && n.actual !== n.version) result = "stale";
     else if (
       reminder &&
       (!prefs.remind ||
@@ -253,9 +283,9 @@ export async function deliver(d: DB, real = false) {
       (n.kind === "invite" && n.status !== "planned")
     )
       result = "stale";
-    else if (!sim) {
+    else if (send) {
       try {
-        await telegram("sendMessage", {
+        await send("sendMessage", {
           chat_id: n.chat,
           text: n.body,
           reply_markup: {

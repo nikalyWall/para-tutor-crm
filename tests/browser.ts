@@ -231,11 +231,37 @@ async function test() {
     assert(!(await state(m)).cards.some((c) => c.notes));
     console.log("6. Смена тарифа, запреты для ученика и другого учителя — OK");
     await btn(a, "Открыть урок").click();
+    await tab(m, "Telegram");
+    await btn(m, "Свободные окна").click();
+    await m
+      .getByRole("button", { name: /Подписаться · Анна Белова/ })
+      .first()
+      .click();
+    await m
+      .getByText(/Подписка включена/)
+      .first()
+      .waitFor();
     await btn(a, "Отменить").click();
     await btn(a, "Да, отменить").click();
     await a.locator("dialog").waitFor({ state: "hidden" });
     await m.reload();
     await tab(m, "Telegram");
+    const opening = m
+      .locator(".bubble")
+      .filter({ hasText: "Появилось свободное время!" })
+      .first();
+    await opening.waitFor();
+    await opening
+      .getByRole("button", { name: /Записаться ·/ })
+      .first()
+      .click();
+    await m
+      .getByText(/Урок подтвердит репетитор/)
+      .first()
+      .waitFor();
+    await opening.getByRole("button", { name: "Отписаться" }).click();
+    await m.getByText(/Уведомления об окнах отключены/).waitFor();
+    console.log("Подписка, окно после отмены и отписка — OK");
     await btn(m, "Быстрая запись").click();
     await m
       .locator(".bubble")

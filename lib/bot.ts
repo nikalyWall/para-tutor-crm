@@ -1,9 +1,10 @@
 import { createHmac } from "node:crypto";
 import { DateTime } from "luxon";
-import { ok, DB, same, sim, env, Problem } from "./db";
+import { ok, DB, same, sim, env, Problem, digest } from "./db";
 import { Person, local, progress, labels } from "./shared";
 import { person, slots, lessons } from "./schedule";
 import { notice, btn, actions } from "./notices";
+import { windowMenu, windowPrice } from "./windows";
 import { execute } from "./actions";
 export function miniId(raw: string, secret = env.BOT_TOKEN) {
   ok(secret && raw);
@@ -50,6 +51,8 @@ export async function bot(d: DB, me: Person, key: string) {
   const t = me.role === "teacher",
     say = (body: string, b: any[] = []) => notice(d, me.id, body, b);
   const [cmd, id, ver, v] = key.split(":");
+  if (["windows", "watch", "unwatch"].includes(cmd))
+    return windowMenu(d, me, cmd, id);
   const rows = await lessons(d, me.id, t),
     date = (s: any) =>
       DateTime.fromJSDate(new Date(s), { zone: me.zone }).setLocale("ru");
@@ -65,6 +68,7 @@ export async function bot(d: DB, me: Person, key: string) {
     : [
         btn("Ближайший урок", "next"),
         btn("Быстрая запись", "book"),
+        btn("Свободные окна", "windows"),
         btn("Мой прогресс", "progress"),
         btn("Открыть кабинет", "open"),
       ];
@@ -127,6 +131,8 @@ export async function bot(d: DB, me: Person, key: string) {
             me.id,
           ]))),
     );
+    if (!move && !teacher.info.publish)
+      return say("Репетитор закрыл запись.", menu);
     const list = (await slots(d, teacher, l?.minutes, l?.id)).filter(
       (s) =>
         +new Date(s.start) > +d.now + 1800000 &&
@@ -167,13 +173,33 @@ export async function bot(d: DB, me: Person, key: string) {
     const start = new Date(Number(move ? v : ver) * 1000).toISOString();
     if (!list.some((s) => s.start === start))
       return say("Это время уже занято. Выберите другое.", menu);
+    const quote = move ? "" : await windowPrice(d, teacher, me.id);
+    const tag = digest(teacher.info.subject + "|" + quote).slice(0, 8);
+    if (cmd === "booknow" && v !== tag)
+      return say("Условия изменились. Проверьте стоимость и время ещё раз.", [
+        btn("Проверить окно", "slot:" + prefix + ver),
+      ]);
     if (cmd === "slot" || cmd === "pickslot")
       return say(
-        teacher.name + " · " + local(start, me.zone).toFormat("dd.MM HH:mm"),
+        teacher.name +
+          " · " +
+          teacher.info.subject +
+          " · " +
+          local(start, me.zone).toFormat("dd.MM HH:mm") +
+          " (" +
+          me.zone +
+          ")" +
+          (move
+            ? ""
+            : "\n" +
+              quote +
+              ". Резерв на 30 минут. Урок подтвердит репетитор."),
         [
           btn(
             move ? "Предложить перенос" : "Отправить заявку",
-            (move ? "offer:" : "booknow:") + prefix + (move ? v : ver),
+            (move ? "offer:" : "booknow:") +
+              prefix +
+              (move ? v : ver + ":" + tag),
           ),
         ],
       );
@@ -192,7 +218,7 @@ export async function bot(d: DB, me: Person, key: string) {
     return say(
       move
         ? "Предложение отправлено. Исходная запись сохранена."
-        : "Заявка отправлена. Резерв на 30 минут.",
+        : "Заявка отправлена. Резерв на 30 минут. Дождитесь подтверждения репетитора.",
       menu,
     );
   }
@@ -302,7 +328,22 @@ export async function update(d: DB, u: any) {
   }
   await d.rows("savepoint handle");
   try {
-    await bot(d, me, cb?.data || "menu");
+    if (!cb && m.text === "/stop" && me.role === "student") {
+      await d.rows("delete from window_alerts where student=$1", [me.id]);
+      await d.rows(
+        "update notices set delivery='stale' where recipient=$1 and kind like 'window:%' and delivery='pending'",
+        [me.id],
+      );
+      await notice(d, me.id, "Все подписки на свободные окна отключены.", [
+        btn("В меню", "menu"),
+      ]);
+    } else
+      await bot(
+        d,
+        me,
+        cb?.data ||
+          (m.text === "/windows" && me.role === "student" ? "windows" : "menu"),
+      );
   } catch (e) {
     await d.rows("rollback to handle");
     if (!(e instanceof Problem)) throw e;

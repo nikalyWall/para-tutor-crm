@@ -56,6 +56,7 @@ for (const file of [
   "samples",
   "accounts",
   "bot",
+  "windows",
   "shared",
   "notices",
   "schedule",
