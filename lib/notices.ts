@@ -1,7 +1,7 @@
 import { DateTime } from "luxon";
 import { validWindow } from "./windows";
 import { DB, sim, env, ok, trial } from "./db";
-import { Button, defaults, money, cost, Prefs } from "./shared";
+import { Button, defaults, money, cost, Prefs, lessonFormat } from "./shared";
 import { lessonQuery, person } from "./schedule";
 export const btn = (label: string, key: string): Button => ({ label, key });
 export function actions(l: any, teacher: boolean) {
@@ -67,6 +67,8 @@ export async function reminders(d: DB, l: any) {
   const label =
     l.subject +
     " · " +
+    lessonFormat(l) +
+    " · " +
     start.setZone(s.zone).setLocale("ru").toFormat("d MMMM, HH:mm") +
     " (" +
     s.zone +
@@ -85,7 +87,7 @@ export async function reminders(d: DB, l: any) {
           label +
           ". " +
           (s.prefs.motivate
-            ? "Птенец Чип советует заглянуть в домашнее задание."
+            ? "Перед уроком загляните в домашнее задание."
             : ""),
         [btn("Открыть кабинет", "open")],
         l,
@@ -145,6 +147,8 @@ export async function signal(d: DB, id: string, kind: string, actor?: string) {
         s.name +
         " · " +
         l.subject +
+        " · " +
+        lessonFormat(l) +
         ", " +
         stamp(t) +
         ". Резерв до " +
@@ -160,6 +164,8 @@ export async function signal(d: DB, id: string, kind: string, actor?: string) {
       t.name +
         " приглашает на урок. " +
         l.subject +
+        " · " +
+        lessonFormat(l) +
         ", " +
         stamp(s) +
         ". " +

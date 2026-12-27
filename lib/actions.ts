@@ -2,7 +2,15 @@ import { DateTime, IANAZone } from "luxon";
 import { randomUUID } from "node:crypto";
 import { DB, ok, num, str, Problem, demo, sim, env, trial } from "./db";
 import { free, person, lessonQuery } from "./schedule";
-import { Person, Profile, cents, Prefs } from "./shared";
+import {
+  Person,
+  Profile,
+  cents,
+  Prefs,
+  meetingOptions,
+  normalizedFormat,
+  type Meeting,
+} from "./shared";
 import { signal, reminders, notice } from "./notices";
 export type Input = Record<string, any>;
 const parse = (s: string) => DateTime.fromISO(s, { zone: "utc" });
@@ -10,6 +18,21 @@ function price(v: unknown) {
   const c = cents(v);
   ok(c > 0 && c <= 100000000, "Введите сумму от 0,01 до 1 000 000 ₽", 400);
   return c;
+}
+function resolveMeeting(p: Profile, value?: unknown) {
+  const choices = meetingOptions(p.format);
+  const choice = value ?? choices[0];
+  ok(
+    choices.includes(choice as Meeting),
+    "Преподаватель изменил формат занятий. Выберите доступный вариант.",
+    409,
+  );
+  const place =
+    choice === "in_person"
+      ? p.address || (choices.length === 1 ? p.place : "")
+      : p.place;
+  ok(place, "Место занятия пока не указано. Обратитесь к репетитору.", 409);
+  return { choice, place };
 }
 export async function createLesson(
   d: DB,
@@ -20,7 +43,9 @@ export async function createLesson(
   source?: object,
   minutes = t.info.minutes,
   series?: string,
+  meeting?: unknown,
 ) {
+  const location = resolveMeeting(t.info, meeting);
   const card = await d.one(
     "select price from roster where teacher=$1 and student=$2",
     [t.id, student],
@@ -28,13 +53,13 @@ export async function createLesson(
   ok(card || request);
   await free(d, t, start, minutes);
   const r = await d.one(
-    `insert into lessons(teacher,student,subject,place,begins,ends,minutes,rate,status,expires,source,series,created)
- values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) returning id`,
+    `insert into lessons(teacher,student,subject,place,begins,ends,minutes,rate,status,expires,source,series,created,meeting)
+ values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14) returning id`,
     [
       t.id,
       student,
       t.info.subject,
-      t.info.place,
+      location.place,
       start.toISO(),
       start.plus({ minutes }).toISO(),
       minutes,
@@ -44,6 +69,7 @@ export async function createLesson(
       source,
       series,
       d.now.toISO(),
+      location.choice,
     ],
   );
   await signal(d, r.id, request ? "request" : "invite");
@@ -58,6 +84,7 @@ export async function apply(d: DB, x: Input, me?: Person) {
     "Выберите свободное время в следующие 4 недели",
     400,
   );
+  resolveMeeting(t.info, x.meeting);
   let student = me?.id;
   if (x.guest)
     ok(x.agree === true, "Подтвердите согласие на обработку данных", 400);
@@ -93,7 +120,17 @@ export async function apply(d: DB, x: Input, me?: Person) {
       "insert into roster(teacher,student) values($1,$2) on conflict do nothing",
       [t.id, student],
     );
-  const id = await createLesson(d, t, student!, start, !auto, src);
+  const id = await createLesson(
+    d,
+    t,
+    student!,
+    start,
+    !auto,
+    src,
+    t.info.minutes,
+    undefined,
+    x.meeting,
+  );
   if (auto) await d.rows("update lessons set reply='yes' where id=$1", [id]);
   return me && !x.guest
     ? { id }
@@ -104,6 +141,7 @@ export async function apply(d: DB, x: Input, me?: Person) {
 }
 export async function schedule(d: DB, me: Person, x: Input) {
   ok(me.role === "teacher");
+  resolveMeeting(me.info, x.meeting);
   const begin = parse(str(x.start)),
     minutes = num(x.minutes, 5, 480),
     count = num(x.count, 1, 16),
@@ -137,6 +175,7 @@ export async function schedule(d: DB, me: Person, x: Input) {
         undefined,
         minutes,
         series,
+        x.meeting,
       ),
     );
   return { ids };
@@ -289,6 +328,13 @@ export async function settings(d: DB, me: Person, x: Input) {
       ok(/^([01]\d|2[0-3]):[0-5]\d$/.test(v), "Проверьте часы работы", 400);
       return v;
     };
+    const format = normalizedFormat(str(x.format, 45));
+    const available = meetingOptions(format);
+    const room = available.includes("in_person");
+    const online = available.includes("online");
+    const address = room
+      ? str(x.address ?? (!online ? x.place : undefined), 300)
+      : undefined;
     const info: Profile = {
       ...(d.space ? { ...me.info, ...x.branding } : {}),
       price: price(x.price),
@@ -297,14 +343,15 @@ export async function settings(d: DB, me: Person, x: Input) {
       bio: str(x.bio, 650),
       audience: str(x.audience),
       experience: str(x.experience),
-      format: str(x.format),
-      place: str(x.place, 300),
+      format,
+      address,
+      place: online ? str(x.place, 300) : "",
       publish: !!x.publish,
       from: time(x.from),
       to: time(x.to),
       pause: time(x.pause),
       resume: time(x.resume),
-      days: (x.days as string[]).map((n) => num(n, 1, 7)),
+      days: (Array.isArray(x.days) ? x.days : []).map((n) => num(n, 1, 7)),
       off: str(x.off, 650, true)
         .split(/[,\s]+/)
         .filter(Boolean),

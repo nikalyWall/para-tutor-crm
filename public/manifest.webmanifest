@@ -20,5 +20,21 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "id": "/",
+  "description": "Расписание очных и онлайн-занятий, запись и кабинеты всей семьи.",
+  "shortcuts": [
+    {
+      "name": "Выбрать кабинет",
+      "url": "/profiles"
+    },
+    {
+      "name": "Как проходит урок",
+      "url": "/about"
+    },
+    {
+      "name": "Пробный урок",
+      "url": "/demo"
+    }
   ]
 }

@@ -9,6 +9,7 @@ import {
   Field,
   Dialog,
   Picker,
+  MeetingField,
   useApp,
   fields,
   uid,
@@ -16,7 +17,15 @@ import {
   Data,
 } from "./common";
 import { LessonDetails, LessonRow } from "./views";
-import { local, money, duration } from "../lib/shared";
+import {
+  local,
+  money,
+  duration,
+  lessonFormat,
+  formats,
+  normalizedFormat,
+  meetingOptions,
+} from "../lib/shared";
 const titles: Record<string, string> = {
   lesson: "Занятие",
   create: "Новый урок",
@@ -89,6 +98,7 @@ export function Modal({ type, id }: { type: string; id: string }) {
     (q) =>
       q.teacher === teacher && +new Date(q.start) > +new Date(s.now) + 1800000,
   );
+  const taken = !!time && !targets.some((slot) => slot.start === time);
   const cards = (
     <label>
       Ученик
@@ -112,6 +122,7 @@ export function Modal({ type, id }: { type: string; id: string }) {
       payload.time = local(data.time, s.zone).toUTC().toISO();
     if (type === "card") payload.student = id;
     if (type === "book" || type === "propose") {
+      if (!time || taken) return;
       payload.teacher = teacher;
       payload.start = time;
     }
@@ -133,8 +144,10 @@ export function Modal({ type, id }: { type: string; id: string }) {
         : "Сохранено",
     );
   }
-  const next = s.slots.find(
-    (a) => !id || c || local(a.start, s.zone).toISODate() === id,
+  const next = s.slots.find((a) =>
+    id.startsWith("time:")
+      ? id.slice(5) === a.start
+      : !id || c || local(a.start, s.zone).toISODate() === id,
   );
   return (
     <Dialog title={titles[type]}>
@@ -193,6 +206,7 @@ export function Modal({ type, id }: { type: string; id: string }) {
           {type === "create" && (
             <>
               {cards}
+              <MeetingField format={p.format} />
               <Field
                 type="datetime-local"
                 label={"Начало · " + s.zone}
@@ -308,9 +322,11 @@ export function Modal({ type, id }: { type: string; id: string }) {
                 {l.sname} · {l.contact}
               </p>
               <small>
-                Дата — {local(l.begins, s.zone).toFormat("dd.MM HH:mm")}.
-                Убедитесь, что контакты совпадают, прежде чем выбрать
-                существующего ученика.
+                {local(l.begins, s.zone).toFormat("dd.MM HH:mm")} ·{" "}
+                {lessonFormat(l)}.{" "}
+                {s.practice
+                  ? "После подтверждения урок появится в обоих расписаниях."
+                  : "Убедитесь, что контакты совпадают, прежде чем выбрать существующего ученика."}
               </small>
               {l.source?.source === "Сайт" && (
                 <label>
@@ -333,7 +349,15 @@ export function Modal({ type, id }: { type: string; id: string }) {
               и отменить все напоминания?
             </p>
           )}
-          {type === "book" && (
+          {type === "book" && s.cards.length === 1 && (
+            <div>
+              <small>Преподаватель</small>
+              <b>
+                {s.cards[0].name} · {s.cards[0].subject}
+              </b>
+            </div>
+          )}
+          {type === "book" && s.cards.length > 1 && (
             <label>
               Преподаватель
               <select
@@ -351,6 +375,22 @@ export function Modal({ type, id }: { type: string; id: string }) {
               </select>
             </label>
           )}
+          {type === "book" && (
+            <MeetingField
+              key={"meeting-" + teacher}
+              student
+              format={
+                s.teachers.find((t) => t.id === teacher)?.info.format ||
+                formats[0]
+              }
+            />
+          )}
+          {type === "propose" && s.practice && (
+            <small>
+              В этом примере вторая сторона согласится на выбранное время
+              автоматически.
+            </small>
+          )}
           {["book", "propose"].includes(type) && (
             <Picker
               key={teacher}
@@ -360,16 +400,25 @@ export function Modal({ type, id }: { type: string; id: string }) {
               onPick={pick}
             />
           )}
+          {taken && (
+            <div role="alert" className="error">
+              Это время больше недоступно. Выберите другое.
+            </div>
+          )}
           <button
-            disabled={busy || (["book", "propose"].includes(type) && !time)}
+            disabled={
+              busy || (["book", "propose"].includes(type) && (!time || taken))
+            }
             className={type === "cancel" ? "danger" : "primary"}
           >
             {(
               {
                 create: preview.length ? "Назначить" : "Проверить время",
                 book: s.personal?.auto ? "Записаться" : "Отправить заявку",
-                propose: "Предложить время",
-                accept: "Подтвердить и пригласить",
+                propose: s.practice ? "Перенести урок" : "Предложить время",
+                accept: s.practice
+                  ? "Принять заявку"
+                  : "Подтвердить и пригласить",
                 decline: "Отклонить",
                 cancel: "Да, отменить",
                 fact: "Отметить проведённым",
@@ -399,6 +448,11 @@ export function SettingsPage() {
     p = m.info,
     f = m.prefs,
     t = m.role === "teacher";
+  const [format, setFormat] = useState(() => normalizedFormat(p.format));
+  const options = meetingOptions(format);
+  const oldRoom =
+    meetingOptions(p.format).length === 1 &&
+    meetingOptions(p.format)[0] === "in_person";
   function save(e: FormEvent<HTMLFormElement>) {
     const data = new FormData(e.currentTarget);
     run(
@@ -425,8 +479,6 @@ export function SettingsPage() {
                 ["subject", "Предмет"],
                 ["audience", "Для кого"],
                 ["experience", "Опыт"],
-                ["format", "Формат"],
-                ["place", "Адрес или ссылка на урок"],
                 ["price", "Ставка за 60 минут, ₽"],
                 ["minutes", "Длительность, мин"],
               ].map(([k, l]) => (
@@ -438,6 +490,38 @@ export function SettingsPage() {
                 />
               ))}
             </div>
+            <label>
+              Формат занятий
+              <select
+                name="format"
+                value={format}
+                onChange={(e) => setFormat(e.target.value)}
+              >
+                {formats.map((f) => (
+                  <option key={f}>{f}</option>
+                ))}
+              </select>
+            </label>
+            <div hidden={!options.includes("online")}>
+              <Field
+                name="place"
+                label="Ссылка или способ подключения"
+                value={oldRoom ? "" : p.place}
+                required={options.includes("online")}
+              />
+            </div>
+            <div hidden={!options.includes("in_person")}>
+              <Field
+                name="address"
+                label="Адрес и кабинет"
+                value={p.address || (oldRoom ? p.place : "")}
+                required={options.includes("in_person")}
+              />
+            </div>
+            <small>
+              Ученик увидит место встречи после подтверждения. Изменения
+              действуют только для новых записей.
+            </small>
             <Field type="area" name="bio" label="О занятиях" value={p.bio} />
             <label className="check">
               <input
@@ -494,7 +578,7 @@ export function SettingsPage() {
         </label>
         <label className="check">
           <input name="motivate" type="checkbox" defaultChecked={f.motivate} />
-          Подсказки Чипа
+          Подсказки к урокам
         </label>
         <div hidden={t}>
           <Field

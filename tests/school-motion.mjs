@@ -41,6 +41,17 @@ try {
     );
     await p.emulateMedia({ reducedMotion: "reduce" });
     await p.waitForSelector(".guest-art [data-walking=false]");
+    await img.evaluate(async (el) => {
+      await el.decode();
+      await document.fonts.ready;
+      await new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      );
+    });
+    assert.equal(
+      await img.evaluate((el) => getComputedStyle(el).content),
+      "normal",
+    );
     const still = await img.screenshot();
     await p.waitForTimeout(380);
     assert(still.equals(await img.screenshot()));

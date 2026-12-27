@@ -3,7 +3,13 @@ import { randomBytes, randomUUID } from "node:crypto";
 import { DateTime } from "luxon";
 import { DB, ok, str, num, digest, same, tx } from "./db";
 import { person } from "./schedule";
-import { profile, type Branding } from "./shared";
+import {
+  profile,
+  type Branding,
+  normalizedFormat,
+  exampleRoom,
+  meetingOptions,
+} from "./shared";
 import { createLesson, type Input } from "./actions";
 
 const secret = () => randomBytes(24).toString("base64url");
@@ -44,17 +50,20 @@ export async function provision(x: Input) {
     owner = secret();
   const teacher = randomUUID(),
     student = randomUUID();
+  const format = normalizedFormat(str(x.format, 45));
+  const choices = meetingOptions(format);
   const info = {
     ...profile,
     ...brandFields(x),
     audience: str(x.audience, 85),
     experience: str(x.experience, 45),
     bio: str(x.bio, 650),
-    format: str(x.format, 45),
+    format,
+    address: choices.includes("in_person") ? exampleRoom : undefined,
     subject: str(x.subject, 60),
     price: num(x.hourly, 1, 100000) * 100,
     minutes: num(x.length, 30, 90),
-    place: "Онлайн · учебный пример",
+    place: choices.includes("online") ? "Онлайн · учебный пример" : "",
   };
   return tx(async (d) => {
     await d.rows(
@@ -123,6 +132,10 @@ export async function provision(x: Input) {
       student,
       day.plus({ hours: 11, minutes: 30 }),
       false,
+      undefined,
+      info.minutes,
+      undefined,
+      choices.at(-1),
     );
     return {
       access: id + "." + master,
@@ -301,7 +314,7 @@ export async function familyRequest(
   };
   if (isTeacher) return result;
   const lessons = await d.rows(
-    "select id,begins,ends,minutes,status,reply,fact,subject,proposal from lessons where teacher=$1 and student=$2 and status not in ('expired','declined') order by begins desc",
+    "select id,begins,ends,minutes,status,reply,fact,subject,proposal,meeting from lessons where teacher=$1 and student=$2 and status not in ('expired','declined') order by begins desc",
     [teacher, student],
   );
   return {

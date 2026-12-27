@@ -1,6 +1,6 @@
 import { DateTime } from "luxon";
 import { DB, ok, Problem } from "./db";
-import { Profile, Slot, defaults, Person, Lesson } from "./shared";
+import { fits, Slot, defaults, Person, Lesson } from "./shared";
 export async function person(d: DB, id: string): Promise<Person> {
   const u = await d.one(
     "select id,name,contact,slug,zone,role,info,prefs,chat is not null as linked from people where id=$1",
@@ -10,22 +10,7 @@ export async function person(d: DB, id: string): Promise<Person> {
   u.prefs = { ...defaults, ...u.prefs };
   return u as Person;
 }
-export function fits(p: Profile, begin: DateTime, minutes: number) {
-  const end = begin.plus({ minutes }),
-    a = begin.toFormat("HH:mm"),
-    b = end.toFormat("HH:mm");
-  return (
-    begin.isValid &&
-    !begin.second &&
-    !begin.millisecond &&
-    begin.hasSame(end, "day") &&
-    p.days.includes(begin.weekday) &&
-    !p.off.includes(begin.toISODate()!) &&
-    a >= p.from &&
-    b <= p.to &&
-    (p.pause === p.resume || a >= p.resume || b <= p.pause)
-  );
-}
+export { fits } from "./shared";
 export async function slots(
   d: DB,
   t: Person,
@@ -105,6 +90,7 @@ export async function lessons(
   );
   return r.map((x) => {
     if (!teacher) {
+      if (x.status !== "planned") x.place = "";
       delete x.source;
       delete x.contact;
     }

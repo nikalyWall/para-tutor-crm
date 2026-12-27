@@ -20,7 +20,18 @@ import {
   ArrowLeft,
   Send,
 } from "lucide-react";
-import { State, local, Slot, Person, money, labels } from "../lib/shared";
+import {
+  State,
+  local,
+  Slot,
+  Person,
+  money,
+  labels,
+  type Meeting,
+  meetingOptions,
+  meetingName,
+  lessonFormat,
+} from "../lib/shared";
 import {
   bookingUrl,
   bookingReturn,
@@ -39,6 +50,7 @@ export const App = createContext<{
   go: (page: string) => void;
   page: string;
   busy: boolean;
+  connectionNotice?: ReactNode;
   error: string;
   toast: (msg: string) => void;
   load: () => Promise<void>;
@@ -68,15 +80,15 @@ export function Brand({
 }
 export function Avatar({ name }: { name: string }) {
   const image = new Map([
-    ["Анна Белова", "anna"],
-    ["Максим Соколов", "max"],
-    ["Илья Миронов", "ilya"],
+    ["Анна Белова", "/anna.svg"],
+    ["Максим Соколов", "/max.svg"],
+    ["Илья Миронов", "/ilya.svg"],
   ]).get(name);
   if (image)
     return (
       <img
         className="avatar portrait"
-        src={"/" + image + ".svg"}
+        src={image}
         alt=""
         width={44}
         height={44}
@@ -149,7 +161,7 @@ export function Dialog({
   title: string;
   children: ReactNode;
 }) {
-  const { show, error } = useApp();
+  const { show, error, connectionNotice } = useApp();
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = ref.current!;
@@ -176,6 +188,7 @@ export function Dialog({
             <X />
           </button>
         </div>
+        {connectionNotice}
         {children}
         {error && (
           <div role="alert" className="error">
@@ -184,6 +197,60 @@ export function Dialog({
         )}
       </div>
     </dialog>
+  );
+}
+export function MeetingField({
+  format,
+  student = false,
+  onChange,
+  value,
+}: {
+  value?: Meeting;
+  format: string;
+  student?: boolean;
+  onChange?: (value: Meeting) => void;
+}) {
+  const options = meetingOptions(format);
+  const [selected, setSelected] = useState(options[0]);
+  const preferred = value ?? selected;
+  const choice = options.includes(preferred) ? preferred : options[0];
+  return (
+    <div className="meeting-field">
+      {options.length === 1 ? (
+        <>
+          <input type="hidden" name="meeting" value={choice} />
+          <b>Формат · {meetingName(choice)}</b>
+        </>
+      ) : (
+        <fieldset>
+          <legend>Формат занятия</legend>
+          <div>
+            {options.map((m) => (
+              <label key={m}>
+                <input
+                  type="radio"
+                  name="meeting"
+                  value={m}
+                  checked={choice === m}
+                  onChange={() => {
+                    if (onChange) onChange(m);
+                    else setSelected(m);
+                  }}
+                />
+                {meetingName(m)}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      {student && (
+        <small>
+          {choice === "in_person"
+            ? "Точный адрес появится после подтверждения занятия."
+            : "Данные для подключения появятся после подтверждения занятия."}
+        </small>
+      )}
+    </div>
   );
 }
 export function Picker({
@@ -307,10 +374,15 @@ export function Public({
       : bookingReturn(data.demo, data.signedIn);
   const t = data.teacher,
     p = t.info,
-    [start, pick] = useState("");
+    [start, pick] = useState(""),
+    options = meetingOptions(p.format),
+    [preferred, choose] = useState<Meeting>(options[0]),
+    meeting = options.includes(preferred) ? preferred : options[0];
+  const taken = !!start && !data.slots.some((slot) => slot.start === start);
   const [key] = useState(uid);
   async function submit(e: FormEvent<HTMLFormElement>) {
     const f = fields(e);
+    if (!start || taken) return;
     const r = await run("apply", {
       ...f,
       agree: !!f.agree,
@@ -352,7 +424,9 @@ export function Public({
             </div>
             <h1>{p.subject}</h1>
             <p>
-              {p.audience} · {p.format}
+              {p.audience}
+              <br />
+              {p.format}
             </p>
             <img
               className="course-art"
@@ -388,6 +462,12 @@ export function Public({
                 : "Тестовая запись. Используйте вымышленные имя и контакт."}
             </small>
           )}
+          <MeetingField
+            value={meeting}
+            format={p.format}
+            student
+            onChange={choose}
+          />
           <Picker
             slots={data.slots}
             zone={t.zone}
@@ -433,16 +513,23 @@ export function Public({
               {error}
             </div>
           )}
-          {start && (
+          {taken && !error && (
+            <div role="alert" className="error">
+              Это время больше недоступно. Выберите другое, остальные поля
+              сохранены.
+            </div>
+          )}
+          {start && !taken && (
             <div className="booking-choice" role="status">
               <Check /> {local(start, t.zone).toFormat("d MMMM, HH:mm")}–
               {local(start, t.zone)
                 .plus({ minutes: p.minutes })
                 .toFormat("HH:mm")}{" "}
-              · {money(Math.floor((p.price * p.minutes + 30) / 60))}
+              · {money(Math.floor((p.price * p.minutes + 30) / 60))} ·{" "}
+              {meetingName(meeting)}
             </div>
           )}
-          <button disabled={!start || busy} className="primary">
+          <button disabled={!start || taken || busy} className="primary">
             Записаться на пробный урок
           </button>
         </form>
@@ -486,13 +573,28 @@ export function Status({
               : labels[s.status]}
         </h2>
         <p>
-          {s.name} · {s.subject}
+          {s.name} · {s.subject} · {lessonFormat(s)}
           <br />
           <b>
-            {fmt(s.begins)} · {s.zone}
+            {fmt(s.begins)} · {s.zone === "Europe/Moscow" ? "МСК" : s.zone}
           </b>
         </p>
-        {s.status === "request" && <span>Резерв до {fmt(s.expires)}</span>}
+        {s.status === "request" && (
+          <span>
+            Резерв до {fmt(s.expires)}.{" "}
+            {s.meeting === "in_person" && "Адрес появится после подтверждения."}
+          </span>
+        )}
+        {s.own &&
+          s.status === "planned" &&
+          s.place &&
+          (/^https:\/\//i.test(s.place) && s.meeting !== "in_person" ? (
+            <a className="link" href={s.place} target="_blank" rel="noreferrer">
+              Ссылка на урок
+            </a>
+          ) : (
+            <b className="lesson-place">{s.place}</b>
+          ))}
         {s.reason && <p>{s.reason}</p>}
         {s.proposal && s.own && s.proposer === s.teacher && (
           <>
@@ -586,7 +688,7 @@ export function Status({
           </a>
         )}
         <a href={withSample("/t/" + s.slug + back.query)} className="link">
-          Выбрать другой слот
+          Выбрать другое время
         </a>
         <button onClick={() => location.reload()}>Обновить статус</button>
       </div>

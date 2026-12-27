@@ -97,6 +97,9 @@ export async function pilotSession(send: Send) {
       ),
     );
     await conn.query("set search_path = pg_temp, pg_catalog");
+    await conn.query(
+      "alter table pg_temp.lessons add column meeting text check (meeting in ('online','in_person'))",
+    );
     ok(
       (
         await conn.query(

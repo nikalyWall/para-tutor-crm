@@ -6,21 +6,22 @@
 <p id="note" role="status"></p><p id="stat"></p><nav id="filters"></nav><div id="rows"></div>
 <footer><details><summary><span>Как обновляются результаты</span></summary><div class="body">«Прогресс Пары.command» открывает локальное окно. Оно сверяет исходники и отчёты каждые 30 секунд. «Проверить Пару.command» запускает тесты заново. Нужны запущенная локальная CRM, актуальная сборка, Chrome и доступ к сети. Проверки используют тестовую БД и вымышленные профили. Новую версию приложения сначала соберите и перезапустите.
 <p>Для тестов срок актуальности 7 дней, для доступности сайта — сутки. Монитор на Mac обновляется примерно раз в 5 минут. Пункты с пометкой «Обзор» проверяются вручную. После изменения кода попросите повторный аудит.</p>
-<p>«Готово» относится к проверенному сценарию. Число пунктов не измеряет процент готовности к коммерческому запуску.</p></div></details><a href="https://para-tutor-demo.vercel.app/about">Открыть демо ↗</a> · <button id="refresh">Обновить сводку</button><div id="mode" class="meta"></div></footer></main>
+<p>Для локальных проверок без обращения к облаку используйте <code>node scripts/progress.mjs --check --local-only</code>. Кнопка «Обновить сводку» перечитывает результаты без запуска тестов.</p>
+<p>«Готово» относится к проверенному сценарию. Число пунктов не измеряет процент готовности к коммерческому запуску.</p></div></details><span id="demo"></span><button id="refresh">Обновить сводку</button><div id="mode" class="meta"></div></footer></main>
 <script>
-let data={"at":1798255710480,"rev":"cdbaa3a","id":"c531e5c86e3a","stale":true,"build":1798254175043.3293,"newer":true,"checks":{"types":{"ok":true,"at":1798255688008,"cmd":"npm run typecheck","id":"c531e5c86e3a"},"core":{"ok":true,"at":1798255690054,"cmd":"npm test","id":"c531e5c86e3a","passed":20},"flow":{"ok":true,"at":1798254254323,"cmd":"npm run e2e"},"nav":{"ok":true,"at":1798254261025,"cmd":"npm run test:navigation"},"roles":{"ok":true,"at":1798254277925,"cmd":"node tests/account-ui.mjs --roles --erase-test"},"accounts":{"ok":true,"at":1798254279096,"cmd":"node tests/accounts.mjs --erase-test"},"samples":{"ok":true,"at":1798254280342,"cmd":"node tests/samples.mjs"},"personal":{"ok":true,"at":1798254286221,"cmd":"node tests/personal-flow.mjs"},"pwa":{"ok":true,"at":1798254291328,"cmd":"node_modules/.bin/tsx tests/cabinet-launch.ts"},"guide":{"ok":true,"at":1798254305546,"cmd":"node_modules/.bin/tsx tests/install-guide.ts"},"local":{"ok":true,"at":1798254305799,"cmd":"node scripts/health.mjs","probes":[{"target":"hub","status":200,"ms":70,"level":"ok"},{"target":"session","status":200,"ms":31,"level":"ok"},{"target":"student","status":200,"ms":31,"level":"ok"},{"target":"teacher","status":200,"ms":26,"level":"ok"},{"target":"site","status":200,"ms":25,"level":"ok"}]},"cloud":{"ok":true,"at":1798254306606,"cmd":"node scripts/health.mjs --cloud","probes":[{"target":"hub","status":200,"ms":384,"level":"ok"},{"target":"session","status":200,"ms":740,"level":"ok"},{"target":"student","status":200,"ms":332,"level":"ok"},{"target":"teacher","status":200,"ms":363,"level":"ok"},{"target":"site","status":200,"ms":348,"level":"ok"}]},"guest":{"ok":true,"at":1798254314956,"cmd":"node tests/guest.mjs --cloud"},"intro":{"ok":true,"at":1798254320734,"cmd":"node tests/entrance.mjs --cloud"},"art":{"ok":true,"at":1798254325445,"cmd":"node tests/role-art.mjs --cloud"},"motion":{"ok":true,"at":1798254336934,"cmd":"node tests/school-motion.mjs --cloud"},"pilot":{"ok":true,"at":1798255690506,"cmd":"node --import tsx --test tests/telegram-pilot.ts","id":"c531e5c86e3a","passed":1}},"totalJobs":17,"opsAt":1798255663397,"ops":[{"target":"hub","status":200,"level":"ok"},{"target":"session","status":200,"level":"ok"},{"target":"student","status":200,"level":"ok"},{"target":"teacher","status":200,"level":"ok"},{"target":"site","status":200,"level":"ok"}],"backup":1798220072165};
+let data={"at":1798415560386,"rev":"480a872","id":"9a825ee5e1b4","stale":false,"build":1798414752433.5974,"newer":false,"checks":{"types":{"ok":true,"at":1798415326432,"cmd":"npm run typecheck","id":"9a825ee5e1b4"},"core":{"ok":true,"at":1798415329285,"cmd":"npm test","id":"9a825ee5e1b4","passed":22},"flow":{"ok":true,"at":1798415369072,"cmd":"npm run e2e","id":"9a825ee5e1b4"},"nav":{"ok":true,"at":1798415454185,"cmd":"npm run test:navigation","id":"9a825ee5e1b4"},"roles":{"ok":true,"at":1798415475949,"cmd":"node tests/account-ui.mjs --roles --erase-test","id":"9a825ee5e1b4"},"accounts":{"ok":true,"at":1798415478090,"cmd":"node tests/accounts.mjs --erase-test","id":"9a825ee5e1b4"},"samples":{"ok":true,"at":1798415479833,"cmd":"node tests/samples.mjs","id":"9a825ee5e1b4"},"personal":{"ok":true,"at":1798415490804,"cmd":"node tests/personal-flow.mjs","id":"9a825ee5e1b4"},"pwa":{"ok":true,"at":1798415499789,"cmd":"node_modules/.bin/tsx tests/cabinet-launch.ts","id":"9a825ee5e1b4"},"guide":{"ok":true,"at":1798415523421,"cmd":"node_modules/.bin/tsx tests/install-guide.ts","id":"9a825ee5e1b4"},"local":{"ok":true,"at":1798415523689,"cmd":"node scripts/health.mjs","id":"9a825ee5e1b4","probes":[{"target":"hub","status":200,"ms":82,"level":"ok"},{"target":"session","status":200,"ms":42,"level":"ok"},{"target":"student","status":200,"ms":39,"level":"ok"},{"target":"teacher","status":200,"ms":32,"level":"ok"},{"target":"site","status":200,"ms":31,"level":"ok"}]},"cloud":{"ok":true,"at":1798254306606,"cmd":"node scripts/health.mjs --cloud","probes":[{"target":"hub","status":200,"ms":384,"level":"ok"},{"target":"session","status":200,"ms":740,"level":"ok"},{"target":"student","status":200,"ms":332,"level":"ok"},{"target":"teacher","status":200,"ms":363,"level":"ok"},{"target":"site","status":200,"ms":348,"level":"ok"}]},"guest":{"ok":true,"at":1798415530679,"cmd":"node tests/guest.mjs","id":"9a825ee5e1b4"},"intro":{"ok":true,"at":1798415560317,"cmd":"node tests/entrance.mjs","id":"9a825ee5e1b4","lastFailure":1798415537528},"art":{"ok":true,"at":1798415543022,"cmd":"node tests/role-art.mjs","id":"9a825ee5e1b4"},"motion":{"ok":true,"at":1798415554688,"cmd":"node tests/school-motion.mjs","id":"9a825ee5e1b4"},"pilot":{"ok":true,"at":1798415329785,"cmd":"node --import tsx --test tests/telegram-pilot.ts","id":"9a825ee5e1b4","passed":1},"practice":{"ok":true,"at":1798415384198,"cmd":"node tests/practice.mjs","id":"9a825ee5e1b4"},"meetings":{"ok":true,"at":1798415394906,"cmd":"node tests/meetings.mjs","id":"9a825ee5e1b4"},"offline":{"ok":true,"at":1798415405385,"cmd":"node tests/offline.mjs","id":"9a825ee5e1b4"},"layout":{"ok":true,"at":1798415419617,"cmd":"node_modules/.bin/tsx tests/journal.ts","id":"9a825ee5e1b4"},"showcase":{"ok":true,"at":1798415435190,"cmd":"node_modules/.bin/tsx tests/showcase.ts","id":"9a825ee5e1b4"}},"localOnly":true,"partial":false,"startedAt":1798415324925,"included":["types","core","pilot","flow","practice","meetings","offline","layout","showcase","nav","roles","accounts","samples","personal","pwa","guide","local","guest","intro","art","motion"],"totalJobs":21,"opsAt":1798288513247,"ops":[{"target":"hub","status":200,"level":"ok"},{"target":"session","status":200,"level":"ok"},{"target":"student","status":200,"level":"ok"},{"target":"teacher","status":200,"level":"ok"},{"target":"site","status":200,"level":"ok"}],"backup":1798220072165};
 const $=id=>document.getElementById(id),date=t=>t?new Date(t).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}):'нет данных',day=86400000;
 const items=[
 ['Вход и три роли','roles accounts','Запрос по коду, подтверждение, восстановление и отзыв учебного доступа.','Проверь вход трёх ролей и восстановление заявки после обрыва связи на временных профилях.'],
-['Расписание и запись','core flow','Заявки, конфликты времени, повторения, переносы, отмены и истечение резерва.','Прогони запись двух учеников на один слот и перенос урока. Проверь расписание обеих сторон.'],
+['Расписание и запись','core flow meetings','Очные и онлайн-уроки, выдача адреса после подтверждения, общие окна, повторения, переносы, отмены и истечение резерва.','Прогони запись двух учеников на один слот и перенос урока. Проверь расписание обеих сторон.'],
 ['Уроки и домашние задания','core flow','Учёт проведённых занятий, заданий и прогресса ученика.','Проверь путь от проведённого урока до задания и прогресса в кабинете ученика.'],
 ['Оплаты и отчёты','core flow','Ручной учёт платежа, остаток, аванс, исправления и CSV.','Проверь расчёт за 45 минут, повторную отметку оплаты, аванс и экспорт CSV.'],
 ['Родители и чат','samples personal','Посещаемость, переписка, раздельные ссылки детей и отзыв доступа.','Проверь на двух вымышленных детях, что родители видят только свои сообщения и отметки.'],
 ['Персональная CRM','samples personal','Студия, оформление, сайт записи и связанные кабинеты.','Создай временное демо в студии, пройди запись и отзови тестовые ссылки.'],
 ['Навигация и сеансы','nav','Смена профиля, возврат из записи, два кабинета в одном браузере.','Проверь переходы между адресами, выход из одного кабинета и сохранение второго сеанса.'],
-['Старт и гостевой тур','guest intro','Публичная главная, три роли, расчёт стоимости и переход к пробному уроку.','Открой /about без входа, проверь все роли и расчёт цены на телефоне.'],
+['Пробный файл и знакомство','practice showcase guest intro','Один автономный файл, три роли, выбор формата, расчёт стоимости и переход к пробному уроку.','Открой /about без входа, проверь все роли и расчёт цены на телефоне.'],
 ['Анимации на сайте','art motion','Миниатюры, пауза и уменьшение движения в браузере.','Проверь три анимации на главной и в туре, паузу и режим уменьшения движения.'],
-['Установка PWA в эмуляции','pwa guide','Подсказки, повторный вход и запуск с домашнего экрана в эмуляции Chrome.','Повтори проверки cabinet-launch и install-guide, включая смену роли.'],
+['PWA и восстановление связи','pwa guide offline layout','Подсказки, запуск с домашнего экрана в эмуляции Chrome, сохранение открытой формы и возврат после потери связи.','Повтори проверки cabinet-launch и install-guide, включая смену роли.'],
 ['Типы и тесты базы','types core','TypeScript и сценарии тестовой базы. Это не проверка всех возможных ошибок.','Запусти npm run typecheck и npm test. Исправь сбои и обнови сводку.'],
 ['Доступность демо','cloud','Четыре публичных адреса и ответ API. Вход в кабинет этим не проверяется.','Запусти node scripts/health.mjs --cloud и разбери каждый сбой отдельно.'],
 ['Окна в Telegram · автотесты','core pilot','Подписка, тихие часы, отписка, однократная запись и подтверждение. Отдельно проверяем, что второй чат не получает доступ к личному тесту.','Прогони тесты свободных окон в симуляторе. Проверь цену, конкурирующие заявки и отписку без отправок.'],
@@ -36,8 +37,12 @@ const items=[
 ['Тарифы и подписка','no','490 ₽ в месяц — пример. Цена не утверждена, продажа подписки не подключена.','Предложи варианты цены для репетитора и условия бесплатного доступа семьи. Не подключай оплату без согласования.','app/about/tour.tsx'],
 ['Онлайн-оплата уроков','no','Сейчас преподаватель отмечает платежи вручную. Онлайн-касса не входит в проверенный сценарий.','Уточни, нужна ли онлайн-оплата. Если да, спроектируй тестовый сценарий оплаты и возврата без реальных денег.','app/views.tsx · lib/actions.ts']
 ];
-const labels={all:'Все',ok:'Готово',manual:'Частично',no:'Не сделано',fail:'Сбой',old:'Проверить'}
+const labels={all:'Все',ok:'Готово',manual:'Частично',no:'Не сделано',fail:'Сбой',old:'Проверить',skip:'Пропущено'}
 let filter='all'
+function current(key,r){
+ return r?.id===data.id&&r.at>=data.startedAt&&Date.now()-r.at<=(key==='cloud'?day:day*7)&&
+  !(data.newer&&['flow','nav','personal','pwa','guide','roles'].includes(key))
+}
 function row([name,job,desc,prompt,src,reviewed='b4127fb9ae20'],i){
  const now=Date.now(),e=[],keys=job.split(' ');let state='ok'
  if(src){state=job;e.push('Обзор · '+src+' · версия '+reviewed);if(data.id!==reviewed)state='old'}
@@ -45,9 +50,15 @@ function row([name,job,desc,prompt,src,reviewed='b4127fb9ae20'],i){
  else if(job==='monitor'){state=!data.opsAt||now-data.opsAt>420000?'old':data.ops?.length===5&&data.ops.every(x=>x.level==='ok')?'ok':'fail';e.push('scripts/ops.mjs · '+date(data.opsAt));for(const x of data.ops||[])e.push(x.target+' · '+x.status+' · '+x.level)}
  else for(const key of keys){
  const r=data.checks[key]
+ if(key==='cloud'&&data.localOnly){
+  state='skip';e.push('Облачная проверка пропущена.')
+  if(r)e.push('Предыдущая проверка · '+date(r.at)+' · '+(r.id||'версия неизвестна')+' · '+(r.ok?'OK':'сбой'))
+  continue
+ }
  if(!r){if(state!=='fail')state='old';e.push(key+' · пока нет результата');continue}
- const expired=(r.id?r.id!==data.id:data.stale)||now-r.at>(job==='cloud'?day:day*7)||(data.newer&&['flow','nav','personal','pwa','guide','roles'].includes(key))
- if(!r.ok)state='fail';else if(expired&&state!=='fail')state='old'
+ const expired=!current(key,r)
+ if(expired){if(state!=='fail')state='old'}else if(!r.ok)state='fail'
+ if(r.lastFailure)e.push('Предыдущая попытка · '+date(r.lastFailure)+' · сбой')
  e.push(r.cmd+' · '+date(r.at)+' · '+(r.ok?'OK':'сбой')+(r.passed?' · '+r.passed+' тестов':'')+(expired?' · обновить':''))
  for(const x of r.probes||[])e.push(x.target+' · HTTP '+x.status+' · '+x.ms+' мс')
  }
@@ -57,7 +68,16 @@ function draw(){
  const all=items.map(row),count=k=>all.filter(x=>x.state===k||k==='all').length
  $('meta').textContent='Код '+data.id+' · Сводка '+date(data.at)
  $('note').textContent=data.stale?'Исходники изменились. Повторите проверки.':data.newer?'Сборку нужно обновить.':count('fail')?'Есть сбои. Откройте фильтр «Сбой».':''
- $('stat').textContent='Успешных проверок для текущей версии — '+Object.values(data.checks).filter(x=>x.ok&&(x.id?x.id===data.id:!data.stale)).length+' из '+(data.totalJobs||Object.keys(data.checks).length)+'. Пункты ниже группируют результаты по задачам.'
+ const passed=data.included.filter(key=>data.checks[key]?.ok&&current(key,data.checks[key])).length
+ $('stat').textContent=(data.localOnly?'Локальные проверки':'Проверки текущей версии')+' — успешно '+passed+' из '+data.totalJobs+'.'+
+  (data.localOnly?' Облачная проверка пропущена.':'')+
+  (data.partial?' При последнем запуске обновились только проверки типов, основной логики и Telegram.':'')
+ $('demo').replaceChildren()
+ if(location.protocol==='file:'||!data.localOnly){
+  const file=location.protocol==='file:',link=el('a',file?'Открыть пробный кабинет':'Открыть демо ↗')
+  link.href=file?'../outputs/Пара%20—%20пробный%20кабинет.html':'https://para-tutor-demo.vercel.app/about'
+  $('demo').append(link,' · ')
+ }
  $('filters').replaceChildren()
  for(const [k,l] of Object.entries(labels)){
  if(!count(k)&&k!==filter)continue

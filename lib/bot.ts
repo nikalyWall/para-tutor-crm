@@ -1,7 +1,15 @@
 import { createHmac } from "node:crypto";
 import { DateTime } from "luxon";
 import { ok, DB, same, sim, env, Problem, digest } from "./db";
-import { Person, local, progress, labels } from "./shared";
+import {
+  Person,
+  local,
+  progress,
+  labels,
+  meetingOptions,
+  meetingName,
+  lessonFormat,
+} from "./shared";
 import { person, slots, lessons } from "./schedule";
 import { notice, btn, actions } from "./notices";
 import { windowMenu, windowPrice } from "./windows";
@@ -106,6 +114,7 @@ export async function bot(d: DB, me: Person, key: string) {
       "day",
       "slot",
       "booknow",
+      "roomnow",
       "pick",
       "pickday",
       "pickslot",
@@ -174,8 +183,15 @@ export async function bot(d: DB, me: Person, key: string) {
     if (!list.some((s) => s.start === start))
       return say("Это время уже занято. Выберите другое.", menu);
     const quote = move ? "" : await windowPrice(d, teacher, me.id);
-    const tag = digest(teacher.info.subject + "|" + quote).slice(0, 8);
-    if (cmd === "booknow" && v !== tag)
+    const options = meetingOptions(teacher.info.format);
+    const meeting = cmd === "roomnow" ? "in_person" : "online";
+    const tag = digest(
+      [teacher.info.subject, quote, ...options].join("|"),
+    ).slice(0, 8);
+    if (
+      (cmd === "booknow" || cmd === "roomnow") &&
+      (v !== tag || !options.includes(meeting))
+    )
       return say("Условия изменились. Проверьте стоимость и время ещё раз.", [
         btn("Проверить окно", "slot:" + prefix + ver),
       ]);
@@ -192,16 +208,25 @@ export async function bot(d: DB, me: Person, key: string) {
           (move
             ? ""
             : "\n" +
+              (options.length === 1
+                ? meetingName(options[0]) + " · "
+                : "Выберите формат. ") +
               quote +
               ". Резерв на 30 минут. Урок подтвердит репетитор."),
-        [
-          btn(
-            move ? "Предложить перенос" : "Отправить заявку",
-            (move ? "offer:" : "booknow:") +
-              prefix +
-              (move ? v : ver + ":" + tag),
-          ),
-        ],
+        move
+          ? [btn("Предложить перенос", "offer:" + prefix + v)]
+          : options.map((m) =>
+              btn(
+                options.length > 1
+                  ? "Заявка · " + meetingName(m)
+                  : "Отправить заявку",
+                (m === "in_person" ? "roomnow:" : "booknow:") +
+                  prefix +
+                  ver +
+                  ":" +
+                  tag,
+              ),
+            ),
       );
     await execute(
       d,
@@ -212,6 +237,7 @@ export async function bot(d: DB, me: Person, key: string) {
             action: "apply",
             teacher: id,
             start,
+            meeting,
             goal: "Быстрая запись в Telegram",
           },
     );
@@ -240,6 +266,8 @@ export async function bot(d: DB, me: Person, key: string) {
         (t ? l.sname : l.tname) +
           " · " +
           l.subject +
+          " · " +
+          lessonFormat(l) +
           " · " +
           date(l.begins).toFormat("dd.MM HH:mm") +
           " · " +

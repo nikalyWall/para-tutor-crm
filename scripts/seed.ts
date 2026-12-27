@@ -35,6 +35,17 @@ async function main() {
         "utf8",
       ).replaceAll("public.", "crm_test."),
     );
+  const meeting = readFileSync(
+    "supabase/migrations/20261228010000_lesson_meeting.sql",
+    "utf8",
+  );
+  await pool.query(
+    testing
+      ? meeting
+          .replaceAll("public.lessons", "crm_test.lessons")
+          .replaceAll("para_samples.lessons", "crm_test.lessons")
+      : meeting,
+  );
   const admin = createClient(
     env.SUPABASE_URL!,
     env.SUPABASE_SERVICE_ROLE_KEY!,

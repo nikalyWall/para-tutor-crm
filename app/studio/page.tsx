@@ -15,7 +15,13 @@ import {
   currentZone,
   familyURL,
 } from "../../lib/navigation";
-import { money, cost, type Branding } from "../../lib/shared";
+import {
+  money,
+  cost,
+  type Branding,
+  formats,
+  exampleRoom,
+} from "../../lib/shared";
 import { anna, localExample, type Profile } from "../demo/lesson";
 import "./studio.css";
 
@@ -40,7 +46,7 @@ const defaults = (p: Profile): Params => ({
   brand: "Пара",
   student: "Максим Соколов",
   audience: "Школьники и взрослые",
-  format: "Онлайн",
+  format: formats[2],
   experience: "6 лет",
   bio: "На первой встрече определим вашу цель и составим план занятий. Можно принести с собой вопросы и задания.",
   progress: true,
@@ -401,12 +407,12 @@ export default function Studio() {
                   </label>
                   <label>
                     Формат
-                    <input
-                      name="format"
-                      maxLength={45}
-                      required
-                      defaultValue={initial.format}
-                    />
+                    <select name="format" defaultValue={initial.format}>
+                      {formats.map((f) => (
+                        <option key={f}>{f}</option>
+                      ))}
+                    </select>
+                    <small>Для очных занятий в демо — {exampleRoom}.</small>
                   </label>
                 </div>
                 <label>

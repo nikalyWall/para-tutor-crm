@@ -38,6 +38,7 @@ export type Profile = Partial<Branding> & {
   audience: string;
   format: string;
   place: string;
+  address?: string;
   experience: string;
   price: number;
   minutes: number;
@@ -111,6 +112,7 @@ export type Lesson = {
   sname: string;
   subject: string;
   place: string;
+  meeting?: Meeting | null;
   begins: string;
   ends: string;
   minutes: number;
@@ -138,6 +140,7 @@ export type Payment = {
   paid: string;
 };
 export type State = {
+  practice?: boolean;
   personal?: Identity;
   profileCode?: string;
   waitingJoins?: number;
@@ -244,4 +247,73 @@ export function ledger(rows: Lesson[], payments: Payment[]) {
       }
     }
   return entries;
+}
+
+export function fits(p: Profile, begin: DateTime, minutes: number) {
+  const end = begin.plus({ minutes }),
+    a = begin.toFormat("HH:mm"),
+    b = end.toFormat("HH:mm");
+  return (
+    begin.isValid &&
+    !begin.second &&
+    !begin.millisecond &&
+    begin.hasSame(end, "day") &&
+    p.days.includes(begin.weekday) &&
+    !p.off.includes(begin.toISODate()!) &&
+    a >= p.from &&
+    b <= p.to &&
+    (p.pause === p.resume || a >= p.resume || b <= p.pause)
+  );
+}
+
+export type Meeting = "online" | "in_person";
+export const formats = ["Онлайн", "У репетитора", "Онлайн или у репетитора"];
+export function meetingOptions(format: string): Meeting[] {
+  const room = /очно|лично|у репетитора|у преподавателя|офлайн|оффлайн/i.test(
+    format,
+  );
+  return room
+    ? /онлайн/i.test(format)
+      ? ["online", "in_person"]
+      : ["in_person"]
+    : ["online"];
+}
+export function normalizedFormat(value: string) {
+  const options = meetingOptions(value);
+  return options.length > 1
+    ? formats[2]
+    : options[0] === "in_person"
+      ? formats[1]
+      : formats[0];
+}
+export const exampleRoom = "Учебная ул., 7 · кабинет 12 (пример)";
+export const meetingName = (meeting?: string | null) =>
+  meeting === "in_person"
+    ? "У репетитора"
+    : meeting === "online"
+      ? "Онлайн"
+      : "По договорённости";
+export function lessonFormat(l: { meeting?: Meeting | null; place?: string }) {
+  if (
+    !l.meeting &&
+    (/^https:\/\//i.test(l.place || "") || /^онлайн/i.test(l.place || ""))
+  )
+    return formats[0];
+  return meetingName(l.meeting);
+}
+export function publicProfile(p: Profile) {
+  const { place, address, ...publicDetails } = p;
+  return publicDetails;
+}
+export function suggestedSlots(s: State, limit = 3) {
+  const choices: Slot[] = [];
+  let after = Date.parse(s.now) + 30 * 60000;
+  for (const slot of s.slots) {
+    const stamp = Date.parse(slot.start);
+    if (slot.teacher !== s.me.id || stamp < after) continue;
+    choices.push(slot);
+    after = stamp + s.me.info.minutes * 60000;
+    if (choices.length === limit) break;
+  }
+  return choices;
 }

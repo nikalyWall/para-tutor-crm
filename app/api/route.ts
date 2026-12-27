@@ -1,3 +1,4 @@
+import { publicProfile } from "../../lib/shared";
 import { account, logEvent, joinClass, profileCode } from "../../lib/accounts";
 import { NextRequest, NextResponse } from "next/server";
 import { localZone, deployedZone, type Zone } from "../../lib/navigation";
@@ -61,7 +62,7 @@ async function snapshot(d: DB, id: string) {
       name: p.name,
       slug: p.slug,
       zone: p.zone,
-      info: { ...p.info, place: undefined },
+      info: publicProfile(p.info),
     })),
     slots: free,
     lessons: await lessons(d, id, t),
@@ -101,7 +102,7 @@ async function booking(d: DB, x: Input) {
       name: t.name,
       slug: t.slug,
       zone: t.zone,
-      info: { ...t.info, place: undefined },
+      info: publicProfile(t.info),
     },
     slots: (await slots(d, t)).filter(
       (s) => Date.parse(s.start) > +d.now + 1800000,
@@ -113,7 +114,7 @@ async function status(d: DB, x: Input) {
   const token = direct || (await d.who(str(x.token), "receipt"));
   ok(token, "Срок ссылки истёк. Свяжитесь с преподавателем.", 410);
   const l = await d.one(
-    `select l.id,l.teacher,l.subject,l.status,l.begins,l.expires,l.reply,l.proposal,l.proposer,l.version,l.reason,l.minutes,l.rate,t.slug,t.name,t.zone,l.student=$2 own
+    `select l.id,l.teacher,l.subject,l.status,l.begins,l.expires,l.reply,l.proposal,l.proposer,l.version,l.reason,l.minutes,l.rate,l.meeting,case when l.student=$2 and l.status='planned' then l.place end as place,t.slug,t.name,t.zone,l.student=$2 own
  from lessons l join people t on t.id=l.teacher where l.id=$1`,
     [token.lesson, token.person],
   );
@@ -544,7 +545,7 @@ async function handle(req: NextRequest) {
             progress: true,
             experience: "Демо",
             audience: "Школьники",
-            format: "Онлайн",
+            format: x.format ?? "Онлайн",
             bio: "Индивидуальные занятия по вашему уровню.",
           }),
         );

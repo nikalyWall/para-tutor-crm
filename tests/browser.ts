@@ -33,7 +33,7 @@ async function boot(p: Page, name: string) {
   await p
     .locator("h1")
     .filter({ hasText: /Сегодня|Мои уроки/ })
-    .waitFor();
+    .waitFor({ timeout: 15000 });
 }
 async function test() {
   const b = await chromium.launch({
@@ -87,8 +87,20 @@ async function test() {
     await btn(guest, "Записаться на пробный урок").click();
     await guest.getByText(/Заявка отправлена/).waitFor();
     await guest.getByText(/Резерв до/).waitFor();
-    await btn(other, "Записаться на пробный урок").click();
-    await other.getByText(/уже занят/).waitFor();
+    const submitOther = btn(other, "Записаться на пробный урок");
+    // The automatic refresh can also pick up the reservation before submission.
+    if (await submitOther.isEnabled()) await submitOther.click();
+    await other
+      .locator("form")
+      .getByRole("alert")
+      .filter({ hasText: /Это время больше недоступно/ })
+      .waitFor();
+    assert(await submitOther.isDisabled());
+    assert.equal(
+      await other.locator("[name=contact]").inputValue(),
+      "max@urok.test",
+    );
+    assert(await other.locator("[name=agree]").isChecked());
     assert.equal(
       await other.locator("[name=name]").inputValue(),
       "Второй ученик",
@@ -283,11 +295,11 @@ async function test() {
     assert((await state(a)).lessons.some((l) => l.status === "cancel"));
     console.log("7. Отмена, быстрая запись и истечение резерва — OK");
     await m.context().setOffline(true);
-    await m.getByText(/Нет сети/).waitFor();
+    await m.getByText(/Нет связи/).waitFor();
     await m.reload();
-    await m.getByText("Пока нет сети").waitFor();
+    await m.getByText("Пока нет связи").waitFor();
     await m.context().setOffline(false);
-    await btn(m, "Повторить").click();
+    await m.getByText("Пока нет связи").waitFor({ state: "hidden" });
     await btn(m, "К моим урокам").click();
     await m.getByText("2 из 2").waitFor();
     await tab(m, "Настройки");

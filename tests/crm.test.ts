@@ -2,10 +2,18 @@ import test, { before, after } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID, createHmac } from "node:crypto";
 import { DateTime } from "luxon";
-import { defaults, cents, cost, ledger } from "../lib/shared";
+import {
+  defaults,
+  cents,
+  cost,
+  ledger,
+  formats,
+  publicProfile,
+  exampleRoom,
+} from "../lib/shared";
 import { bot, miniId, update, connect } from "../lib/bot";
 import { tx, pool, sim, env } from "../lib/db";
-import { person, slots, free } from "../lib/schedule";
+import { person, slots, free, lessons } from "../lib/schedule";
 import { createLesson, apply, execute, invite } from "../lib/actions";
 import { deliver, quiet } from "../lib/notices";
 let a: string, m: string, i: string, lesson: string;
@@ -564,6 +572,146 @@ test("Telegram: повтор команды, новая цена, конец р�
     });
     assert(
       !(await d.one("select 1 from window_alerts where student=$1", [who])),
+    );
+  });
+});
+
+test("Общее расписание, место после подтверждения и сохранение адреса при переносе", async () => {
+  await resetClock("19T09:00");
+  await tx(async (d) => {
+    const tutor = await person(d, i),
+      pupil = await person(d, m);
+    const config = {
+      ...tutor.info,
+      ...tutor.prefs,
+      action: "settings",
+      before: "60",
+      zone: tutor.zone,
+      name: tutor.name,
+      price: "1200",
+      format: formats[2],
+      address: exampleRoom,
+      place: "Урок в учебной комнате",
+      off: "",
+    };
+    await execute(d, tutor, config);
+    const current = await person(d, i);
+    const info = publicProfile(current.info);
+    assert(!("address" in info || "place" in info));
+    const start = time("21T12:00").toISO()!;
+    const { id } = await apply(
+      d,
+      { teacher: i, meeting: "in_person", start },
+      pupil,
+    );
+    const studentLesson = async () =>
+      (await lessons(d, m, false)).find((l) => l.id === id)!;
+    assert.equal((await studentLesson()).place, "");
+    assert.equal((await studentLesson()).meeting, "in_person");
+    assert.equal(
+      (await lessons(d, i, true)).find((l) => l.id === id)!.place,
+      exampleRoom,
+    );
+    assert(!(await slots(d, current)).some((s) => s.start === start));
+    await assert.rejects(
+      apply(
+        d,
+        { teacher: i, meeting: "online", start: time("21T11:30").toISO() },
+        pupil,
+      ),
+      { code: 409 },
+    );
+    await execute(d, current, { action: "accept", id, version: 1 });
+    assert.equal((await studentLesson()).place, exampleRoom);
+    await execute(d, current, {
+      ...config,
+      address: "Другая учебная улица, 4",
+    });
+    const changed = await person(d, i);
+    await execute(d, changed, {
+      action: "propose",
+      id,
+      version: 2,
+      start: time("21T15:00").toISO(),
+    });
+    await execute(d, pupil, { action: "move", id, version: 3 });
+    const moved = await studentLesson();
+    assert.equal(moved.place, exampleRoom);
+    assert.equal(moved.meeting, "in_person");
+    assert.equal(+new Date(moved.begins), +time("21T15:00"));
+    const online = await apply(
+      d,
+      { teacher: i, meeting: "online", start },
+      pupil,
+    );
+    await execute(d, changed, { action: "accept", id: online.id, version: 1 });
+    assert.equal(
+      (await lessons(d, m, false)).find((l) => l.id === online.id)!.place,
+      config.place,
+    );
+    await execute(d, changed, { action: "cancel", id, version: moved.version });
+    assert.equal((await studentLesson()).place, "");
+    const notices = await d.rows("select body from notices where lesson=$1", [
+      id,
+    ]);
+    assert(
+      notices.length && notices.every((n) => !n.body.includes(exampleRoom)),
+    );
+  });
+});
+test("Выбор очного урока в имитации Telegram и единственный доступный формат", async () => {
+  await tx(async (d) => {
+    const pupil = await person(d, m),
+      teacher = await person(d, i);
+    const start = time("22T15:00");
+    await bot(d, pupil, "slot:" + i + ":" + start.toSeconds());
+    const quote = await d.one(
+      "select buttons from notices where recipient=$1 and body like '%Урок подтвердит%' order by due desc,ctid desc limit 1",
+      [m],
+    );
+    const keys: string[] = quote.buttons.map((b: { key: string }) => b.key);
+    assert.equal(keys.length, 2);
+    assert(keys.every((k) => Buffer.byteLength(k) <= 64));
+    await bot(
+      d,
+      pupil,
+      keys.find((k) => k.startsWith("roomnow:"))!,
+    );
+    const l = await d.one(
+      "select * from lessons where teacher=$1 and begins=$2",
+      [i, start.toISO()],
+    );
+    assert.equal(l.meeting, "in_person");
+    assert.equal(l.place, teacher.info.address);
+    assert.equal(l.status, "request");
+    await execute(d, teacher, {
+      ...teacher.info,
+      ...teacher.prefs,
+      action: "settings",
+      zone: teacher.zone,
+      name: teacher.name,
+      price: "1200",
+      off: "",
+      before: "60",
+      format: formats[1],
+    });
+    await assert.rejects(
+      apply(
+        d,
+        { teacher: i, start: time("22T16:00").toISO(), meeting: "online" },
+        pupil,
+      ),
+      { code: 409 },
+    );
+    const physical = await apply(
+      d,
+      { teacher: i, start: time("22T16:00").toISO() },
+      pupil,
+    );
+    assert.equal(
+      (await d.one("select meeting from lessons where id=$1", [physical.id]))
+        .meeting,
+      "in_person",
     );
   });
 });

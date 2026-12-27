@@ -1,13 +1,15 @@
-const name = "para-static-v9";
+const name = "para-static-v11";
 const files = [
   "/offline.html",
+  "/offline.js",
   "/brand.svg",
   "/mark.svg",
   "/favicon.svg",
   "/32.png",
-  "/study.svg",
   "/kitten.webp",
-  "/geometry.svg",
+  "/cat-offline.webp",
+  "/cat-happy.webp",
+  "/cat-curious.webp",
   "/bell.webp",
   "/bell-live.webp",
   "/pencils-live.webp",
@@ -46,6 +48,8 @@ self.addEventListener("activate", (e) =>
         "para-static-v6",
         "para-static-v7",
         "para-static-v8",
+        "para-static-v9",
+        "para-static-v10",
       ].map((v) => caches.delete(v)),
     ).then(() => self.clients.claim()),
   ),
@@ -53,6 +57,7 @@ self.addEventListener("activate", (e) =>
 self.addEventListener("fetch", (e) => {
   const u = new URL(e.request.url);
   if (u.origin !== self.location.origin || e.request.method !== "GET") return;
+  if (u.pathname === "/api" || u.pathname.startsWith("/api/")) return;
   if (e.request.mode === "navigate")
     e.respondWith(
       fetch(e.request).catch(() =>

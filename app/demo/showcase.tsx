@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { Avatar, Brand } from "../common";
-import { money } from "../../lib/shared";
+import { money, meetingName, exampleRoom } from "../../lib/shared";
 import {
   advice,
   brief,
@@ -342,6 +342,21 @@ function Exercise({
         <div className="try-content">
           {trial && (
             <>
+              <div
+                className="try-times"
+                role="group"
+                aria-label="Формат занятия"
+              >
+                {(["online", "in_person"] as const).map((meeting) => (
+                  <button
+                    key={meeting}
+                    aria-pressed={d.meeting === meeting}
+                    onClick={() => update({ meeting })}
+                  >
+                    {meetingName(meeting)}
+                  </button>
+                ))}
+              </div>
               <div className="try-heading">
                 Свободное время <small>Сегодня · МСК</small>
               </div>
@@ -385,7 +400,9 @@ function Exercise({
               <div className="try-line">
                 <span>{proposed ? "Было" : "Формат"}</span>
                 <strong>
-                  {proposed ? when : "Онлайн · " + durationText(p.length)}
+                  {proposed
+                    ? when
+                    : meetingName(d.meeting) + " · " + durationText(p.length)}
                 </strong>
               </div>
               <div className="try-line">
@@ -449,6 +466,14 @@ function Exercise({
                   <div className="try-line">
                     <span>Сегодня, {when}</span>
                     <strong>{money(total(p, p.length))}</strong>
+                  </div>
+                  <div className="try-line">
+                    <span>{meetingName(d.meeting)}</span>
+                    <strong>
+                      {d.meeting === "in_person"
+                        ? exampleRoom
+                        : "Учебная встреча"}
+                    </strong>
                   </div>
                   <button onClick={() => move(true)}>Перенести урок</button>
                   <button

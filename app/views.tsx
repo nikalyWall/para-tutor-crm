@@ -27,6 +27,8 @@ import {
   money,
   progress,
   ledger,
+  lessonFormat,
+  suggestedSlots,
 } from "../lib/shared";
 import { Avatar, useApp, Empty } from "./common";
 import { bookingUrl, personalURL, jumpSection } from "../lib/navigation";
@@ -51,7 +53,9 @@ export function Badge({ l }: { l: Lesson }) {
         ? "Без отметки"
         : tag === "move"
           ? "Перенос"
-          : labels[tag]}
+          : tag === "waiting" && s.me.role === "student"
+            ? "Нужен ваш ответ"
+            : labels[tag]}
     </span>
   );
 }
@@ -144,7 +148,9 @@ export function LessonDetails({ l }: { l: Lesson }) {
         <Avatar name={t ? l.sname : l.tname} />
         <div className="grow">
           <h3>{t ? l.sname : l.tname}</h3>
-          <span>{l.subject}</span>
+          <span>
+            {l.subject} · {lessonFormat(l)}
+          </span>
         </div>
         <Badge l={l} />
       </div>
@@ -157,7 +163,7 @@ export function LessonDetails({ l }: { l: Lesson }) {
         <span>
           План {duration(l.minutes)} · {money(l.rate)}/ч
         </span>
-        {active(l) && <Place text={l.place} />}
+        {(t || l.status === "planned") && l.place && <Place lesson={l} />}
         {t && l.contact && <span>{l.contact}</span>}
         {l.status === "request" && (
           <b>Резерв до {local(l.expires, s.zone).toFormat("dd.MM HH:mm")}</b>
@@ -170,7 +176,7 @@ export function LessonDetails({ l }: { l: Lesson }) {
               .join(" / ")}
           </small>
         )}
-        {t && l.status === "planned" && (
+        {t && !s.practice && l.status === "planned" && (
           <>
             <small>
               {l.linked
@@ -209,15 +215,16 @@ export function LessonDetails({ l }: { l: Lesson }) {
     </>
   );
 }
-function Place({ text }: { text: string }) {
-  return /^https:\/\//.test(text) ? (
+function Place({ lesson }: { lesson: Lesson }) {
+  const text = lesson.place;
+  return lesson.meeting !== "in_person" && /^https:\/\//i.test(text) ? (
     <a className="link" href={text} target="_blank" rel="noreferrer">
       <Video size={17} />
       Ссылка на урок
     </a>
   ) : (
-    <span className="inline">
-      <MapPin />
+    <span className="inline lesson-place">
+      {lesson.meeting === "online" ? <Video /> : <MapPin />}
       {text}
     </span>
   );
@@ -241,7 +248,7 @@ function Hero({ l }: { l?: Lesson }) {
     <section className="hero">
       <b className="inline kicker">
         <CalendarDays />
-        {now ? "Идёт урок" : "Ближайший урок"}
+        {now ? "Идёт урок" : "Ближайший урок"} · {lessonFormat(l)}
       </b>
       <h2>{l.subject}</h2>
       <div className="inline subject">
@@ -256,7 +263,7 @@ function Hero({ l }: { l?: Lesson }) {
         , {d!.toFormat("HH:mm")}–{local(l.ends, s.zone).toFormat("HH:mm")}
       </div>
       <div className="join">
-        <Place text={l.place} />
+        <Place lesson={l} />
       </div>
     </section>
   );
@@ -277,7 +284,7 @@ export function LessonRow({ l, date = false }: { l: Lesson; date?: boolean }) {
       <div className="grow">
         <b>{t ? l.sname : l.subject}</b>
         <small>
-          {t ? l.subject : l.tname}
+          {t ? l.subject : l.tname} · {lessonFormat(l)}
           {l.series ? " · серия" : ""}
         </small>
       </div>
@@ -364,7 +371,8 @@ function LessonBoard({ pending, next }: { pending: Lesson[]; next?: Lesson }) {
           {lesson ? (
             <>
               {awaiting ? lesson.sname + " · " : ""}
-              {lesson.subject} · По плану {duration(lesson.minutes)}
+              {lesson.subject} · {lessonFormat(lesson)} ·{" "}
+              {duration(lesson.minutes)}
             </>
           ) : (
             "Впереди пока нет занятий. Выберите время для следующего урока."
@@ -408,7 +416,7 @@ function NextClass({ lesson }: { lesson: Lesson }) {
         <div className="grow">
           <h3>{lesson.sname}</h3>
           <small>
-            {lesson.subject} · {s.me.info.format}
+            {lesson.subject} · {lessonFormat(lesson)}
           </small>
         </div>
         <b>
@@ -444,6 +452,7 @@ export function Today() {
   const later = today.filter(
     (l) => l.status === "planned" && l.ends > s.now && l.id !== next?.id,
   );
+  const openings = suggestedSlots(s);
   const complete = today.filter((l) => l.status !== "planned");
   const requests = s.lessons.filter((l) => l.status === "request");
   const week = s.lessons.filter(
@@ -480,6 +489,32 @@ export function Today() {
               </button>
             </Empty>
           )}
+          {openings.length > 0 && (
+            <section className="openings" aria-label="Свободные окна">
+              <h3>
+                Свободные окна <small>по {duration(s.me.info.minutes)}</small>
+              </h3>
+              <div>
+                {openings.map((slot) => {
+                  const time = local(slot.start, s.zone);
+                  const day = time.hasSame(now, "day")
+                    ? "Сегодня"
+                    : time.hasSame(now.plus({ days: 1 }), "day")
+                      ? "Завтра"
+                      : time.toFormat("d MMM");
+                  return (
+                    <button
+                      key={slot.start}
+                      onClick={() => show("create", "time:" + slot.start)}
+                    >
+                      <span>{day}</span>
+                      <b>{time.toFormat("HH:mm")}</b>
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          )}
           {complete.length > 0 && (
             <div className="day-history">
               <h3>Завершённые сегодня</h3>
@@ -513,7 +548,8 @@ export function Today() {
                 <div className="grow">
                   <b>{l.sname}</b>
                   <small>
-                    {local(l.begins, s.zone).toFormat("d MMMM, HH:mm")}
+                    {local(l.begins, s.zone).toFormat("d MMMM, HH:mm")} ·{" "}
+                    {lessonFormat(l)}
                   </small>
                   {l.source?.goal && (
                     <small className="goal">{l.source.goal}</small>
@@ -525,16 +561,22 @@ export function Today() {
             {!requests.length && (
               <Empty>
                 Новых заявок нет.{" "}
-                <a
-                  className="link"
-                  href={
-                    s.personal?.scoped
-                      ? personalURL("site", s.personal.site)
-                      : bookingUrl(s.demo, s.me.slug, "today")
-                  }
-                >
-                  Открыть страницу записи
-                </a>
+                {s.practice ? (
+                  <button className="text" onClick={() => go("student")}>
+                    Записаться от лица ученика
+                  </button>
+                ) : (
+                  <a
+                    className="link"
+                    href={
+                      s.personal?.scoped
+                        ? personalURL("site", s.personal.site)
+                        : bookingUrl(s.demo, s.me.slug, "today")
+                    }
+                  >
+                    Открыть страницу записи
+                  </a>
+                )}
               </Empty>
             )}
           </section>
@@ -784,7 +826,7 @@ export function Student() {
                       ? "Цель достигнута"
                       : r.count
                         ? "Один урок до цели"
-                        : "Чип ждёт первого урока"
+                        : "Впереди первый урок"
                     : "Проведено уроков"}
                 </b>
                 <small>Недель подряд — {r.streak}</small>
@@ -994,7 +1036,8 @@ export function Schedule() {
                     {local(l.begins, s.zone).toFormat("HH:mm")}
                     <strong>{l.sname}</strong>
                     <small>
-                      {l.status === "request" ? "Резерв" : l.subject}
+                      {l.status === "request" ? "Резерв · " : ""}
+                      {lessonFormat(l)}
                     </small>
                   </button>
                 ) : (
@@ -1019,13 +1062,14 @@ export function Schedule() {
 }
 export function Roster() {
   const { s, show } = useApp(),
+    input = useRef<HTMLInputElement>(null),
     [q, search] = useState("");
-  const list = s.cards.filter((c) =>
-    c.name.toLowerCase().includes(q.toLowerCase()),
-  );
+  const query = q.trim().toLowerCase();
+  const list = s.cards.filter((c) => c.name.toLowerCase().includes(query));
   return (
     <div className="panel list">
       <input
+        ref={input}
         aria-label="Поиск"
         placeholder="Найти ученика"
         value={q}
@@ -1063,10 +1107,26 @@ export function Roster() {
         );
       })}
       {!list.length && (
-        <Empty>
-          Нет совпадений.{" "}
-          <button onClick={() => show("student")}>Добавить ученика</button>
-        </Empty>
+        <div className="roster-empty">
+          {query && (
+            <img src="/cat-curious.webp" alt="" width={640} height={512} />
+          )}
+          <p role="status">{query ? "Нет совпадений" : "Пока нет учеников"}</p>
+          <div className="actions">
+            {query && (
+              <button
+                className="soft"
+                onClick={() => {
+                  search("");
+                  input.current?.focus();
+                }}
+              >
+                Очистить поиск
+              </button>
+            )}
+            <button onClick={() => show("student")}>Добавить ученика</button>
+          </div>
+        </div>
       )}
     </div>
   );

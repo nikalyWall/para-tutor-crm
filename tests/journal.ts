@@ -45,7 +45,7 @@ async function main() {
     console.log(name + ": 20 widths, no overflow");
   }
   try {
-    await p.goto("http://127.0.0.1:8765/profiles");
+    await p.goto("http://127.0.0.1:8765/profiles?demo=1");
     await p.locator(".account").first().waitFor();
     await resize(p, "login");
     await p.getByRole("button", { name: /Максим Соколов/ }).click();
@@ -82,7 +82,7 @@ async function main() {
       "Day filter, week paging, sections, bill disclosure, booking and Escape OK",
     );
     const teacher = await ctx.newPage();
-    await teacher.goto("http://127.0.0.1:8765/profiles");
+    await teacher.goto("http://127.0.0.1:8765/profiles?demo=1");
     await teacher.getByRole("button", { name: /Анна Белова/ }).tap();
     await teacher.locator(".teacher-day").waitFor();
     await resize(teacher, "tutor");
@@ -118,14 +118,14 @@ async function main() {
     await site.locator(".days button").first().waitFor();
     await ctx.setOffline(true);
     await site.reload();
-    await site.getByText("Пока нет сети").waitFor();
+    await site.getByText("Пока нет связи").waitFor();
     assert(
       await site
         .locator("img")
         .evaluate((el: HTMLImageElement) => el.naturalWidth > 0),
     );
     await ctx.setOffline(false);
-    await site.getByRole("button", { name: "Повторить" }).click();
+    await site.getByText("Пока нет связи").waitFor({ state: "hidden" });
     await site.locator(".days button").first().waitFor();
     console.log("Slot summary, change of date, offline fallback, recovery OK");
     assert.deepEqual(errors, []);

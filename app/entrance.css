@@ -1,5 +1,5 @@
 html:not([data-kit]) .entrance {
-  background: #f4e8d5;
+  background: #f7f3e9;
   --accent: #216450;
   --tone: #245f4e;
   --ink: #193f35;
@@ -41,24 +41,21 @@ html:not([data-kit]) .entrance {
   height: auto;
 }
 .role-start .account-list {
-  gap: 14px;
+  gap: 12px;
 }
 .role-start .account-list a.account {
   --tile: #ffdfcf;
-  --edge: #ecc5b1;
-  --wash: #fff2e9;
-  background: var(--wash);
-  border-color: var(--edge);
-  box-shadow: 0 3px var(--edge);
+  --wash: #fff3ea;
+  background: #fffefb;
+  border-color: #dbdfd5;
+  box-shadow: 0 1px 2px #20382b08;
 }
 .role-start .account-list a.account:nth-child(2) {
   --tile: #ffe59d;
-  --edge: #ecd699;
   --wash: #fff7dc;
 }
 .role-start .account-list a.account:nth-child(3) {
   --tile: #bde8cf;
-  --edge: #add6bd;
   --wash: #e5f6eb;
 }
 .role-start .account .role-icon {
@@ -79,7 +76,7 @@ html:not([data-kit]) .entrance {
 }
 .role-start .account-list a.account > svg {
   margin-left: auto;
-  background: #ffffffbf;
+  background: #f0f5ef;
   border-radius: 50%;
   padding: 6px;
   flex: none;
@@ -87,7 +84,7 @@ html:not([data-kit]) .entrance {
   height: 30px;
   color: var(--ink);
 }
-.role-start .account-list a.account:is(:hover, :focus-visible) {
+.role-start .account-list a.account:focus-visible {
   background: var(--wash);
   border-color: var(--tone);
 }
@@ -97,7 +94,7 @@ html:not([data-kit]) .entrance {
 }
 .entrance .primary {
   border-radius: 14px;
-  box-shadow: 0 3px #154331;
+  box-shadow: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   .role-start .account-list a.account,
@@ -106,10 +103,6 @@ html:not([data-kit]) .entrance {
       transform 0.16s,
       box-shadow 0.16s,
       border-color 0.16s;
-  }
-  .role-start .account-list a.account:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 5px var(--edge);
   }
   .role-start .account-list a.account:active,
   .entrance .primary:active {
@@ -203,17 +196,23 @@ html:not([data-kit]) .entrance {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 36px;
-  height: 36px;
-  min-height: 0;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
   border-radius: 50%;
   border: 0;
   background: #ffffff75;
   color: #21523e;
   padding: 0;
 }
-.cover .kitten-toggle:hover {
-  background: #fffcf5;
+@media (hover: hover) {
+  .cover .kitten-toggle:hover {
+    background: #fffcf5;
+  }
+  .role-start .account-list a.account:hover {
+    background: var(--wash);
+    border-color: #699585;
+  }
 }
 @media (max-width: 770px) {
   .cover .kitten {
@@ -221,10 +220,9 @@ html:not([data-kit]) .entrance {
     aspect-ratio: 1.47;
   }
   .cover .kitten-toggle {
-    right: -6px;
-    bottom: -4px;
-    width: 28px;
-    height: 28px;
+    right: -8px;
+    bottom: -6px;
+    background: #fffcf5cf;
   }
 }
 .kitten .school-sky {
@@ -306,9 +304,9 @@ html:not([data-kit]) .entrance {
   filter: drop-shadow(0 7px 6px #082f2621);
 }
 html:not([data-kit]) .entrance.role-start {
-  background-image:
-    radial-gradient(ellipse at 18% 0%, #fff5dc, transparent 52%),
-    radial-gradient(ellipse at 98% 90%, #efdaba, transparent 48%);
+  background: #f7f3e9;
+  padding-block: max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-bottom));
 }
 .role-start .login .cover:has(.kitten) {
   background-image:

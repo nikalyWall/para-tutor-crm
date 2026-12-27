@@ -17,9 +17,8 @@ import {
   ArrowLeft,
   Repeat2,
   RefreshCw,
-  WifiOff,
 } from "lucide-react";
-import { local } from "../lib/shared";
+import { local, type Slot } from "../lib/shared";
 import {
   bookingUrl,
   currentZone,
@@ -61,7 +60,9 @@ async function api(action: string, params: Data = {}) {
     ) {
       location.replace(zoneOrigin("hub") + "/account#login");
     }
-    throw Error(v.error || "Обновите страницу");
+    throw Object.assign(Error(v.error || "Обновите страницу"), {
+      status: response.status,
+    });
   }
   return v;
 }
@@ -80,7 +81,14 @@ export default function CRM() {
     [busy, wait] = useState(false),
     [error, fail] = useState(""),
     [msg, toast] = useState(""),
-    [offline, off] = useState(false);
+    [network, setNetwork] = useState<"online" | "offline" | "restored">(
+      "online",
+    );
+  const offline = network === "offline";
+  function disconnected() {
+    setNetwork("offline");
+    toast("");
+  }
   const path = typeof location === "undefined" ? "" : location.pathname;
   const zone = currentZone();
   const [tab, goTo] = useState(() => pageAt(path)),
@@ -143,6 +151,8 @@ export default function CRM() {
         ? api("status", { token })
         : api("state"));
     if (seq === serial.current) {
+      if (navigator.onLine)
+        setNetwork((state) => (state === "offline" ? "restored" : state));
       set(data);
       if (zone === "teacher" || zone === "student") {
         try {
@@ -151,9 +161,14 @@ export default function CRM() {
           else if (data.me) localStorage.removeItem("para.lastSample");
         } catch {}
       }
+      return data;
     }
   }
   async function run(action: string, data: Data = {}, note = "") {
+    if (offline && action !== "logout") {
+      fail("Нет связи. Проверьте подключение и повторите действие.");
+      return;
+    }
     if (sampleAccess() && action === "logout") {
       try {
         localStorage.removeItem("para.lastSample");
@@ -205,12 +220,26 @@ export default function CRM() {
       if (note) toast(note);
       return result;
     } catch (e: any) {
+      if (pub && action === "apply" && e.status === 409 && navigator.onLine) {
+        const fresh = await load().catch(() => {
+          disconnected();
+        });
+        // Public ties the warning to the selected time when it disappears.
+        // Keep other conflicts (e.g. a format change) visible.
+        if (
+          !fresh ||
+          fresh.slots.some((slot: Slot) => slot.start === data.start)
+        )
+          fail(e.message);
+        return;
+      }
+      if (e instanceof TypeError) disconnected();
       fail(
         e instanceof TypeError
-          ? "Нет связи с сервером. Проверьте сеть и повторите."
+          ? "Не удалось получить ответ. Проверьте запись после восстановления связи."
           : e.message,
       );
-      if (navigator.onLine) load().catch(() => {});
+      if (navigator.onLine) load().catch(disconnected);
     } finally {
       running.current = false;
       wait(false);
@@ -221,14 +250,14 @@ export default function CRM() {
     init.current = true;
     if (
       !location.hash &&
-      path === "/" &&
+      (path === "/" || pageAt(path) !== "today") &&
       (zone === "teacher" || zone === "student") &&
       ((navigator as Navigator & { standalone?: boolean }).standalone ||
         matchMedia("(display-mode: standalone)").matches)
     ) {
       try {
         const saved = localStorage.getItem("para.lastSample");
-        if (saved) history.replaceState(null, "", withSample("/", saved));
+        if (saved) history.replaceState(null, "", withSample(path, saved));
       } catch {}
     }
     const original = sampleAccess();
@@ -236,8 +265,6 @@ export default function CRM() {
       if (original !== sampleAccess()) location.reload();
     };
     window.addEventListener("hashchange", onHash);
-    if ("serviceWorker" in navigator)
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
     if (new URLSearchParams(location.search).get("bot") === "1") {
       history.replaceState(null, "", "/telegram");
       goTo("bot");
@@ -264,11 +291,11 @@ export default function CRM() {
   }, []);
   useEffect(() => {
     function online() {
-      off(!navigator.onLine);
-      if (navigator.onLine) {
-        fail("");
-        load().catch(() => {});
-      }
+      if (!navigator.onLine) disconnected();
+      else
+        load()
+          .then(() => fail(""))
+          .catch(disconnected);
     }
     function refresh() {
       if (
@@ -276,10 +303,12 @@ export default function CRM() {
         navigator.onLine &&
         !running.current
       )
-        load().catch(() => {});
+        load().catch((e) => {
+          if (e instanceof TypeError) disconnected();
+        });
     }
     const timer = setInterval(refresh, 20000);
-    off(!navigator.onLine);
+    if (!navigator.onLine) disconnected();
     window.addEventListener("offline", online);
     window.addEventListener("online", online);
     window.addEventListener("focus", refresh);
@@ -291,32 +320,54 @@ export default function CRM() {
     };
   }, []);
   useEffect(() => {
-    const timer = setTimeout(() => toast(""), 3100);
+    if (!msg && network !== "restored") return;
+    const timer = setTimeout(() => {
+      toast("");
+      setNetwork((state) => (state === "restored" ? "online" : state));
+    }, 3100);
     return () => clearTimeout(timer);
-  }, [msg]);
+  }, [msg, network]);
   const err = error && (
     <div className="error" role="alert">
       {error}
     </div>
   );
+  const connectionNotice = (offline || (network === "restored" && !msg)) && (
+    <div
+      role="status"
+      className={`connection ${network}${modal.type ? "" : " toast"}`}
+    >
+      <img
+        src={offline ? "/cat-offline.webp" : "/cat-happy.webp"}
+        alt=""
+        width={640}
+        height={512}
+      />
+      <span>
+        {!offline
+          ? "Связь восстановлена"
+          : modal.type
+            ? "Нет связи. Оставьте форму открытой и отправьте её после подключения."
+            : "Нет связи. Данные могут устареть. Автоотправки нет."}
+      </span>
+      {offline && (
+        <button
+          type="button"
+          onClick={() =>
+            load()
+              .then(() => fail(""))
+              .catch(disconnected)
+          }
+        >
+          Повторить
+        </button>
+      )}
+    </div>
+  );
   const notices = (
     <>
-      {offline && (
-        <div className="toast bad">
-          <WifiOff />
-          Нет сети. Изменения не отправлены.
-          <button
-            onClick={() =>
-              load()
-                .then(() => off(false))
-                .catch(() => {})
-            }
-          >
-            Повторить
-          </button>
-        </div>
-      )}
-      {msg && (
+      {!modal.type && connectionNotice}
+      {msg && !offline && (
         <div role="status" className="toast">
           {msg}
         </div>
@@ -424,7 +475,20 @@ export default function CRM() {
   const unread = s.cards.reduce((n: number, c: Data) => n + (c.unread || 0), 0);
   const name = items.find((a) => a[0] === page)?.[1];
   return (
-    <App.Provider value={{ s, run, show, go, page, busy, error, toast, load }}>
+    <App.Provider
+      value={{
+        s,
+        run,
+        show,
+        go,
+        page,
+        busy,
+        connectionNotice,
+        error,
+        toast,
+        load,
+      }}
+    >
       {notices}
       <div className={"shell " + (teacher ? "tutor" : "pupil")}>
         <header className="mobile spread">

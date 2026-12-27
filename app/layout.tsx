@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import type { Metadata } from "next";
 import { deployedZone, localZone } from "../lib/navigation";
+import { RegisterWorker } from "./register-worker";
 import labels from "./home-labels.json";
 import "@fontsource-variable/manrope";
 import "./styles.css";
@@ -22,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     role ? "/" + role + "/" + file : "/" + file + "?v=2";
   return {
     title: role ? name : "Пара — занятия и расписание",
-    description: "Запись на урок, расписание и личный кабинет",
+    description: "Запись на очные и онлайн-уроки, расписание и личные кабинеты",
     appleWebApp: { title: name, capable: true, statusBarStyle: "default" },
     manifest: asset("manifest.webmanifest"),
     icons: {
@@ -43,7 +44,10 @@ export const viewport = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru">
-      <body>{children}</body>
+      <body>
+        <RegisterWorker />
+        {children}
+      </body>
     </html>
   );
 }

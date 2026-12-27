@@ -16,7 +16,13 @@ import {
   JoinDecision,
 } from "./access-panel";
 import { CopyLink } from "./personal";
-import { local, duration, type Branding } from "../lib/shared";
+import {
+  local,
+  duration,
+  type Branding,
+  meetingName,
+  type Meeting,
+} from "../lib/shared";
 import { sampleAccess, familyURL } from "../lib/navigation";
 
 type Message = {
@@ -35,6 +41,7 @@ type Conversation = {
   tutor: string;
 };
 type Entry = {
+  meeting?: Meeting | null;
   id: string;
   status: string;
   subject: string;
@@ -513,6 +520,7 @@ export function Parent() {
             <h2>{current ? fmt(current) : "Новых занятий пока нет"}</h2>
             <div>
               {current?.subject || s.subject} · {s.tutor}
+              {current?.meeting && " · " + meetingName(current.meeting)}
             </div>
             {current?.proposal && (
               <p>
@@ -567,6 +575,7 @@ export function Parent() {
                   <b>{fmt(l)}</b>
                   <small>
                     {l.subject}
+                    {l.meeting && " · " + meetingName(l.meeting)}
                     {l.status === "done" ? " · " + duration(l.fact) : ""}
                   </small>
                 </div>
@@ -583,7 +592,10 @@ export function Parent() {
               {next.slice(1).map((l) => (
                 <div key={l.id} className="family-row">
                   <b>{fmt(l)}</b>
-                  <span>{l.subject}</span>
+                  <span>
+                    {l.subject}
+                    {l.meeting && " · " + meetingName(l.meeting)}
+                  </span>
                 </div>
               ))}
             </section>

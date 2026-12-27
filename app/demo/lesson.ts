@@ -1,4 +1,4 @@
-import { cost, money } from "../../lib/shared";
+import { cost, money, type Meeting } from "../../lib/shared";
 
 export const times = ["10:00", "11:00", "14:00", "16:00"];
 export const palettes = { pine: "Хвоя", sea: "Индиго", clay: "Терракота" };
@@ -22,6 +22,7 @@ export const initial = (profile = anna) => ({
   profile,
   step: 0,
   time: times[1],
+  meeting: "online" as Meeting,
   proposed: "",
   actual: profile.length,
   paid: false,
@@ -36,7 +37,7 @@ export const period = (start: string, minutes: number) => {
   );
 };
 export const storageKey = "para.sample.lesson.v1";
-export function restore(raw: string | null) {
+export function restore(raw: string | null): Lesson {
   try {
     const d: Lesson = JSON.parse(raw || "null");
     const p = d.profile;
@@ -62,7 +63,10 @@ export function restore(raw: string | null) {
       typeof d.paid === "boolean" &&
       (!d.paid || d.step === 4)
     )
-      return d;
+      return {
+        ...d,
+        meeting: d.meeting === "in_person" ? "in_person" : "online",
+      };
   } catch {
     /* Missing or old local exercise. */
   }

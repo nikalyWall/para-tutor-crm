@@ -12,11 +12,17 @@ const json = (file) => {
     return {};
   }
 };
+const localOnly = process.argv.includes("--local-only");
 const jobs = {
   types: "npm run typecheck",
   core: "npm test",
   pilot: "node --import tsx --test tests/telegram-pilot.ts",
   flow: "npm run e2e",
+  practice: "node tests/practice.mjs",
+  meetings: "node tests/meetings.mjs",
+  offline: "node tests/offline.mjs",
+  layout: "node_modules/.bin/tsx tests/journal.ts",
+  showcase: "node_modules/.bin/tsx tests/showcase.ts",
   nav: "npm run test:navigation",
   roles: "node tests/account-ui.mjs --roles --erase-test",
   accounts: "node tests/accounts.mjs --erase-test",
@@ -46,6 +52,8 @@ function version() {
     "supabase",
     "public",
     "tests",
+    "practice",
+    "outputs/Пара — пробный кабинет.html",
     "scripts",
     "telegram-mac",
     "Проверить Telegram.command",
@@ -66,6 +74,16 @@ function save(file, content) {
   fs.renameSync(file + "." + process.pid + ".tmp", file);
 }
 const onlyTelegram = process.argv.includes("--check-telegram");
+const retryFailed = process.argv.includes("--retry-failed");
+if (
+  retryFailed &&
+  (!localOnly || onlyTelegram || !process.argv.includes("--check"))
+)
+  throw Error("Для повтора используйте --check --local-only --retry-failed");
+const jobKeys = (local) =>
+  Object.keys(jobs).filter((key) => !local || key !== "cloud");
+const commandFor = (key, local) =>
+  local ? jobs[key].replace(/ --cloud$/, "") : jobs[key];
 if (process.argv.includes("--check") || onlyTelegram) {
   const lock = dir + "running";
   if (fs.existsSync(lock)) {
@@ -80,11 +98,42 @@ if (process.argv.includes("--check") || onlyTelegram) {
   fs.writeFileSync(lock, String(process.pid), { flag: "wx" });
   process.on("exit", () => fs.rmSync(lock, { force: true }));
   const id = version(),
-    previous = onlyTelegram ? json(dir + "checks.json") : {},
-    results = previous.results || {};
+    previous = onlyTelegram || localOnly ? json(dir + "checks.json") : {},
+    checks = {
+      id: onlyTelegram ? previous.id || id : id,
+      localOnly: onlyTelegram ? (previous.localOnly ?? localOnly) : localOnly,
+      partial: onlyTelegram,
+      startedAt:
+        onlyTelegram || retryFailed ? previous.startedAt || 0 : Date.now(),
+      results: previous.results || {},
+    };
+  if (retryFailed) {
+    // Keep successful results only within one complete local run on this build.
+    const build = fs.statSync(".next/BUILD_ID", { throwIfNoEntry: false });
+    const sameRun =
+      previous.localOnly &&
+      !previous.partial &&
+      previous.id === id &&
+      build &&
+      build.mtimeMs <= previous.startedAt &&
+      Date.now() - previous.startedAt < 86400000 &&
+      jobKeys(true).every((key) => {
+        const r = checks.results[key];
+        return (
+          r?.id === id &&
+          r.at >= previous.startedAt &&
+          r.cmd === commandFor(key, true) &&
+          typeof r.ok === "boolean"
+        );
+      });
+    if (!sameRun)
+      throw Error("Сначала нужен полный локальный прогон текущей сборки");
+  }
   let failed = false;
-  for (const [key, cmd] of Object.entries(jobs)) {
+  for (const key of jobKeys(checks.localOnly)) {
     if (onlyTelegram && !["types", "core", "pilot"].includes(key)) continue;
+    if (retryFailed && checks.results[key].ok) continue;
+    const cmd = commandFor(key, checks.localOnly);
     const [bin, ...args] = cmd.split(" ");
     const picture = "evidence/role-animations.png";
     const original =
@@ -98,14 +147,12 @@ if (process.argv.includes("--check") || onlyTelegram) {
     if (original) fs.writeFileSync(picture, original);
     const out = (r.stdout || "") + (r.stderr || "");
     const data = { ok: r.status === 0, at: Date.now(), cmd, id };
+    if (retryFailed) data.lastFailure = checks.results[key].at;
     if (key === "core" || key === "pilot")
       data.passed = Number(out.match(/pass\s+(\d+)/)?.[1] || 0);
     if (key === "cloud" || key === "local") data.probes = jsonResult(r.stdout);
-    results[key] = data;
-    save(
-      dir + "checks.json",
-      JSON.stringify({ id: previous.id || id, results }),
-    );
+    checks.results[key] = data;
+    save(dir + "checks.json", JSON.stringify(checks));
     if (!data.ok) failed = true;
     console.log(key, data.ok ? "OK" : "FAIL", data.passed || "");
     if (!data.ok)
@@ -156,7 +203,8 @@ function snapshot() {
         (fs.statSync(f, { throwIfNoEntry: false })?.mtimeMs || Infinity) >
           build,
     );
-  const copy = ops.copies?.at(-1);
+  const copy = ops.copies?.at(-1),
+    included = jobKeys(checks.localOnly);
   return {
     at: Date.now(),
     rev: git("rev-parse", "--short", "HEAD"),
@@ -165,7 +213,11 @@ function snapshot() {
     build,
     newer,
     checks: checks.results || {},
-    totalJobs: Object.keys(jobs).length,
+    localOnly: !!checks.localOnly,
+    partial: !!checks.partial,
+    startedAt: checks.startedAt || 0,
+    included,
+    totalJobs: included.length,
     opsAt: ops.at,
     ops: ops.results?.map(({ target, status, level }) => ({
       target,

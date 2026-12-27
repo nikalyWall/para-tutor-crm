@@ -14,14 +14,12 @@ const profiles = [
     title: "кабинет ученика",
     name: "Максим Соколов",
     ready: ".diary",
-    other: "Анна Белова",
   },
   {
     role: "teacher",
     title: "кабинет преподавателя",
     name: "Анна Белова",
     ready: ".teacher-day",
-    other: "Максим Соколов",
   },
 ];
 
@@ -78,7 +76,7 @@ async function main() {
     await p.goto(hub + "/profiles");
     await p.locator(".account-list").waitFor();
     await noPrompt(p);
-    for (const { role, title, name, ready, other } of profiles) {
+    for (const { role, title, name, ready } of profiles) {
       await p.getByText("Открыть демо-профили").tap();
       await p.locator("button.account").first().waitFor();
       if (await p.locator("[name=code]").count()) {

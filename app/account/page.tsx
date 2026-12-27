@@ -1,4 +1,5 @@
 "use client";
+import { formats } from "../../lib/shared";
 import { Kitten } from "../kitten";
 import { useEffect, useState, type FormEvent } from "react";
 import { currentZone, zoneOrigin } from "../../lib/navigation";
@@ -353,6 +354,17 @@ export default function Account() {
                         maxLength={60}
                         placeholder="Математика"
                       />
+                    </label>
+                    <label>
+                      Формат занятий
+                      <select name="format" defaultValue={formats[2]}>
+                        {formats.map((f) => (
+                          <option key={f}>{f}</option>
+                        ))}
+                      </select>
+                      <small>
+                        Для очных встреч в демо указан вымышленный кабинет.
+                      </small>
                     </label>
                     <label>
                       Стоимость часа, ₽

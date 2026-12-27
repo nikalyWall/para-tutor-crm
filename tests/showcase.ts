@@ -62,10 +62,13 @@ async function main() {
     console.log(
       "7 размеров от 320 до 1440 px, без горизонтальной прокрутки — OK",
     );
+    await press("У репетитора");
     await press("14:00");
     await press("Отправить заявку");
     assert((await body()).includes("14:00–15:00"));
+    assert(!(await body()).includes("кабинет 12"));
     await press("Подтвердить запись");
+    assert((await body()).includes("кабинет 12"));
     await press("Перенести урок");
     await press("16:00");
     await press("Предложить перенос");
@@ -74,6 +77,7 @@ async function main() {
         (await body()).includes("16:00–17:00"),
     );
     await press("Подтвердить перенос");
+    assert((await body()).includes("кабинет 12"));
     await capture(p, "student");
     await press("Урок прошёл");
     await p.getByLabel("Минут за урок").fill("0");
@@ -187,7 +191,7 @@ async function main() {
     console.log(
       "Озвучка, пауза, главы, изоляция от личного примера, сброс без запросов к общей базе — OK",
     );
-    await p.goto(origin + "/profiles");
+    await p.goto(origin + "/profiles?demo=1");
     await p.locator(".account-list").waitFor();
     await capture(p, "entry");
     await p.locator(".quick-showcase").tap();
