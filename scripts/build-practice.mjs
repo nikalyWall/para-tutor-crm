@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
 const read = (f) => readFileSync(f, "utf8");
+const looks = process.argv.includes("--styles");
 const encoded = (f, mime) =>
   "data:" + mime + ";base64," + readFileSync(f).toString("base64");
 const assets = new Map();
@@ -20,8 +21,12 @@ const image = (file) => {
 };
 const bundle = await build({
   stdin: {
-    contents:
-      'import {createRoot} from "react-dom/client"; import {Practice} from "./practice/App"; createRoot(document.getElementById("root")).render(<Practice/>);',
+    contents: `
+      import {createRoot} from "react-dom/client";
+      import {Practice} from "./practice/App";
+      ${looks ? 'import {Studio} from "./practice/Studio";' : ""}
+      createRoot(document.getElementById("root")).render(<Practice ${looks ? "Studio={Studio}" : ""}/>);
+    `,
     resolveDir: process.cwd(),
     loader: "tsx",
   },
@@ -42,7 +47,7 @@ const js = bundle.outputFiles[0].text
     return `(practiceImages[${JSON.stringify(image(name))}])`;
   })
   .replace(/<\/script/gi, "<\\/script");
-const fonts = ["cyrillic", "latin"]
+const fonts = ["cyrillic", "latin", "latin-ext"]
   .map((group) => {
     const url = encoded(
       "node_modules/@fontsource-variable/manrope/files/manrope-" +
@@ -56,7 +61,9 @@ const fonts = ["cyrillic", "latin"]
       ') format("woff2");unicode-range:' +
       (group === "latin"
         ? "U+0000-024F,U+2000-206F,U+20AC"
-        : "U+0400-052F,U+20BD") +
+        : group === "latin-ext"
+          ? "U+20BD"
+          : "U+0400-052F,U+2116") +
       "}"
     );
   })
@@ -67,7 +74,9 @@ const css = [
   "app/teacher.css",
   "app/journal.css",
   "app/entrance.css",
+  "app/desk.css",
   "practice/practice.css",
+  ...(looks ? ["practice/studio.css", "practice/glass.css"] : []),
 ]
   .map(read)
   .join("\n")
@@ -112,7 +121,7 @@ const html = `<!doctype html><html lang="ru"><head>
 <link rel="icon"><style>${fonts}\n${css}</style></head>
 <body><div id="root">Откройте этот файл в браузере с поддержкой JavaScript.</div><script>(()=>{${artwork}${js}})()</script><!--\n${licenses}\n--></body></html>`;
 mkdirSync("outputs", { recursive: true });
-const dest = "outputs/Пара — пробный кабинет.html";
+const dest = looks ? "outputs/Пара — четыре стиля.html" : "outputs/Пара — пробный кабинет.html";
 writeFileSync(dest, html);
 console.log(
   dest,

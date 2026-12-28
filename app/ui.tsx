@@ -17,6 +17,7 @@ import {
   ArrowLeft,
   Repeat2,
   RefreshCw,
+  Search,
 } from "lucide-react";
 import { local, type Slot } from "../lib/shared";
 import {
@@ -34,6 +35,7 @@ import {
 import { App, Brand, Avatar, Data, Login, Public, Status, uid } from "./common";
 import { TeacherFamily } from "./family";
 import { EmotionCat } from "./EmotionCat";
+import { Finder, useFinderShortcut } from "./Finder";
 import { RoleStart } from "./roles";
 import { KitMenu } from "./personal";
 import { InstallGuide } from "./install-guide";
@@ -130,6 +132,10 @@ export default function CRM() {
     goTo(p);
     window.scrollTo(0, 0);
   }
+  useFinderShortcut(
+    s?.me?.role === "teacher" && !pub && !connect && !status && path !== "/profiles" && !busy,
+    () => show("finder"),
+  );
   useEffect(() => {
     function restore() {
       goTo(pageAt(location.pathname));
@@ -490,6 +496,7 @@ export default function CRM() {
         <header className="mobile spread">
           <Brand brand={s.personal?.brand} />
           <div className="inline">
+            {teacher && <button className="round desk-mobile" aria-label="Быстрый поиск" onClick={()=>show("finder")}><Search/></button>}
             <Avatar name={s.me.name} />
             <button
               className="round"
@@ -520,6 +527,7 @@ export default function CRM() {
             </button>
           </div>
           <nav aria-label="Разделы">
+            {teacher && <button className="desk-sidebar" aria-label="Быстрый поиск" title="Быстрый поиск · ⌘ K или Ctrl K" onClick={()=>show("finder")}><Search/>Поиск <kbd>⌘ K</kbd></button>}
             {items.map(([p, label, Icon]) => (
               <button
                 key={p}
@@ -742,7 +750,8 @@ export default function CRM() {
               ))}
           </div>
         )}
-        {modal.type && <Modal key={modal.type + modal.id} {...modal} />}
+        {modal.type === "finder" && teacher ? <Finder /> :
+          modal.type && <Modal key={modal.type + modal.id} {...modal} />}
       </div>
     </App.Provider>
   );

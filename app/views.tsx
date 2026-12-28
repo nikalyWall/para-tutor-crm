@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Check,
   Plus,
-  Download,
   Video,
   MapPin,
   Copy,
@@ -26,12 +25,11 @@ import {
   duration,
   money,
   progress,
-  ledger,
   lessonFormat,
   suggestedSlots,
 } from "../lib/shared";
+import { balanceTotals, studentDirectory } from "../lib/desk";
 import { Avatar, useApp, Empty } from "./common";
-import { EmotionCat } from "./EmotionCat";
 import { bookingUrl, personalURL, jumpSection } from "../lib/navigation";
 const sum = (list: any[], k: string) => list.reduce((v, r) => v + r[k], 0);
 const expired = (l: Lesson, s: State) =>
@@ -294,7 +292,7 @@ export function LessonRow({ l, date = false }: { l: Lesson; date?: boolean }) {
     </button>
   );
 }
-function LessonBoard({ pending, next }: { pending: Lesson[]; next?: Lesson }) {
+export function LessonBoard({ pending, next }: { pending: Lesson[]; next?: Lesson }) {
   const { s, show, go } = useApp();
   const [selected, select] = useState("");
   const index = Math.max(
@@ -461,10 +459,7 @@ export function Today() {
   );
   const fact = sum(week, "fact"),
     plan = sum(week, "minutes");
-  const debt = ledger(s.lessons, s.payments).reduce(
-    (a, r) => a + Math.max(0, r.balance),
-    0,
-  );
+  const debt = balanceTotals(studentDirectory(s)).due;
   return (
     <div className="teacher-day">
       <LessonBoard pending={pending} next={next} />
@@ -616,7 +611,7 @@ export function Today() {
   );
 }
 
-function WeekChart({ lessons }: { lessons: Lesson[] }) {
+export function WeekChart({ lessons }: { lessons: Lesson[] }) {
   const { s } = useApp();
   const today = local(s.now, s.zone),
     start = today.startOf("week");
@@ -1061,214 +1056,5 @@ export function Schedule() {
     </div>
   );
 }
-export function Roster() {
-  const { s, show } = useApp(),
-    input = useRef<HTMLInputElement>(null),
-    [q, search] = useState("");
-  const query = q.trim().toLowerCase();
-  const list = s.cards.filter((c) => c.name.toLowerCase().includes(query));
-  return (
-    <div className="panel list">
-      <input
-        ref={input}
-        aria-label="Поиск"
-        placeholder="Найти ученика"
-        value={q}
-        onChange={(e) => search(e.target.value)}
-      />
-      {list.map((c) => {
-        const balance =
-          sum(
-            s.lessons.filter((l) => l.student === c.student),
-            "cost",
-          ) -
-          sum(
-            s.payments.filter((l) => l.student === c.student),
-            "amount",
-          );
-        return (
-          <button
-            key={c.student}
-            className="requestrow"
-            onClick={() => show("card", c.student)}
-          >
-            <Avatar name={c.name} />
-            <div className="grow">
-              <b>{c.name}</b>
-              <small>{c.contact}</small>
-            </div>
-            <div>
-              {money(c.price || s.me.info.price)}/ч
-              <small>
-                {balance < 0 ? "Аванс" : "Долг"} {money(Math.abs(balance))}
-              </small>
-            </div>
-            <ChevronRight />
-          </button>
-        );
-      })}
-      {!list.length && (
-        <div className="roster-empty">
-          {query && <EmotionCat mood="curious" />}
-          <p role="status">{query ? "Нет совпадений" : "Пока нет учеников"}</p>
-          <div className="actions">
-            {query && (
-              <button
-                className="soft"
-                onClick={() => {
-                  search("");
-                  input.current?.focus();
-                }}
-              >
-                Очистить поиск
-              </button>
-            )}
-            <button onClick={() => show("student")}>Добавить ученика</button>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-export function Ledger() {
-  const { s, show } = useApp(),
-    [student, filter] = useState(""),
-    [from, setFrom] = useState(""),
-    [to, setTo] = useState("");
-  const list = ledger(s.lessons, s.payments).filter((l) => {
-    const day = local(l.begins, s.zone).toISODate()!;
-    return (
-      (!student || student === l.student) && day >= from && (!to || day <= to)
-    );
-  });
-  const columns = [
-    "Дата",
-    "Ученик",
-    "План",
-    "Факт",
-    "Ставка",
-    "Начислено",
-    "Оплачено",
-    "Остаток",
-  ];
-  const data = list.map((l) => [
-    local(l.begins, s.zone).toFormat("dd.MM.yyyy HH:mm"),
-    l.sname + " · " + l.subject,
-    duration(l.minutes),
-    duration(l.fact),
-    money(l.rate),
-    money(l.cost),
-    money(l.paid),
-    money(l.balance),
-  ]);
-  const csv = [columns, ...data]
-    .map((line) =>
-      line
-        .map(
-          (v) =>
-            '"' + v.replace(/^[\s=+@-]/, "' $&").replaceAll('"', '""') + '"',
-        )
-        .join(";"),
-    )
-    .join("\r\n");
-  return (
-    <div className="stack">
-      <div className="filters panel">
-        <label>
-          Ученик
-          <select value={student} onChange={(e) => filter(e.target.value)}>
-            <option value="">Все ученики</option>
-            {s.cards.map((c) => (
-              <option key={c.student} value={c.student}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          С<input type="date" onChange={(e) => setFrom(e.target.value)} />
-        </label>
-        <label>
-          По
-          <input type="date" onChange={(e) => setTo(e.target.value)} />
-        </label>
-        <a
-          className="btn soft"
-          download="Табель.csv"
-          href={
-            "data:text/csv;charset=utf-8," + encodeURIComponent("\ufeff" + csv)
-          }
-        >
-          <Download />
-          Экспорт CSV
-        </a>
-      </div>
-      <div className="totals">
-        {["minutes", "fact", "cost", "paid", "balance"].map((k, i) => (
-          <div key={k}>
-            <small>
-              {
-                [
-                  "План",
-                  "Факт",
-                  "Начислено",
-                  "Оплачено",
-                  sum(list, "balance") < 0 ? "Аванс" : "Остаток",
-                ][i]
-              }
-            </small>
-            <b>
-              {i < 2 ? duration(sum(list, k)) : money(Math.abs(sum(list, k)))}
-            </b>
-          </div>
-        ))}
-      </div>
-      <section className="panel list ledger">
-        <div className="tr">
-          {columns.map((c) => (
-            <small key={c}>{c}</small>
-          ))}
-        </div>
-        {data.map((row, i) => (
-          <button
-            className="tr"
-            key={list[i].id}
-            onClick={() => show("lesson", list[i].id)}
-          >
-            {row.map((v, k) => (
-              <span key={k} data-title={columns[k]}>
-                {v}
-              </span>
-            ))}
-          </button>
-        ))}
-        {!list.length && (
-          <Empty>
-            Нет уроков за этот период. Измените фильтр или добавьте занятие.
-          </Empty>
-        )}
-      </section>
-      <small>
-        Платежи распределяются от старых занятий к новым. Период относится к
-        дате урока. Отменённые уроки сохраняют план.
-      </small>
-      <section className="panel stack">
-        <h2>История платежей</h2>
-        {s.payments
-          .filter((p) => !student || p.student === student)
-          .map((p) => (
-            <div className="spread" key={p.id}>
-              <span>
-                {p.paid.split("-").reverse().join(".")} ·{" "}
-                {s.cards.find((c) => c.student === p.student)?.name}
-              </span>
-              <b>{money(p.amount)}</b>
-            </div>
-          ))}
-        {!s.payments.length && (
-          <button onClick={() => show("pay")}>Внести первую оплату</button>
-        )}
-      </section>
-    </div>
-  );
-}
+export { Roster } from "./Roster";
+export { Ledger } from "./Ledger";

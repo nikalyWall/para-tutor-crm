@@ -10,6 +10,7 @@ import "./journal.css";
 import "./install-guide.css";
 import "./kit.css";
 import "./entrance.css";
+import "./desk.css";
 
 // A launcher must have the right identity before login, even after the
 // session expires. Never select its assets from cookies or a URL parameter.

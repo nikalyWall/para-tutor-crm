@@ -68,6 +68,7 @@ const cssFiles = [
   "install-guide",
   "kit",
   "entrance",
+  "desk",
 ];
 const fontPath = resolve("node_modules/@fontsource-variable/manrope");
 const css = [

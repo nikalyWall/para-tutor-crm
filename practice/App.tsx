@@ -19,6 +19,9 @@ import {
 import { App, Avatar, Dialog, fields, type Data } from "../app/common";
 import { EmotionCat } from "../app/EmotionCat";
 import { Kitten } from "../app/kitten";
+import type { ComponentType } from "react";
+import type { StudioProps } from "./Studio";
+import { Finder } from "../app/Finder";
 import { Modal } from "../app/forms";
 import {
   Today,
@@ -49,7 +52,6 @@ import {
   notes,
   studentView,
 } from "./session";
-const cache = "para-practice-v1";
 const panes = [
   ["today", "Сегодня", Clock3],
   ["week", "Расписание", CalendarDays],
@@ -57,7 +59,7 @@ const panes = [
   ["students", "Ученики", Users],
   ["ledger", "Табель", CreditCard],
 ] as const;
-const enter = () => {
+const enter = (cache: string) => {
   try {
     const raw = localStorage.getItem(cache);
     if (raw) {
@@ -218,62 +220,6 @@ function TrialCard({
   );
 }
 type Handler = (action: string, data?: Data, note?: string) => Promise<any>;
-function Pay({ t, id, run }: { t: State; id: string; run: Handler }) {
-  const [who, select] = useState(id || t.cards[0].student);
-  const due = balance(t, who);
-  return (
-    <Dialog title="Внести оплату">
-      <form
-        className="stack"
-        onSubmit={(e) => run("pay", fields(e), "Оплата в табеле")}
-      >
-        <label>
-          Ученик
-          <select
-            name="student"
-            value={who}
-            onChange={(e) => select(e.target.value)}
-          >
-            {t.cards.map((c) => (
-              <option key={c.student} value={c.student}>
-                {c.name}
-              </option>
-            ))}
-          </select>
-        </label>
-        <div className="spread">
-          <span>{due < 0 ? "Аванс" : "К оплате"}</span>
-          <b>{money(Math.abs(due))}</b>
-        </div>
-        <label>
-          Сумма, ₽
-          <input
-            key={who}
-            name="amount"
-            type="number"
-            inputMode="decimal"
-            step="0.01"
-            min="0.01"
-            max="1000000"
-            defaultValue={due > 0 ? due / 100 : ""}
-            required
-          />
-        </label>
-        <label>
-          Дата оплаты
-          <input
-            name="paid"
-            type="date"
-            defaultValue={local(t.now).toISODate()!}
-            required
-          />
-        </label>
-        <small>Учебная запись в табеле. Деньги не списываются.</small>
-        <button className="primary">Сохранить оплату</button>
-      </form>
-    </Dialog>
-  );
-}
 function Family({ s }: { s: State }) {
   const c = s.cards[0],
     done = s.lessons.filter((l) => l.status === "done"),
@@ -395,8 +341,14 @@ function Feedback({ passed }: { passed: number }) {
     </Dialog>
   );
 }
-export function Practice() {
-  const [trial, put] = useState<RunState | null>(enter),
+export function Practice({ Studio }: { Studio?: ComponentType<StudioProps> } = {}) {
+  const cache = Studio ? "para-looks-v1" : "para-practice-v1";
+  const [trial, put] = useState<RunState | null>(() => {
+    const saved = enter(cache);
+    if (saved || !Studio) return saved;
+    const data = startDay(0,undefined,true);
+    return { data, record: { subject: 0, day: local(data.now).toISODate()!, events: [], showcase:true } };
+  }),
     [mode, modeTo] = useState("today"),
     [finishSeen, setFinishSeen] = useState(false),
     [who, select] = useState("p0");
@@ -451,9 +403,9 @@ export function Practice() {
     return (
       <Welcome
         begin={(subject) => {
-          const data = startDay(subject);
+          const data = startDay(subject,undefined,!!Studio);
           save({
-            record: { subject, day: local(data.now).toISODate()!, events: [] },
+            record: { subject, day: local(data.now).toISODate()!, events: [], ...(Studio && {showcase:true}) },
             data,
           });
           modeTo("today");
@@ -554,6 +506,37 @@ export function Practice() {
       : mode === "students"
         ? "student"
         : "create";
+  const workspace = (
+    <>
+      {memory && (
+        <div className="hint" role="status">
+          Браузер ограничил сохранение. Прогресс доступен, пока эта вкладка открыта.
+        </div>
+      )}
+      {error && !type && <p className="error" role="alert">{error}</p>}
+      <div className="try-work" key={mode + person.student}>
+        {mode === "today" ? (
+          <Today />
+        ) : mode === "week" ? (
+          <Schedule />
+        ) : mode === "requests" ? (
+          <Requests />
+        ) : mode === "students" ? (
+          <Roster key={t.cards.length} />
+        ) : mode === "ledger" ? (
+          <Ledger />
+        ) : student ? (
+          <Student />
+        ) : (
+          <Family s={s} />
+        )}
+      </div>
+    </>
+  );
+  const advance = () => {
+    if (next) next.act();
+    else { select("p0"); go("student"); }
+  };
   return (
     <App.Provider
       value={{
@@ -569,6 +552,16 @@ export function Practice() {
       }}
     >
       <div className={"try-app " + (teacher ? "tutor" : "pupil")}>
+        {Studio ? (
+          <Studio teacher={t} person={person.student} onSelect={select} heading={heading}
+            canUndo={!!events.length} onUndo={undo} onPrimary={()=>act(primary)}
+            title={name || (family ? "Кабинет родителя" : "Мои занятия")}
+            progress={passed} onStep={advance} stepName={next?.name} celebrate={celebrate}
+            message={error && !type ? error : ""} memory={memory}>
+            {workspace}
+          </Studio>
+        ) : (
+        <>
         <header className="try-top">
           <div className="try-inner">
             <button
@@ -704,46 +697,14 @@ export function Practice() {
               </button>
               <button
                 className={celebrate ? "try-result" : undefined}
-                onClick={() => {
-                  if (!next) {
-                    select("p0");
-                    go("student");
-                  } else next.act();
-                }}
+                onClick={advance}
               >
                 {next?.name || "Результат в кабинете ученика"}
                 <ChevronRight />
               </button>
             </div>
           )}
-          {memory && (
-            <div className="hint">
-              Браузер ограничил сохранение. Прогресс доступен, пока эта вкладка
-              открыта.
-            </div>
-          )}
-          {error && !type && (
-            <p className="error" role="alert">
-              {error}
-            </p>
-          )}
-          <div className="try-work" key={mode + person.student}>
-            {mode === "today" ? (
-              <Today />
-            ) : mode === "week" ? (
-              <Schedule />
-            ) : mode === "requests" ? (
-              <Requests />
-            ) : mode === "students" ? (
-              <Roster key={t.cards.length} />
-            ) : mode === "ledger" ? (
-              <Ledger />
-            ) : student ? (
-              <Student />
-            ) : (
-              <Family s={s} />
-            )}
-          </div>
+          {workspace}
           <footer className="try-foot">
             <span>Вымышленные ученики · часы остановлены · без рассылок</span>
             <button className="text" onClick={() => show("feedback")}>
@@ -751,12 +712,16 @@ export function Practice() {
             </button>
           </footer>
         </main>
+        </>
+        )}
         {msg && (
           <div className="toast" role="status">
             {msg}
           </div>
         )}
-        {type === "feedback" ? (
+        {type === "finder" && teacher ? (
+          <Finder />
+        ) : type === "feedback" ? (
           <Feedback passed={passed} />
         ) : type === "reset" ? (
           <Dialog title="Начать заново?">
@@ -811,8 +776,6 @@ export function Practice() {
           </Dialog>
         ) : type === "card" ? (
           <TrialCard t={t} id={id} run={run} show={show} />
-        ) : type === "pay" ? (
-          <Pay t={t} id={id} run={run} />
         ) : type === "decline" ? (
           <Dialog title="Отклонить заявку?">
             <p>

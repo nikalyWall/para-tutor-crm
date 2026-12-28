@@ -17,6 +17,7 @@ import {
   Data,
 } from "./common";
 import { LessonDetails, LessonRow } from "./views";
+import { PaymentFields } from "./PaymentFields";
 import {
   local,
   money,
@@ -169,18 +170,7 @@ export function Modal({ type, id }: { type: string; id: string }) {
               <Field label="Контакт" name="contact" />
             </>
           )}
-          {type === "pay" && (
-            <>
-              {cards}
-              <Field label="Сумма, ₽" name="amount" />
-              <Field
-                type="date"
-                name="paid"
-                label="Дата оплаты"
-                value={now.toISODate()}
-              />
-            </>
-          )}
+          {type === "pay" && <PaymentFields student={id} />}
           {type === "clock" && (
             <>
               <p>

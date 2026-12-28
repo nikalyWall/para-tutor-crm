@@ -166,6 +166,7 @@ function addLesson(
 export function startDay(
   subjectIndex: number,
   day = DateTime.now().setZone(zone).toISODate()!,
+  showcase = false,
 ): State {
   const date = local(day, zone).startOf("day");
   ensure(date.isValid && date.toISODate() === day);
@@ -223,6 +224,20 @@ export function startDay(
       amount: l.cost,
       id: "pay-" + i,
     });
+  }
+  // The comparison has its own stable scenario. The regular tutorial and its
+  // saved event IDs stay unchanged. Include both debt and unspent credit.
+  if (showcase) {
+    s.payments[0].amount -= 60000;
+    s.payments[1].amount += 90000;
+    for (const [offset, hour, index, minutes] of [
+      [1, 10, 3, 60], [1, 12, 1, 45], [2, 11, 0, 60],
+      [3, 14, 2, 45], [3, 16, 1, 60], [3, 18, 3, 60],
+      [4, 10, 2, 45], [5, 11, 0, 60], [5, 15, 3, 60],
+    ]) {
+      const lesson = addLesson(s, s.cards[index], at(hour, offset), minutes);
+      if (index !== 1) lesson.reply = "yes";
+    }
   }
   s.lessons.sort((a, b) => a.begins.localeCompare(b.begins));
   return s;
@@ -383,9 +398,9 @@ export function change(s: State, { action, fields: x }: Event) {
   }
   s.lessons.sort((a, b) => a.begins.localeCompare(b.begins));
 }
-export type Session = { day: string; subject: number; events: Event[] };
+export type Session = { day: string; subject: number; events: Event[]; showcase?: boolean };
 export function restore(record: Session) {
-  const s = startDay(record.subject, record.day);
+  const s = startDay(record.subject, record.day, record.showcase === true);
   ensure(Array.isArray(record.events) && record.events.length <= 500);
   for (const e of record.events) change(s, e);
   return s;
