@@ -246,3 +246,6 @@
  [data-look="glass"] .studio-surface {border:1px solid #838c97}
 }
 
+/* Keep highly contrasting foreground and background pairs in sync when roles change. */
+[data-look] .try-app .look-roles button {transition-property:transform,box-shadow}
+

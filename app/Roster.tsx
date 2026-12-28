@@ -47,16 +47,16 @@ export function Roster(){
        onKeyDown={e=>{if(e.key==="Escape"&&query){e.preventDefault();reset()}}}/>
      {query&&<button type="button" className="round" aria-label="Убрать текст" onClick={()=>reset()}><X/></button>}
     </div>
-    <select aria-label="Сортировка учеников" value={order} onChange={e=>sort(e.target.value)}>
+    {matched.length>0&&<select aria-label="Сортировка учеников" value={order} onChange={e=>sort(e.target.value)}>
       <option value="name">По имени</option>
       <option value="next">Ближайший урок</option>
       <option value="debt">Сначала с долгом</option>
-    </select>
+    </select>}
    </div>
-   <div className="directory-tabs" role="group" aria-label="Фильтр учеников">
+   {matched.length>0&&<div className="directory-tabs" role="group" aria-label="Фильтр учеников">
      {groups.map(([key,title,applies])=>
        <button key={key} type="button" aria-pressed={group===key} onClick={()=>filter(key)}>{title}<b>{matched.filter(applies).length}</b></button>)}
-   </div>
+   </div>}
    {list.length>0&&<div className="directory-total">
      <small role="status">Показано {list.length} из {rows.length}</small>
      {(group!=="all"||!!query)&&<button type="button" onClick={()=>reset(true)}>Сбросить фильтры</button>}
@@ -86,9 +86,10 @@ export function Roster(){
      </article>
    })}
    {!list.length&&<div className="roster-empty">
-     {!!query.trim()&&<EmotionCat mood="curious"/>}
-     <p role="status">{!rows.length?"Пока нет учеников":query.trim()?"Нет совпадений":"В этой группе нет учеников"}</p>
+     {!!query.trim()&&!matched.length&&<EmotionCat mood="curious"/>}
+     <p role="status">{!rows.length?"Пока нет учеников":!matched.length?"Нет совпадений":query.trim()?"Совпадения есть в другой группе":"В этой группе нет учеников"}</p>
      <div className="actions">
+       {group!=="all"&&matched.length>0&&!!query.trim()&&<button type="button" className="soft" onClick={()=>filter("all")}>Искать во всех группах</button>}
        {!!query.trim()&&<button type="button" className="soft" onClick={()=>reset()}>Очистить поиск</button>}
        {group!=="all"&&<button type="button" onClick={()=>reset(true)}>Все ученики</button>}
        <button type="button" onClick={()=>show("student")}>Добавить ученика</button>

@@ -35,7 +35,7 @@ import {
 import { App, Brand, Avatar, Data, Login, Public, Status, uid } from "./common";
 import { TeacherFamily } from "./family";
 import { EmotionCat } from "./EmotionCat";
-import { Finder, useFinderShortcut } from "./Finder";
+import { Finder, SearchKeys, useFinderShortcut } from "./Finder";
 import { RoleStart } from "./roles";
 import { KitMenu } from "./personal";
 import { InstallGuide } from "./install-guide";
@@ -527,7 +527,7 @@ export default function CRM() {
             </button>
           </div>
           <nav aria-label="Разделы">
-            {teacher && <button className="desk-sidebar" aria-label="Быстрый поиск" title="Быстрый поиск · ⌘ K или Ctrl K" onClick={()=>show("finder")}><Search/>Поиск <kbd>⌘ K</kbd></button>}
+            {teacher && <button className="desk-sidebar" aria-label="Быстрый поиск" title="Быстрый поиск · ⌘ K или Ctrl K" onClick={()=>show("finder")}><Search/>Поиск <SearchKeys/></button>}
             {items.map(([p, label, Icon]) => (
               <button
                 key={p}

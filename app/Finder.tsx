@@ -1,10 +1,16 @@
 "use client";
 import {useEffect, useMemo, useRef, useState} from "react";
-import {CalendarDays, ChevronRight, Search, X, Wallet, NotebookPen, UserRoundPlus} from "lucide-react";
+import {CalendarDays, ChevronRight, Search, X, Wallet, NotebookPen, UserRoundPlus, Command} from "lucide-react";
 import {Avatar, Dialog, useApp} from "./common";
 import {local, lessonFormat, money} from "../lib/shared";
 import {studentDirectory,matchesSearch,searchLessons} from "../lib/desk";
 import {EmotionCat} from "./EmotionCat";
+
+export function SearchKeys(){
+ const [apple,setApple]=useState(false);
+ useEffect(()=>{setApple(/Mac|iPhone|iPad/.test(navigator.platform))},[]);
+ return <kbd aria-hidden="true">{apple?<Command/>:"Ctrl"} K</kbd>;
+}
 
 export function useFinderShortcut(allowed:boolean, open:()=>void) {
   useEffect(()=>{
@@ -35,6 +41,7 @@ export function Finder(){
  ] as const;
  return <Dialog title="Быстрый поиск">
    <div className="finder" onKeyDown={e=>{
+     if(e.nativeEvent.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
      if(e.key!=="ArrowDown"&&e.key!=="ArrowUp"&&!(e.key==="Enter"&&e.target===input.current))return;
      const choices=Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>("[data-option]"));
      if(!choices.length)return;

@@ -236,3 +236,11 @@ header.mobile .inline:has(.desk-mobile) {gap:5px}
  .ledger-control .filters label {grid-column:1}
 }
 
+.desk-sidebar kbd svg,.desk-search kbd svg {width:13px;height:13px;stroke-width:2.2;vertical-align:-2px}
+.directory-head .query-field:only-child {width:100%}
+@container roster (max-width:480px) {
+ .directory .roster-empty {padding:8px 0}
+ .directory .roster-empty img {width:min(136px,50%)}
+ .directory .roster-empty .actions {display:grid;grid-template-columns:1fr}
+}
+

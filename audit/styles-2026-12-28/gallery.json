@@ -1,0 +1,49 @@
+{
+  "browser": "159.0.8154.112",
+  "sizes": [
+    {
+      "width": 1440,
+      "height": 900,
+      "images": 56,
+      "destinations": [
+        "mint",
+        "tempo",
+        "dusk",
+        "glass"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "images": 56,
+      "destinations": [
+        "glass"
+      ]
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "images": 56,
+      "destinations": [
+        "glass"
+      ]
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "images": 56,
+      "destinations": [
+        "glass"
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "images": 56,
+      "destinations": [
+        "glass"
+      ]
+    }
+  ],
+  "errors": []
+}

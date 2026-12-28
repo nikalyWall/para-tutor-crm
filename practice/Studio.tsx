@@ -6,7 +6,7 @@ import {
  Plus, RotateCcw, Search, Undo2, Users, Video, MapPin, CircleCheck,
 } from "lucide-react";
 import { Avatar, useApp } from "../app/common";
-import {useFinderShortcut} from "../app/Finder";
+import {SearchKeys,useFinderShortcut} from "../app/Finder";
 import {EmotionCat} from "../app/EmotionCat";
 import { LessonBoard, WeekChart, Badge } from "../app/views";
 import { byStart, isPending, onCalendar, studentDirectory } from "../lib/desk";
@@ -324,7 +324,7 @@ export function Studio(props:StudioProps){
      <div className="studio-utility">
        <Logo/>
        {teacher&&<button type="button" className="desk-search" aria-label="Быстрый поиск" onClick={()=>show("finder")}>
-         <Search/><span>Найти ученика или урок</span><kbd>⌘ K</kbd>
+         <Search/><span>Найти ученика или урок</span><SearchKeys/>
        </button>}
        {teacher&&<Tools canUndo={props.canUndo} onUndo={props.onUndo}/>}
        {teacher&&<button className="guide-counter" aria-label="Задачи пробного дня" onClick={()=>show("guide")}><BookOpen/> {props.progress}/4</button>}
