@@ -24,6 +24,7 @@ import {
   State,
   local,
   Slot,
+  type Lesson,
   Person,
   money,
   labels,
@@ -149,6 +150,27 @@ export function Field({
         />
       )}
     </label>
+  );
+}
+export function Badge({ l }: { l: Lesson }) {
+  const { s } = useApp();
+  const tag = l.status === "planned" && Date.parse(l.ends) <= Date.parse(s.now)
+    ? "mark"
+    : l.proposal
+      ? "move"
+      : l.status === "planned"
+        ? l.reply
+        : l.status;
+  return (
+    <span className={"badge " + tag}>
+      {tag === "mark"
+        ? "Без отметки"
+        : tag === "move"
+          ? "Перенос"
+          : tag === "waiting" && s.me.role === "student"
+            ? "Нужен ваш ответ"
+            : labels[tag]}
+    </span>
   );
 }
 export function Empty({ children }: { children: ReactNode }) {

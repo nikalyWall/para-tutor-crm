@@ -249,3 +249,10 @@
 /* Keep highly contrasting foreground and background pairs in sync when roles change. */
 [data-look] .try-app .look-roles button {transition-property:transform,box-shadow}
 
+
+[data-look="glass"] .try-app .plan-day h2 {font-size:clamp(.91rem,3.8cqw,1.08rem);letter-spacing:-.02em}
+[data-look="glass"] .try-app .plan-group .plan-event:not(:last-child) {border-radius:0}
+[data-look="glass"] .try-app .plan-group:not(:last-child) .plan-event {border-radius:0}
+[data-look="glass"] .try-app .plan-strip .selected {background:var(--accent)}
+[data-look="glass"] .try-app .plan-fold {background:transparent}
+

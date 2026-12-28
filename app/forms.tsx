@@ -1,7 +1,8 @@
 "use client";
 import { displayCode } from "./roles";
 import { CloseDemo, Audit, Privacy } from "./access-panel";
-import { useState, FormEvent } from "react";
+import { useState, useRef, FormEvent } from "react";
+import { previewStart } from "../lib/agenda";
 import { Preferences, CopyLink } from "./personal";
 import { personalURL } from "../lib/navigation";
 import { Link2 } from "lucide-react";
@@ -86,6 +87,8 @@ export function Modal({ type, id }: { type: string; id: string }) {
   const { s, run, show, busy } = useApp(),
     [key] = useState(uid),
     [preview, setPreview] = useState<string[]>([]),
+    revision = useRef(0),
+    [dateError, setDateError] = useState(""),
     [time, pick] = useState("");
   const l = s.lessons.find((x) => x.id === id)!,
     c = s.cards.find((x) => x.student === id);
@@ -128,10 +131,15 @@ export function Modal({ type, id }: { type: string; id: string }) {
       payload.start = time;
     }
     if (type === "create") {
-      payload.start = local(data.start, s.zone).toUTC().toISO();
+      payload.start = previewStart(data.start, s.zone, next?.start);
+      if (!payload.start) {
+        setDateError("Такого местного времени нет. Выберите другое начало урока.");
+        return;
+      }
       if (!preview.length) {
+        const checked = revision.current;
         const r = await run("preview", payload);
-        if (r) setPreview(r.preview);
+        if (r && checked === revision.current) setPreview(r.preview);
         return;
       }
     }
@@ -145,11 +153,13 @@ export function Modal({ type, id }: { type: string; id: string }) {
         : "Сохранено",
     );
   }
-  const next = s.slots.find((a) =>
-    id.startsWith("time:")
+  const next = type === "create" ? s.slots.find((a) =>
+    a.teacher === s.me.id && Date.parse(a.start) > +now &&
+    (id.startsWith("time:")
       ? id.slice(5) === a.start
-      : !id || c || local(a.start, s.zone).toISODate() === id,
-  );
+      : !id || c || local(a.start, s.zone).toISODate() === id),
+  ) : undefined;
+  const manual = !next && /^\d{4}-\d{2}-\d{2}$/.test(id);
   return (
     <Dialog title={titles[type]}>
       {type === "lesson" ? (
@@ -162,7 +172,12 @@ export function Modal({ type, id }: { type: string; id: string }) {
         <form
           className="stack"
           onSubmit={submit}
-          onChange={() => setPreview([])}
+          onChange={() => {
+            if (type !== "create") return;
+            revision.current++;
+            setPreview([]);
+            setDateError("");
+          }}
         >
           {type === "student" && (
             <>
@@ -201,8 +216,10 @@ export function Modal({ type, id }: { type: string; id: string }) {
                 type="datetime-local"
                 label={"Начало · " + s.zone}
                 name="start"
-                value={next ? dt(next.start) : undefined}
+                value={next ? dt(next.start) : manual ? id + "T" + p.from : undefined}
               />
+              {manual && !preview.length && <small>Подставлено начало рабочего дня. Выберите время и проверьте его перед записью.</small>}
+              {dateError && <p className="error" role="alert">{dateError}</p>}
               <div className="two">
                 <Field
                   type="number"
@@ -226,7 +243,7 @@ export function Modal({ type, id }: { type: string; id: string }) {
                 ставки. Для разовой встречи оставьте 1.
               </small>
               {preview.length > 0 && (
-                <div className="hint">
+                <div className="hint" role="status">
                   Время свободно
                   {preview.map((x) => (
                     <div key={x}>

@@ -478,3 +478,9 @@
 [data-look] .try-app .accounts-book .totals>div {border-radius:0;border-width:0}
 [data-look] .try-app .accounts-book .totals>div:last-child {color:var(--ink);background:var(--soft)}
 
+
+[data-look] .try-app .plan .plan-event {border-radius:0}
+[data-look] .try-app .plan-group:last-child .plan-event:last-child {border-radius:0 0 var(--rad) var(--rad)}
+[data-look="dusk"] .try-app .plan :is(.plan-event,.plan-date,.plan-fold) {background-color:transparent;border-color:var(--line)}
+[data-look="dusk"] .try-app .plan .plan-event:hover {background-color:var(--soft)}
+

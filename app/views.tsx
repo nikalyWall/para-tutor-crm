@@ -29,7 +29,7 @@ import {
   suggestedSlots,
 } from "../lib/shared";
 import { balanceTotals, studentDirectory } from "../lib/desk";
-import { Avatar, useApp, Empty } from "./common";
+import { Avatar, useApp, Empty, Badge } from "./common";
 import { bookingUrl, personalURL, jumpSection } from "../lib/navigation";
 const sum = (list: any[], k: string) => list.reduce((v, r) => v + r[k], 0);
 const expired = (l: Lesson, s: State) =>
@@ -37,27 +37,7 @@ const expired = (l: Lesson, s: State) =>
 const active = (l: Lesson) => ["planned", "done", "absent"].includes(l.status);
 const upcoming = (s: State) =>
   s.lessons.find((l) => l.status === "planned" && l.ends > s.now);
-export function Badge({ l }: { l: Lesson }) {
-  const { s } = useApp();
-  const tag = expired(l, s)
-    ? "mark"
-    : l.proposal
-      ? "move"
-      : l.status === "planned"
-        ? l.reply
-        : l.status;
-  return (
-    <span className={"badge " + tag}>
-      {tag === "mark"
-        ? "Без отметки"
-        : tag === "move"
-          ? "Перенос"
-          : tag === "waiting" && s.me.role === "student"
-            ? "Нужен ваш ответ"
-            : labels[tag]}
-    </span>
-  );
-}
+export { Badge } from "./common";
 export function Commands({ l, quick = false }: { l: Lesson; quick?: boolean }) {
   const { s, show, run, busy } = useApp(),
     teacher = s.me.role === "teacher";
@@ -961,100 +941,6 @@ export function Requests() {
     </div>
   );
 }
-export function Schedule() {
-  const { s, show, go } = useApp(),
-    [n, step] = useState(0),
-    [week, mode] = useState(true),
-    now = local(s.now, s.zone),
-    day = now.plus({ days: n }),
-    start = week ? day.startOf("week") : day;
-  const days = Array.from({ length: week ? 7 : 1 }, (_, i) =>
-    start.plus({ days: i }),
-  );
-  const entries = s.lessons.filter((l) => active(l) || l.status === "request");
-  return (
-    <div className="stack schedule">
-      <div className="spread wrap">
-        <div className="inline">
-          <button
-            className="round"
-            aria-label="Назад"
-            onClick={() => step(n - (week ? 7 : 1))}
-          >
-            <ChevronLeft />
-          </button>
-          <b>
-            {start.toFormat("d MMMM")}
-            {week ? " – " + days[6].toFormat("d MMMM") : ""}
-          </b>
-          <button
-            className="round"
-            aria-label="Вперёд"
-            onClick={() => step(n + (week ? 7 : 1))}
-          >
-            <ChevronRight />
-          </button>
-        </div>
-        <div className="inline">
-          <button onClick={() => step(0)}>Сегодня</button>
-          <button
-            aria-pressed={!week}
-            className={!week ? "soft" : ""}
-            onClick={() => mode(false)}
-          >
-            День
-          </button>
-          <button
-            aria-pressed={week}
-            className={week ? "soft" : ""}
-            onClick={() => mode(true)}
-          >
-            Неделя
-          </button>
-        </div>
-      </div>
-      <div className={"planner " + (week ? "seven" : "")}>
-        {days.map((d) => (
-          <div
-            className={"day " + (d.hasSame(now, "day") ? "current" : "")}
-            key={+d}
-          >
-            <b className="cap">{d.toFormat("ccc, d")}</b>
-            {entries
-              .filter((l) => local(l.begins, s.zone).hasSame(d, "day"))
-              .map((l) =>
-                week ? (
-                  <button
-                    key={l.id}
-                    className={"event " + l.status}
-                    onClick={() => show("lesson", l.id)}
-                  >
-                    {local(l.begins, s.zone).toFormat("HH:mm")}
-                    <strong>{l.sname}</strong>
-                    <small>
-                      {l.status === "request" ? "Резерв · " : ""}
-                      {lessonFormat(l)}
-                    </small>
-                  </button>
-                ) : (
-                  <LessonRow key={l.id} l={l} />
-                ),
-              )}
-            <button
-              aria-label={"Добавить " + d.toISODate()}
-              className="text"
-              onClick={() => show("create", d.toISODate()!)}
-            >
-              <Plus /> Урок
-            </button>
-          </div>
-        ))}
-      </div>
-      <button onClick={() => go("settings")}>
-        Рабочие часы, перерывы и выходные
-      </button>
-    </div>
-  );
-}
+export { Schedule } from "./Schedule";
 export { Roster } from "./Roster";
 export { Ledger } from "./Ledger";
