@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const live = process.argv.includes("--cloud"),
-  base = live ? "https://para-tutor-demo.vercel.app" : "http://127.0.0.1:8765";
+  base = live ? "https://para-tutor-demo.vercel.app" : "http://127.0.0.1:8865";
 const b = await chromium.launch({ channel: "chrome" });
 const page = async () => {
   const p = await b.newPage({
@@ -174,7 +174,7 @@ try {
   if (session) {
     const origin = live
       ? "https://para-tutor-teacher.vercel.app"
-      : "http://teacher.localhost:8765";
+      : "http://teacher.localhost:8865";
     const r = await p.request.post(origin + "/api", {
       headers: { Origin: origin },
       data: { action: "accountClose", access: session, confirm: true },

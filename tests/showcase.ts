@@ -5,7 +5,7 @@ import { storageKey } from "../app/demo/lesson";
 const live = process.argv.includes("--cloud");
 const origin = live
   ? "https://para-tutor-demo.vercel.app"
-  : "http://127.0.0.1:8765";
+  : "http://127.0.0.1:8865";
 const url = origin + "/demo";
 const capture = async (p: Page, name: string) => {
   await p.evaluate(async () => {

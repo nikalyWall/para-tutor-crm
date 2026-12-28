@@ -7,7 +7,7 @@ async function main() {
   });
   try {
     const p = await b.newPage();
-    await p.goto("http://127.0.0.1:8766");
+    await p.goto("http://127.0.0.1:8866");
     await p.getByRole("link", { name: "Открыть демо-профили" }).click();
     await p.getByRole("button", { name: /Анна Белова/ }).click();
     await p

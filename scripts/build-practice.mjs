@@ -120,15 +120,16 @@ const html = `<!doctype html><html lang="ru"><head>
 <meta name="theme-color" content="#123f37"><title>Пара · Пробный кабинет репетитора</title>
 <link rel="icon"><style>${fonts}\n${css}</style></head>
 <body><div id="root">Откройте этот файл в браузере с поддержкой JavaScript.</div><script>(()=>{${artwork}${js}})()</script><!--\n${licenses}\n--></body></html>`;
-mkdirSync("outputs", { recursive: true });
-const dest = looks ? "outputs/Пара — четыре стиля.html" : "outputs/Пара — пробный кабинет.html";
+const outputDir = process.argv.includes("--preview") ? ".tools/preview" : "outputs";
+mkdirSync(outputDir, { recursive: true });
+const dest = looks ? outputDir + "/Пара — четыре стиля.html" : outputDir + "/Пара — пробный кабинет.html";
 writeFileSync(dest, html);
 if (looks) {
   // A direct offline entry point. Keep the four-style comparison's saved choice intact.
   const graphite = html
     .replace('<html lang="ru">','<html lang="ru" data-entry="glass" data-look="glass">')
     .replace('name="theme-color" content="#123f37"', 'name="theme-color" content="#020203"');
-  writeFileSync("outputs/Пара — Стекло.html",graphite);
+  writeFileSync(outputDir + "/Пара — Стекло.html",graphite);
 }
 console.log(
   dest,

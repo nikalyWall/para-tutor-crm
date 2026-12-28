@@ -1,10 +1,10 @@
 import { chromium, Page } from "playwright";
 import assert from "node:assert/strict";
 
-const root = "http://127.0.0.1:8765";
-const teacher = "http://teacher.localhost:8765";
-const student = "http://student.localhost:8765";
-const site = "http://site.localhost:8765";
+const root = "http://127.0.0.1:8865";
+const teacher = "http://teacher.localhost:8865";
+const student = "http://student.localhost:8865";
+const site = "http://site.localhost:8865";
 const button = (p: Page, name: string) =>
   p.getByRole("button", { name, exact: true });
 const link = (p: Page, name: string) =>

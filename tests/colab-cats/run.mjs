@@ -11,11 +11,11 @@ const practice = pathToFileURL(
   resolve("outputs/Пара — пробный кабинет.html"),
 ).href;
 const URLS = {
-  hub: "http://127.0.0.1:8765/",
-  pupils: "http://teacher.localhost:8765/students",
-  teacher: "http://teacher.localhost:8765/",
-  guest: "http://site.localhost:8765/t/anna",
-  student: "http://student.localhost:8765/",
+  hub: "http://127.0.0.1:8865/",
+  pupils: "http://teacher.localhost:8865/students",
+  teacher: "http://teacher.localhost:8865/",
+  guest: "http://site.localhost:8865/t/anna",
+  student: "http://student.localhost:8865/",
 };
 const devices = {
   compact: [320, 568, 2],
@@ -96,7 +96,7 @@ async function exercise(name) {
   page.on("request", (r) => {
     if (
       /^https?:/.test(r.url()) &&
-      !/^http:\/\/(127\.0\.0\.1|(?:teacher|site|student)\.localhost):8765\//.test(
+      !/^http:\/\/(127\.0\.0\.1|(?:teacher|site|student)\.localhost):8865\//.test(
         r.url(),
       )
     )

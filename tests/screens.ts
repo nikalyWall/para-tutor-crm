@@ -5,7 +5,7 @@ async function main() {
     channel: process.env.CHROME_CHANNEL || "chrome",
     headless: true,
   });
-  const base = "http://127.0.0.1:8765";
+  const base = "http://127.0.0.1:8865";
   const errors: string[] = [];
   try {
     for (const role of ["site", "teacher", "student"]) {
@@ -23,7 +23,7 @@ async function main() {
       });
       p.on("pageerror", (e) => errors.push(e.message));
       try {
-        await p.goto(role === "site" ? "http://site.localhost:8765/" : base);
+        await p.goto(role === "site" ? "http://site.localhost:8865/" : base);
         if (role !== "site")
           await p
             .getByRole("button", {

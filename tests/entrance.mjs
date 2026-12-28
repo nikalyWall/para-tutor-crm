@@ -3,7 +3,7 @@ import { chromium } from "playwright";
 const b = await chromium.launch({ channel: "chrome" });
 const base = process.argv.includes("--cloud")
   ? "https://para-tutor-demo.vercel.app"
-  : "http://127.0.0.1:8765";
+  : "http://127.0.0.1:8865";
 try {
   const p = await b.newPage();
   const errors = [];
