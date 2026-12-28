@@ -1,0 +1,66 @@
+"""Collect a shareable source tree, explicitly excluding local data and build output."""
+from pathlib import Path
+from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
+import hashlib
+import json
+from tempfile import NamedTemporaryFile
+
+root = Path(__file__).resolve().parent.parent
+title = "Пара — SaaS"
+out = root / "outputs"
+out.mkdir(exist_ok=True)
+target = out / (title + ".zip")
+allowed = {
+    "app": {".tsx", ".ts", ".css"},
+    "lib": {".ts"},
+    "database": {".sql"},
+    "scripts": {".mjs", ".ts", ".py"},
+    "tests": {".mjs", ".ts", ".json"},
+    "practice": {".tsx", ".css"},
+    "ui": {".tsx", ".ts", ".css"},
+    "public": {".html", ".js", ".css", ".woff2", ".webp", ".jpg", ".svg", ".png", ".txt", ".mp4"}
+}
+filenames = [
+    ".env.example", ".gitignore", "README.md", "DESIGN.md", "AGENTS.md",
+    "package.json", "package-lock.json", "next.config.mjs", "tsconfig.json",
+    "Открыть конструктор.command", "Остановить конструктор.command",
+]
+for folder, types in allowed.items():
+    for p in sorted((root / folder).rglob("*")):
+        if p.is_symlink():
+            raise ValueError(f"Символьная ссылка {p}")
+        if p.is_file() and not p.name.startswith("."):
+            if p.suffix not in types or any(name.startswith(".") for name in p.relative_to(root).parts):
+                raise ValueError(f"Проверьте файл {p}")
+            filenames.append(p.relative_to(root).as_posix())
+original = json.loads((root / "tests/promo.sha256.json").read_text())
+assert len(original) == 56
+assert set(f for f in filenames if f.startswith("public/")) == {
+    "public/" + f for f in original
+} | {"public/192.png", "public/512.png"}
+for name, digest in original.items():
+    assert hashlib.sha256((root / "public" / name).read_bytes()).hexdigest() == digest, name
+
+with NamedTemporaryFile(dir=out, delete=False) as f:
+    tmp = Path(f.name)
+try:
+    with ZipFile(tmp, "w") as z:
+        for name in filenames:
+            item = root / name
+            if not item.is_file() or item.is_symlink():
+                raise ValueError(name)
+            compress = ZIP_STORED if item.suffix in {".webp", ".jpg", ".woff2", ".mp4"} else ZIP_DEFLATED
+            z.write(item, title + "/" + name, compress_type=compress)
+    with ZipFile(tmp) as z:
+        assert z.testzip() is None
+        assert len(z.namelist()) == len(set(filenames))
+        for name in filenames:
+            path = title + "/" + name
+            assert z.read(path) == (root / name).read_bytes()
+            if name.endswith(".command"):
+                assert (z.getinfo(path).external_attr >> 16) & 0o100
+    tmp.replace(target)
+finally:
+    tmp.unlink(missing_ok=True)
+print(f"Проверено {len(filenames)} файлов · {target.stat().st_size/1_000_000:.1f} МБ · {target}")
+

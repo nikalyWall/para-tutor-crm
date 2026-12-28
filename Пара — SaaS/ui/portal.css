@@ -1,0 +1,110 @@
+@scope (.work) {
+  .family {
+    max-width: 1160px;
+    padding: 0 clamp(18px, 4vw, 56px) 72px;
+    margin: auto;
+  }
+  .family > header {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--edge);
+  }
+  .family .f-name {
+    display: flex;
+    gap: 24px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 40px 0;
+  }
+  .f-name h1 {
+    margin: 8px 0 12px;
+  }
+  .f-name img {
+    object-fit: contain;
+  }
+  .f-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  .family h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 22px;
+  }
+  .family h2 svg {
+    width: 20px;
+    height: 20px;
+  }
+  .f-lesson {
+    display: grid;
+    gap: 10px;
+  }
+  .f-lesson h2 {
+    margin-top: 8px;
+    font-size: 25px;
+  }
+  .f-actions {
+    margin-top: 12px;
+  }
+  .f-offer {
+    padding: 16px;
+    display: grid;
+    gap: 12px;
+    background: var(--top);
+    border-radius: 12px;
+  }
+  .f-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--blue);
+    font-size: 14px;
+  }
+  .f-task {
+    white-space: pre-line;
+  }
+  .f-log {
+    padding-top: 12px;
+    border-top: 1px solid var(--edge);
+  }
+  .f-toast {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #dcf7e9;
+    color: #1c412d;
+    border-radius: 16px;
+    padding: 12px 18px;
+    font-size: 14px;
+    max-width: 92vw;
+  }
+  @media (max-width: 760px) {
+    .family {
+      max-width: 580px;
+    }
+    .family .f-name {
+      gap: 8px;
+      padding: 28px 0;
+    }
+    .f-name img {
+      width: 22%;
+      height: auto;
+    }
+    .f-name p {
+      font-size: 14px;
+    }
+    .family h2 {
+      font-size: 20px;
+    }
+    .f-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .family .f-lesson h2 {
+      font-size: 22px;
+    }
+  }
+}

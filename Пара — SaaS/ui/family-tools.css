@@ -1,0 +1,111 @@
+:is(.ft-thread, .ft-bot, .para-install) {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  align-content: start;
+}
+:is(.ft-thread, .ft-bot, .para-install) :is(h3, p) {
+  margin: 0;
+}
+:is(.ft-thread, .ft-bot, .para-install) h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+:is(.ft-thread, .ft-bot, .para-install) p,
+.ft-log > span {
+  color: var(--muted, #b9bbc3);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ft-thread svg,
+.ft-bot svg,
+.ft-copy svg,
+.para-install svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.65;
+  vertical-align: middle;
+}
+.ft-log {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 320px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ft-message {
+  background: var(--soft, #25252a);
+  color: var(--ink, #f5f5f8);
+  border-radius: 14px 14px 14px 4px;
+  padding: 10px 14px;
+  font-size: 14px;
+  width: fit-content;
+  max-width: 90%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ft-message small {
+  font-size: 12px;
+  display: block;
+  opacity: 0.76;
+  margin-bottom: 4px;
+}
+.ft-message[data-mine="true"] {
+  align-self: end;
+  background: var(--accent, #a9d1ff);
+  color: var(--on-accent, #12151a);
+  border-radius: 14px 14px 4px 14px;
+}
+.ft-thread form,
+.ft-copy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.ft-thread form textarea,
+.ft-copy input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  color: inherit;
+  background: var(--soft, #202024);
+  border: 1px solid var(--line, #ffffff18);
+  border-radius: 12px;
+  font-size: 15px;
+  resize: vertical;
+  max-height: 120px;
+}
+.ft-thread form button,
+.ft-copy button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 14px;
+  background: var(--accent, #a9d1ff);
+  color: var(--on-accent, #12151a);
+  font-size: 14px;
+}
+.ft-copy input {
+  width: 0;
+}
+.ft-bot button,
+.para-install button {
+  justify-self: start;
+}
+.ft-bot [role="alert"],
+.ft-thread [role="alert"] {
+  color: #ffa7a2;
+}
+@media (max-width: 720px) {
+  .ft-thread form textarea,
+  .ft-copy input {
+    font-size: 16px;
+  }
+}
