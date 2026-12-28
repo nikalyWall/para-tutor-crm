@@ -23,7 +23,7 @@
   padding: clamp(8px, 2vw, 24px) 0 24px;
   text-align: center;
 }
-.roster-empty img {
+.roster-empty .emotion-cat {
   width: min(100%, clamp(136px, 19vw, 200px));
   height: auto;
 }

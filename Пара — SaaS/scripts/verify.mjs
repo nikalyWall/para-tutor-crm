@@ -83,6 +83,8 @@ try {
     ? tasks
     : [
         "promo",
+        "mascot",
+        "trial",
         "design",
         "onboarding",
         "film",
@@ -101,6 +103,8 @@ try {
         "notifications",
         "manual",
         "promo",
+        "mascot",
+        "trial",
         "design",
         "onboarding",
         "film",

@@ -1,5 +1,6 @@
 "use client";
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import dynamic from "next/dynamic";
 import { X } from "lucide-react";
 import Film from "./Film";
 import Hero from "./Hero";
@@ -14,8 +15,14 @@ import "./para.css";
 
 type Demo = { role: DemoRole; look: DemoLook };
 
-// The original practice bundle is tab-local. Only these closed sets of demo
-// values are passed to the iframe. Real account data is never embedded here.
+const Practice = dynamic(() => import("../../practice/Practice"), {
+  loading: () => (
+    <p role="status" className="trial-status">
+      Открываем кабинет…
+    </p>
+  ),
+});
+
 function Cabinet({
   role,
   look,
@@ -24,6 +31,10 @@ function Cabinet({
   close,
 }: Demo & { done: boolean; signed: boolean; close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [theme, setTheme] = useState(look);
+  const [styles, setStyles] = useState<"pending" | "ready" | "error">(
+    "pending",
+  );
   useLayoutEffect(() => {
     const dialog = ref.current!;
     const restore = document.body.style.overflow;
@@ -34,17 +45,15 @@ function Cabinet({
       document.body.style.overflow = restore;
     };
   }, []);
-  const frame = `<!doctype html><html lang="ru" data-landing-role="${role}" data-landing-look="${look}" data-lesson="${done ? "done" : "planned"}">
-  <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; form-action 'none'; object-src 'none'">
-  <title>Пара · Пробный кабинет</title><link rel="stylesheet" href="/fonts.css"><link rel="stylesheet" href="/guest.css"></head>
-  <body><div id="root"></div><script src="/guest.js"></script></body></html>`;
   return (
     <dialog
       className="para-dialog"
       aria-label="Пробный кабинет"
       ref={ref}
-      onCancel={close}
+      onCancel={(e) => {
+        // A nested dialog (e.g. search) owns the first Escape.
+        if (e.target === e.currentTarget) close();
+      }}
       onClick={(e) => {
         if (e.target === ref.current) close();
       }}
@@ -64,7 +73,42 @@ function Cabinet({
           <span>Закрыть</span> <X />
         </button>
       </div>
-      <iframe title="Демо Пары" srcDoc={frame} />
+      <section className="trial-viewport" aria-label="Демо Пары">
+        <link
+          rel="stylesheet"
+          href="/practice.css"
+          onLoad={() => setStyles("ready")}
+          onError={() => setStyles("error")}
+        />
+        {styles === "error" ? (
+          <p role="alert" className="trial-status">
+            Не удалось загрузить оформление. Закройте кабинет и попробуйте ещё
+            раз.
+          </p>
+        ) : (
+          <>
+            {styles === "pending" && (
+              <p className="trial-status" role="status">
+                Открываем кабинет…
+              </p>
+            )}
+            <div
+              className="trial-scroll"
+              data-look={theme}
+              hidden={styles !== "ready"}
+            >
+              <div className="trial-body">
+                <Practice
+                  role={role}
+                  look={theme}
+                  setLook={setTheme}
+                  done={done}
+                />
+              </div>
+            </div>
+          </>
+        )}
+      </section>
     </dialog>
   );
 }

@@ -11,7 +11,6 @@ import {
   Send,
 } from "lucide-react";
 import {
-  art,
   blockTitles,
   templates,
   contactLinks,
@@ -22,11 +21,8 @@ import { DocLink } from "./Documents";
 import { cost, money } from "../lib/shared";
 import "./teacher-site.css";
 
-export function picture(key: string) {
-  return key.startsWith("pic:")
-    ? "/picture/" + key.slice(4)
-    : art[key as keyof typeof art]?.[0] || "";
-}
+import { SiteArt } from "./SiteArt";
+
 type Props = {
   site: Site;
   mode?: "live" | "edit" | "preview";
@@ -74,7 +70,7 @@ export function TeacherSite({
       .join("")
       .toUpperCase() || "А";
   const target = blocks.find((b) => b.kind === "contact");
-  const cover = picture(s.image);
+  const cover = s.image !== "none";
   function jump(id?: string) {
     if (!id) return;
     if (edit) onSelect?.(id);
@@ -155,10 +151,10 @@ export function TeacherSite({
               </div>
               {cover && (
                 <div className="t-art" data-photo={s.image.startsWith("pic:")}>
-                  <img
+                  <SiteArt
+                    image={s.image}
                     alt={s.image.startsWith("pic:") ? s.name : ""}
-                    src={cover}
-                    fetchPriority="high"
+                    priority
                   />
                 </div>
               )}
@@ -218,9 +214,7 @@ export function TeacherSite({
       case "photo":
         return (
           <figure className="t-figure">
-            {picture(b.image) && (
-              <img loading="lazy" src={picture(b.image)} alt={b.title} />
-            )}
+            <SiteArt image={b.image} alt={b.title} />
             {b.title && <figcaption>{b.title}</figcaption>}
           </figure>
         );

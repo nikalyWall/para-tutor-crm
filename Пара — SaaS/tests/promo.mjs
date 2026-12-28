@@ -35,10 +35,19 @@ async function run(width, height) {
     root.getByRole("button", { name, exact: true });
   const press = (target) => (mobile ? target.tap() : target.click());
   const dialog = page.getByRole("dialog", { name: "Пробный кабинет" });
-  const frame = dialog.frameLocator("iframe");
+  const frame = dialog.locator(".trial-viewport");
   async function checkCabinet(role, look = "glass") {
     await frame.locator("main h1").waitFor();
-    assert.equal(await frame.locator("html").getAttribute("data-look"), look);
+    assert.equal(await page.locator("iframe").count(), 0);
+    if (look === "glass")
+      await page.screenshot({
+        path: ".local/demo-" + role + "-" + width + ".png",
+      });
+    assert.equal(await page.locator("html").getAttribute("data-look"), "glass");
+    assert.equal(
+      await frame.locator(".trial-scroll").getAttribute("data-look"),
+      look,
+    );
     assert.equal(
       await button(role, frame.locator(".look-roles")).getAttribute(
         "aria-pressed",
@@ -48,7 +57,7 @@ async function run(width, height) {
     );
     assert.equal(
       await frame
-        .locator("html")
+        .locator(".trial-scroll")
         .evaluate((root) => root.scrollWidth <= root.clientWidth),
       true,
       "Кабинет шире окна",
@@ -105,13 +114,13 @@ async function run(width, height) {
     }
     const lesson = page.locator("#lesson");
     await press(button("Урок проведён", lesson));
-    await lesson.locator('img[data-mood="happy"]').waitFor();
+    await lesson.locator('[data-mood="happy"]').waitFor();
     await press(button("Открыть кабинет родителя", page.locator("#family")));
     await checkCabinet("Родитель");
     await frame.getByText(/Последний урок прошёл .* и длился 1\s*ч/).waitFor();
     await close();
     await press(button("Повторить", lesson));
-    await lesson.locator('img[data-mood="curious"]').waitFor();
+    await lesson.locator('[data-mood="curious"]').waitFor();
     if (mobile) {
       await page.setViewportSize({ width: 667, height: 256 });
       await press(button("Меню", header));

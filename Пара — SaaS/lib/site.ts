@@ -38,13 +38,14 @@ export const templates = {
   },
 } as const;
 export const art = {
-  study: ["/study.svg", "Учёба"],
-  kitten: ["/cat-curious.webp", "Котёнок"],
-  geometry: ["/geometry.svg", "Геометрия"],
-  bloom: ["/bloom.webp", "Цветы"],
-  cat: ["/reading-cat.svg", "Чтение"],
-  pencils: ["/pencils.webp", "Карандаши"],
-  none: ["", "Без картинки"],
+  study: { src: "/study.svg", label: "Учёба" },
+  kitten: { pose: "curious", label: "Котёнок" },
+  happy: { pose: "happy", label: "Котёнок машет лапой" },
+  geometry: { src: "/geometry.svg", label: "Геометрия" },
+  bloom: { src: "/bloom.webp", label: "Цветы" },
+  cat: { pose: "reading", label: "Чтение" },
+  pencils: { src: "/pencils.webp", label: "Карандаши" },
+  none: { src: "", label: "Без картинки" },
 } as const;
 export const blockTitles = {
   hero: "Обложка",

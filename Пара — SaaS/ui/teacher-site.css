@@ -81,7 +81,7 @@
 .teacher-page :is(h2, blockquote, .t-fee strong) {
   font-size: clamp(32px, 4.25cqi, 60px);
 }
-.teacher-page svg {
+.teacher-page svg:not(:where(.emotion-cat > svg)) {
   width: 1.2em;
   height: 1.2em;
   stroke-width: 1.75;
@@ -199,7 +199,7 @@
   display: grid;
   place-items: center;
 }
-.teacher-page .t-art img {
+.teacher-page .t-art :is(img, .emotion-cat) {
   display: block;
   max-width: 100%;
   width: 100%;
@@ -225,7 +225,7 @@
   width: 48%;
   order: -1;
 }
-.teacher-page .t-hero[data-layout="center"] .t-art img {
+.teacher-page .t-hero[data-layout="center"] .t-art :is(img, .emotion-cat) {
   max-height: 280px;
 }
 .teacher-page .t-two,
@@ -291,7 +291,7 @@
   max-width: 34ch;
   line-height: 1.15;
 }
-.teacher-page .t-figure img {
+.teacher-page .t-figure :is(img, .emotion-cat) {
   display: block;
   max-height: 64cqi;
   width: 100%;

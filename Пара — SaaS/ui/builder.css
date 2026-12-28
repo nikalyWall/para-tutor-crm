@@ -1,4 +1,20 @@
 @scope (.work) to (.teacher-page) {
+  .ed-publication-result {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .ed-publication-result .emotion-cat {
+    width: clamp(104px, 12vw, 132px);
+    flex: none;
+  }
+  @media (max-width: 520px) {
+    .ed-publication-result {
+      flex-direction: column;
+      text-align: center;
+      gap: 10px;
+    }
+  }
   .ed-shell {
     display: grid;
     grid-template-columns: clamp(326px, 25vw, 368px) minmax(0, 1fr);
@@ -247,7 +263,7 @@
     border-color: var(--blue);
     box-shadow: inset 0 0 0 1px var(--blue);
   }
-  .ed-themes span {
+  .ed-themes button > span {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -261,12 +277,12 @@
     padding: 12px;
     height: 76px;
   }
-  .ed-themes img {
+  .ed-themes :is(img, .emotion-cat) {
     width: 54%;
     height: 50px;
     object-fit: contain;
   }
-  .ed-themes svg {
+  .ed-themes svg:not(:where(.emotion-cat > svg)) {
     color: var(--blue);
     width: 16px;
   }
@@ -307,7 +323,7 @@
     font-size: 13px;
     color: var(--dim);
   }
-  .ed-grid-art img {
+  .ed-grid-art :is(img, .emotion-cat) {
     width: 100%;
     height: 44px;
     object-fit: contain;

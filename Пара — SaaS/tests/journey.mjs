@@ -79,6 +79,28 @@ try {
     "Анна Соколова",
   );
   assert.equal((await api(p, "space")).plan, "crm");
+  const gallery = p.locator(".ed-grid-art");
+  for (const [label, mood] of [
+    ["Котёнок", "curious"],
+    ["Чтение", "reading"],
+    ["Котёнок машет лапой", "happy"],
+  ]) {
+    await click(label, gallery);
+    const cat = p.locator(
+      '.t-hero .emotion-cat[data-mood="' + mood + '"] > svg',
+    );
+    await cat.waitFor();
+    const ratio = await cat.evaluate(
+      (el) =>
+        el.getBoundingClientRect().width /
+        el.parentElement.getBoundingClientRect().width,
+    );
+    assert.ok(
+      Math.abs(ratio - 1) < 0.01,
+      "Проверьте размер иллюстрации преподавателя",
+    );
+    await shot(p, "studio-" + mood);
+  }
   await field("Предмет", "Физика");
   await field("Заголовок", "Физика в примерах");
   await click("Запись", p.locator(".ed-tabs"));
@@ -96,6 +118,8 @@ try {
   await guest.goto("/t/" + tag);
   await guest.getByRole("heading", { name: "Физика в примерах" }).waitFor();
   await assertScreen(guest);
+  await guest.locator('.t-hero .emotion-cat[data-mood="happy"] svg').waitFor();
+  assert.equal(await guest.locator("audio").count(), 0);
   await shot(guest, "published-mobile");
   await click("Выбрать время", guest);
   await guest.locator(".time-grid button").first().click();
@@ -247,8 +271,14 @@ try {
   await child.reload();
   await child.getByText("Нет связи", { exact: true }).waitFor();
   assert.ok(!(await child.content()).includes("Роман Примеров"));
+  await child.locator('.emotion-cat[data-mood="offline"] svg').waitFor();
+  assert.equal(
+    await child.locator('img, script, iframe, link[rel="stylesheet"]').count(),
+    0,
+  );
+  await child.screenshot({ path: ".local/offline.png" });
   await child.context().setOffline(false);
-  await child.reload();
+  await child.getByRole("link", { name: "Повторить" }).click();
   await child.getByText("Страница 8, номер 4", { exact: true }).waitFor();
   console.log("Установка PWA доступна, офлайн-экран без данных учеников");
 

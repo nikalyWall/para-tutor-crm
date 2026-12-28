@@ -28,7 +28,11 @@ export function SearchKeys() {
   return <kbd aria-hidden="true">{apple ? <Command /> : "Ctrl"} K</kbd>;
 }
 
-export function useFinderShortcut(allowed: boolean, open: () => void) {
+export function useFinderShortcut(
+  allowed: boolean,
+  open: () => void,
+  insideTrial = false,
+) {
   useEffect(() => {
     if (!allowed) return;
     const listen = (e: KeyboardEvent) => {
@@ -39,7 +43,9 @@ export function useFinderShortcut(allowed: boolean, open: () => void) {
         !(e.ctrlKey || e.metaKey) ||
         e.shiftKey ||
         e.code !== "KeyK" ||
-        document.querySelector("dialog[open]")
+        document.querySelector(
+          insideTrial ? "dialog[open]:not(.para-dialog)" : "dialog[open]",
+        )
       )
         return;
       e.preventDefault();
@@ -47,7 +53,7 @@ export function useFinderShortcut(allowed: boolean, open: () => void) {
     };
     document.addEventListener("keydown", listen);
     return () => document.removeEventListener("keydown", listen);
-  }, [allowed, open]);
+  }, [allowed, open, insideTrial]);
 }
 
 const pageSize = { students: 5, lessons: 6 };

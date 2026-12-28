@@ -30,7 +30,7 @@ import {
 import { cost, formats, money } from "../lib/shared";
 import { type Plan } from "../lib/plans";
 import { Field, Alert } from "./Basics";
-import { picture } from "./TeacherSite";
+import { SiteArt } from "./SiteArt";
 import { message } from "../lib/client";
 
 export type Tab = "blocks" | "theme" | "contact" | "publish";
@@ -86,7 +86,7 @@ function Images({
     <div className="w-stack ed-images">
       <div className="w-label">Иллюстрация или фото</div>
       <div className="ed-grid-art">
-        {Object.entries(art).map(([k, [src, name]]) => (
+        {Object.entries(art).map(([k, { label: name }]) => (
           <button
             key={k}
             type="button"
@@ -95,7 +95,7 @@ function Images({
             aria-pressed={value === k}
             onClick={() => update(k)}
           >
-            {src ? <img src={src} alt="" /> : "Нет"}
+            {k === "none" ? "Нет" : <SiteArt image={k} preview />}
           </button>
         ))}
         {value.startsWith("pic:") && (
@@ -105,7 +105,7 @@ function Images({
             aria-pressed="true"
             disabled
           >
-            <img src={picture(value)} alt="" />
+            <SiteArt image={value} preview />
           </button>
         )}
       </div>
@@ -207,7 +207,7 @@ export function Inspector({
                 }}
               >
                 Аа
-                <img alt="" src={picture(t.image)} />
+                <SiteArt image={t.image} preview />
               </span>
               <span>
                 {t.name}

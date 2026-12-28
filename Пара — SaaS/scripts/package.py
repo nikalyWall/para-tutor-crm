@@ -15,10 +15,10 @@ allowed = {
     "lib": {".ts"},
     "database": {".sql"},
     "scripts": {".mjs", ".ts", ".py"},
-    "tests": {".mjs", ".ts", ".json", ".html", ".css", ".js"},
-    "practice": {".tsx", ".css"},
+    "tests": {".mjs", ".ts", ".json", ".html", ".css", ".js", ".webp"},
+    "practice": {".tsx", ".ts", ".css"},
     "ui": {".tsx", ".ts", ".css", ".json"},
-    "public": {".html", ".js", ".css", ".woff2", ".webp", ".jpg", ".svg", ".png", ".txt", ".mp4"}
+    "public": {".m4a", ".css", ".woff2", ".webp", ".jpg", ".svg", ".png", ".txt", ".mp4"}
 }
 filenames = [
     ".env.example", ".gitignore", "README.md", "DESIGN.md", "AGENTS.md",
@@ -35,10 +35,13 @@ for folder, types in allowed.items():
             filenames.append(p.relative_to(root).as_posix())
 original = json.loads((root / "tests/promo.sha256.json").read_text())
 assert len(original) == 56
-fixture = {"index.html", "page.js", "page.css"}
+fixture = {p.name for p in (root / "tests/fixtures/promo").iterdir() if not p.name.startswith(".")}
+assert len(fixture) == 14 and fixture.issubset(original), "Unexpected reference file"
+assert all(not f.endswith(".webp") or f == "tests/fixtures/promo/" + Path(f).name
+           for f in filenames if f.startswith("tests/")), "Unexpected image"
 assert set(f for f in filenames if f.startswith("public/")) == {
     "public/" + f for f in original if f not in fixture
-} | {"public/192.png", "public/512.png"}
+} | {"public/192.png", "public/512.png", "public/meow.m4a"}
 for name, digest in original.items():
     folder = "tests/fixtures/promo" if name in fixture else "public"
     assert hashlib.sha256((root / folder / name).read_bytes()).hexdigest() == digest, name

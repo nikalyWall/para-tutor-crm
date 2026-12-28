@@ -121,7 +121,7 @@ input:focus-visible {
   aspect-ratio: 1.75;
   isolation: isolate;
 }
-.try-scene .kitten img,
+.try-scene .kitten .emotion-cat,
 .try-scene .school-sky {
   position: absolute;
   inset: 0;

@@ -31,14 +31,45 @@ html:has(.para-landing) {
 }
 .para-landing .p-prices a {
   text-decoration: none;
-  transition: opacity 0.2s;
+  transition:
+    opacity 160ms ease,
+    transform 160ms var(--ease);
 }
 .para-landing .p-choose svg {
   width: 18px;
   height: 18px;
 }
 
-@scope (.para-landing) to (.p-pricing) {
+/* Keep the embedded CRM's native controls and the marketing layout independent. */
+.trial-viewport {
+  container: trial / size;
+  contain: layout paint;
+  isolation: isolate;
+  overflow: hidden;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  background: #070708;
+}
+.trial-scroll {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color-scheme: light;
+  text-align: start;
+}
+.trial-body {
+  min-height: 100%;
+}
+.trial-scroll:has(dialog[open]) {
+  overflow: hidden;
+}
+.trial-status {
+  color: #bdbdc3;
+  text-align: center;
+  padding: 40px 20px;
+}
+@scope (.para-landing) to (.p-pricing, .trial-viewport) {
   :scope {
     --fg: #f8f8f9;
     --dim: #babac1;
@@ -140,7 +171,7 @@ html:has(.para-landing) {
     outline: 2px solid #a7ceff;
     outline-offset: 4px;
   }
-  :scope svg {
+  :scope svg:not(:where(.emotion-cat > svg)) {
     fill: none;
     stroke: currentColor;
     display: inline-block;
@@ -289,16 +320,6 @@ html:has(.para-landing) {
   }
   .para-dialog > div > button:hover {
     color: #9accff;
-  }
-  .para-dialog iframe {
-    flex: 1;
-    min-height: 0;
-    border: 0;
-    width: 100%;
-    background: #070708;
-  }
-  .para-dialog p {
-    padding: 24px;
   }
   @media (max-width: 950px) {
     :scope .para-features {
@@ -777,11 +798,11 @@ html:has(.para-landing) {
     justify-content: center;
     align-items: center;
   }
-  .para-school img {
+  .para-school :is(img, .emotion-cat) {
     height: auto;
     transition: transform 0.55s var(--ease);
   }
-  .para-school img:nth-child(2) {
+  .para-school .emotion-cat {
     width: 60%;
   }
   .para-school img:first-child,
@@ -799,7 +820,7 @@ html:has(.para-landing) {
     bottom: 10%;
     transform: rotate(12deg);
   }
-  .para-release span {
+  .para-release > span {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -811,14 +832,16 @@ html:has(.para-landing) {
     font-weight: 500;
     box-shadow: 0 4px 24px #0004;
   }
-  .para-release:hover img:nth-child(2) {
-    transform: translateY(-4px) rotate(3deg);
-  }
-  .para-release:hover img:first-child {
-    transform: translate(-12%, -12%) rotate(-24deg);
-  }
-  .para-release:hover img:last-child {
-    transform: translate(12%, 8%) rotate(20deg);
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .para-release:hover .emotion-cat {
+      transform: translateY(-4px) rotate(3deg);
+    }
+    .para-release:hover img:first-child {
+      transform: translate(-12%, -12%) rotate(-24deg);
+    }
+    .para-release:hover img:last-child {
+      transform: translate(12%, 8%) rotate(20deg);
+    }
   }
   @media (max-width: 1200px), (max-height: 856px) {
     .para-float .para-looks-link {
@@ -927,13 +950,75 @@ html:has(.para-landing) {
     width: 16px;
     height: 16px;
   }
-  .para-pet img {
+  :scope .para-kitten-button {
+    position: relative;
+    display: block;
+    padding: 0;
+    border-radius: 32px;
+    cursor: pointer;
+    transition: transform 160ms var(--ease);
     width: 100%;
     height: auto;
     max-width: 600px;
     margin: auto;
   }
+  .para-meow {
+    display: flex;
+    position: absolute;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    bottom: 1%;
+    right: 0;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.25;
+    background: #252524;
+    border: 1px solid #ffffff24;
+    border-radius: 24px;
+    color: #e5e5e6;
+    transition:
+      transform 160ms var(--ease),
+      color 160ms ease,
+      background-color 160ms ease;
+  }
+  :scope .para-meow svg {
+    width: 15px;
+    height: 15px;
+  }
+  :scope .para-kitten-button[data-speaking] .para-meow {
+    color: #121312;
+    background: #a5efd9;
+    transform: translateY(-3px);
+  }
+  .para-meow-fallback {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :scope .para-kitten-button[data-speaking] .para-meow {
+      transform: none;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .para-kitten-button:hover .para-meow {
+      transform: translateY(-2px);
+      background: #41413e;
+    }
+  }
   @media (max-width: 950px) {
+    .para-pet {
+      width: 100%;
+    }
+    .para-meow {
+      padding: 6px 9px;
+      bottom: 2%;
+      font-size: 12px;
+    }
     :scope {
       padding: 24px;
     }
@@ -949,7 +1034,7 @@ html:has(.para-landing) {
     .para-example h2 {
       margin: 24px auto 16px;
     }
-    .para-pet img {
+    :scope .para-kitten-button {
       max-width: 360px;
     }
     .para-lesson .para-action {
@@ -978,7 +1063,10 @@ html:has(.para-landing) {
     min-height: 2.8em;
   }
   .para-switch {
-    display: inline-flex;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    isolation: isolate;
+    position: relative;
     align-items: center;
     padding: 4px;
     gap: 4px;
@@ -987,16 +1075,32 @@ html:has(.para-landing) {
     border-radius: 32px;
     margin: 48px auto 32px;
   }
+  .para-switch::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 4px auto 4px 4px;
+    width: calc(50% - 6px);
+    background: #323236;
+    border-radius: 32px;
+  }
+  .para-switch[data-family="true"]::before {
+    transform: translateX(calc(100% + 4px));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .para-switch:not(:has(:focus-visible))::before {
+      transition: transform 200ms var(--ease);
+    }
+  }
   .para-switch button {
     font-size: 14px;
     min-height: 40px;
     border-radius: 32px;
     color: var(--dim);
-    padding: 8px 20px;
+    padding: 8px 16px;
   }
   .para-switch button[aria-pressed="true"] {
     color: white;
-    background: #323236;
   }
   .para-switch button:hover {
     color: white;
@@ -1016,7 +1120,7 @@ html:has(.para-landing) {
     box-shadow:
       0 0 0 1px #55565d,
       0 12px 36px #0006;
-    animation: sana-enterprise-ai-platform-show 0.3s ease-out;
+    animation: sana-enterprise-ai-platform-show 240ms var(--ease);
   }
   .para-devices img + img {
     position: absolute;

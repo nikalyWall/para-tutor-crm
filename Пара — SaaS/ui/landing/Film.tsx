@@ -1,13 +1,12 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
-import captions from "./captions.json";
+import { LessonVideo } from "./LessonVideo";
 import "./film.css";
 
 export default function Film({ close }: { close: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [unavailable, setUnavailable] = useState(false);
-  const base = "/landing/";
 
   useLayoutEffect(() => {
     const dialog = ref.current;
@@ -41,23 +40,12 @@ export default function Film({ close }: { close: () => void }) {
           <X aria-hidden="true" />
         </button>
       </div>
-      <video
+      <LessonVideo
         ref={video}
         aria-labelledby="para-film-title"
-        controls
-        playsInline
-        poster={base + "lesson.jpg"}
-        src={base + "lesson.mp4?v=22c748766aca"}
+        subtitles
         onError={() => setUnavailable(true)}
-      >
-        <track
-          kind="captions"
-          src={captions}
-          srcLang="ru"
-          label="Русский"
-          default
-        />
-      </video>
+      />
       {unavailable && (
         <p role="alert">
           Видео не загрузилось. <a href="/film">Открыть страницу фильма</a>

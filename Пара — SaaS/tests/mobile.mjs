@@ -60,6 +60,8 @@ try {
   await page.locator("input[name=distribute]").check();
   await click("Опубликовать сайт");
   await page.getByText("Сайт опубликован", { exact: true }).waitFor();
+  await page.locator('dialog .emotion-cat[data-mood="happy"] svg').waitFor();
+  await shot("small-published");
   await click("Закрыть");
   await click("Готово");
   await page.goto("/t/" + slug);

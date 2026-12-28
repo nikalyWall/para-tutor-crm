@@ -1,4 +1,5 @@
 "use client";
+import { EmotionCat } from "../app/EmotionCat";
 import { useEffect, useRef, useState } from "react";
 import {
   Layers3,
@@ -750,11 +751,14 @@ export function Builder({
           )}
           {modal === "done" && (
             <>
-              <p>
-                {localOnly
-                  ? "Страница готова к просмотру на этом компьютере. Для отправки ученикам понадобится сервер с публичным адресом."
-                  : "Отправьте эту ссылку тем, кто хочет записаться на занятие."}
-              </p>
+              <div className="ed-publication-result">
+                <EmotionCat mood="happy" />
+                <p>
+                  {localOnly
+                    ? "Страница готова к просмотру на этом компьютере. Для отправки ученикам понадобится сервер с публичным адресом."
+                    : "Отправьте эту ссылку тем, кто хочет записаться на занятие."}
+                </p>
+              </div>
               <CopyLink url={promo} />
               <a
                 className="w-button bright"

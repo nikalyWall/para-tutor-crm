@@ -58,7 +58,7 @@ async function run(width, height) {
         ? track.cues.length
         : 0;
     });
-    assert.ok(count > 0, "Нет русских субтитров");
+    assert.equal(count, 42, "Потеряны русские субтитры");
     await page.keyboard.press("Escape");
     await dialog.waitFor({ state: "detached" });
     assert.ok(await opener.isVisible());
@@ -80,6 +80,47 @@ async function run(width, height) {
       .locator("#lesson")
       .getByRole("button", { name: "Повторить" })
       .waitFor();
+    const legacy = await page.goto(url + "film.html");
+    assert.equal(legacy.status(), 200);
+    assert.equal(page.url(), url + "film");
+    const rail = page.getByRole("navigation", { name: "Главы фильма" });
+    const player = page.locator("#film");
+    assert.equal(await rail.getByRole("button").count(), 7);
+    await player.evaluate(
+      (video) =>
+        video.readyState > 0 ||
+        new Promise((resolve) =>
+          video.addEventListener("loadedmetadata", resolve, { once: true }),
+        ),
+    );
+    const cc = page.getByRole("button", { name: "Субтитры", exact: true });
+    await press(cc);
+    await page.waitForFunction(
+      () => document.getElementById("film").textTracks[0].cues?.length === 42,
+    );
+    assert.equal(await cc.getAttribute("aria-pressed"), "true");
+    for (const chapter of await rail.getByRole("button").all()) {
+      const at = Number(await chapter.getAttribute("data-at"));
+      await press(chapter);
+      await page.waitForFunction((t) => {
+        const player = document.getElementById("film");
+        return (
+          player.currentTime >= t &&
+          player.currentTime < t + 3 &&
+          !player.paused &&
+          !player.seeking
+        );
+      }, at);
+      assert.equal(await chapter.getAttribute("aria-current"), "true");
+      await player.evaluate((video) => video.pause());
+    }
+    await press(cc);
+    await page.locator('#cc[aria-pressed="false"]').waitFor();
+    assert.equal(
+      await page.locator("script[src*='film.js'], iframe").count(),
+      0,
+    );
+    await page.screenshot({ path: ".local/movie-" + width + ".png" });
     assert.deepEqual(errors, []);
     console.log(
       width +

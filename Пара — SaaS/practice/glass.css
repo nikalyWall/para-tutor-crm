@@ -102,7 +102,7 @@
 [data-look="glass"] .studio-board .chalk-title b {font-weight:670;font-size:.8rem;letter-spacing:.002em}
 [data-look="glass"] .studio-board .chalk .actions button {border-radius:50px;border-color:transparent;font-size:.82rem;padding:.6rem .5rem;gap:5px;line-height:1.25}
 [data-look="glass"] .studio-board .studio-art {width:38%;right:-2%;height:56%;top:3%}
-[data-look="glass"] .studio-art img {width:100%;height:100%;right:5%;bottom:0;filter:drop-shadow(0 10px 8px #0008)}
+[data-look="glass"] .studio-art :is(img,.emotion-cat) {width:100%;height:100%;right:5%;bottom:0;filter:drop-shadow(0 10px 8px #0008)}
 [data-look="glass"] .studio-sectionhead h2 {font-size:1.25rem;line-height:1.25;letter-spacing:-.028em;font-weight:690}
 [data-look="glass"] .studio-sectionhead h2 small {border-radius:30px;font:650 .83rem/1.65rem var(--heading);background:var(--graphite);color:var(--muted)}
 [data-look="glass"] .day-list .studio-sectionhead > div {gap:3px}

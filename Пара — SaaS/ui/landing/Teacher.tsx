@@ -1,3 +1,4 @@
+import { EmotionCat } from "../../app/EmotionCat";
 import type { OpenDemo } from "./types";
 import {
   CalendarDays,
@@ -89,12 +90,7 @@ export default function Teacher({
         <a className="para-release" href="#lesson">
           <div className="para-school">
             <img src="/bell.webp" alt="" width="56" height="56" />
-            <img
-              src={done ? "/cat-happy.webp" : "/cat-curious.webp"}
-              alt=""
-              width="160"
-              height="128"
-            />
+            <EmotionCat mood={done ? "happy" : "curious"} />
             <img src="/pencils.webp" alt="" width="56" height="56" />
           </div>
           <span>

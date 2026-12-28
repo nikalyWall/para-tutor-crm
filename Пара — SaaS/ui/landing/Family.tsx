@@ -59,6 +59,7 @@ export default function Family({
       />
       <div
         className="para-switch"
+        data-family={!student}
         role="group"
         aria-label="Чей кабинет показать"
       >

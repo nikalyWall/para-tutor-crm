@@ -18,6 +18,7 @@ const fingerprint = () => {
     )
     .concat([
       "next.config.mjs",
+      "scripts/offline.ts",
       "package.json",
       "package-lock.json",
       "tsconfig.json",
@@ -101,6 +102,7 @@ if (process.env.SITE_URL !== url || process.env.PARA_LOCAL_DB !== "yes")
 const expected = fingerprint();
 const needBuild =
   !fs.existsSync(".next/BUILD_ID") ||
+  !fs.existsSync(".generated/offline.html") ||
   !fs.existsSync(hashpath) ||
   fs.readFileSync(hashpath, "utf8") !== expected;
 let running = await health();

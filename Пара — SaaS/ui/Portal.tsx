@@ -1,4 +1,5 @@
 "use client";
+import { EmotionCat } from "../app/EmotionCat";
 import { useEffect, useState, useRef } from "react";
 import {
   BookOpen,
@@ -305,7 +306,7 @@ export function Portal({ initial }: { initial: Data }) {
               {s.teacher} · {s.subject}
             </p>
           </div>
-          <img src="/cat-happy.webp" alt="" width={132} height={112} />
+          <EmotionCat mood="happy" />
         </div>
         {!modal && <Alert error={error} />}
         <div className="f-grid">

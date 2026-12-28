@@ -157,7 +157,7 @@ export function LessonDetails({ l }: { l: Lesson }) {
               .join(" / ")}
           </small>
         )}
-        {t && l.status === "planned" && (
+        {t && !s.practice && l.status === "planned" && (
           <>
             {s.plan === "full" && (
               <small>
@@ -424,7 +424,7 @@ export function Requests() {
     );
   return (
     <div className="stack">
-      {!arr.length && (
+      {!arr.length && !s.practice && (
         <Empty>
           Пока нет заявок.{" "}
           <a
@@ -439,6 +439,7 @@ export function Requests() {
           </a>
         </Empty>
       )}
+      {!arr.length && s.practice && <Empty>Пока нет заявок.</Empty>}
       {arr.map((l) => (
         <section className="panel stack" key={l.id}>
           <LessonDetails l={l} />

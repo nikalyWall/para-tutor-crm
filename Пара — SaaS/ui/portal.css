@@ -18,8 +18,9 @@
   .f-name h1 {
     margin: 8px 0 12px;
   }
-  .f-name img {
-    object-fit: contain;
+  .f-name .emotion-cat {
+    width: 132px;
+    flex-shrink: 0;
   }
   .f-grid {
     display: grid;
@@ -89,7 +90,7 @@
       gap: 8px;
       padding: 28px 0;
     }
-    .f-name img {
+    .f-name .emotion-cat {
       width: 22%;
       height: auto;
     }

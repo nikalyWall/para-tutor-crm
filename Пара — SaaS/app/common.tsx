@@ -175,7 +175,8 @@ export function Dialog({
         opener instanceof HTMLElement &&
         opener.isConnected &&
         document.activeElement === document.body &&
-        !document.querySelector("dialog[open]")
+        (opener.closest("dialog[open]") ||
+          !document.querySelector("dialog[open]"))
       ) {
         opener.focus({ preventScroll: true });
       }
@@ -185,7 +186,10 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-label={title}
-      onCancel={() => show("")}
+      onCancel={(event) => {
+        event.stopPropagation();
+        show("");
+      }}
       onClick={(e) => {
         if (e.target === ref.current) show("");
       }}

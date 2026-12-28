@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { base } from "./api-helper.mjs";
@@ -51,7 +52,9 @@ async function geometry(page) {
 async function compare(width, height) {
   const before = await browser.newPage(options(width, height));
   const page = await browser.newPage(options(width, height));
-  for (const file of ["index.html", "page.js", "page.css"]) {
+  for (const file of readdirSync("tests/fixtures/promo").filter(
+    (name) => !name.startsWith("."),
+  )) {
     await before.route(
       (url) => url.origin === base && url.pathname === "/" + file,
       (route) => route.fulfill({ path: "tests/fixtures/promo/" + file }),

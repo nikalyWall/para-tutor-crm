@@ -97,7 +97,7 @@
 .studio-person label {display:flex;align-items:center;gap:12px;margin:0}
 .studio-person button {display:none}
 .studio-finish {gap:12px;margin-bottom:var(--gap);background:var(--soft);border-radius:var(--rad);padding:12px 16px;flex-wrap:wrap}
-.studio-finish img {width:76px;height:auto}
+.studio-finish .emotion-cat {width:76px;height:auto}
 .studio-finish button {margin-left:auto}
 .studio-foot {margin-top:24px;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .studio-foot button {color:var(--accent);padding:0 4px;font-size:13px}
@@ -127,9 +127,9 @@
 [data-look] .studio-board .actions button.primary {padding:8px 16px;background:var(--hero-btn);color:var(--hero-contrast);border-color:transparent}
 .studio-board .actions svg {width:17px;height:17px}
 .studio-art {position:absolute;z-index:-1;right:0;top:2%;width:37%;height:72%;color:var(--art);pointer-events:none}
-.studio-art svg {position:absolute;width:100%;height:100%;inset:0}
+.studio-art > svg {position:absolute;width:100%;height:100%;inset:0}
 .studio-art .art-disk {fill:var(--disk)}
-.studio-art img {position:absolute;right:7%;width:78%;height:88%;bottom:0;object-fit:contain;filter:drop-shadow(0 6px 6px #35231112)}
+.studio-art :is(img,.emotion-cat) {position:absolute;right:7%;width:78%;height:88%;bottom:0;object-fit:contain;filter:drop-shadow(0 6px 6px #35231112)}
 .studio-art img:not([data-mood]) {transform:rotate(8deg);width:70%;height:92%;right:10%}
 @container board (max-width:652px) {
  .studio-board .chalk {padding:24px}
@@ -144,7 +144,7 @@
  .studio-board h2 {margin:15px 0 6px;font-size:25px;max-width:66%}
  .studio-board .chalk p {font-size:13px;max-width:67%;line-height:1.45}
  .studio-board .studio-art {width:42%;right:-2%;top:12%;height:40%}
- .studio-board .studio-art img {width:88%;right:1%}
+ .studio-board .studio-art :is(img,.emotion-cat) {width:88%;right:1%}
  [data-look] .studio-board .actions button,[data-look] .studio-board .actions button.primary {font-size:12px;padding:8px;gap:4px}
 }
 @container board (max-width:360px) {
@@ -244,7 +244,7 @@
 [data-look="tempo"] .studio-board .chalk-info {min-height:auto}
 [data-look="tempo"] .studio-board .actions {margin-top:16px;gap:10px}
 [data-look="tempo"] .studio-art {height:100%;width:32%;right:3%;top:0}
-[data-look="tempo"] .studio-art svg g,[data-look="tempo"] .studio-art svg path:first-of-type {display:none}
+[data-look="tempo"] .studio-art > svg g,[data-look="tempo"] .studio-art > svg path:first-of-type {display:none}
 [data-look="tempo"] .studio-sectionhead h2 {font-size:19px}
 [data-look="tempo"] .mini-days {gap:6px;margin-top:8px;padding-bottom:12px}
 [data-look="tempo"] .mini-days button {flex-direction:row;gap:6px;padding:5px 0;position:relative}

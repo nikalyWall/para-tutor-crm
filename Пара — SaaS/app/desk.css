@@ -51,7 +51,7 @@ dialog:has(.finder) .round {min-width:44px;min-height:44px}
 }
 @media (max-height:500px) {
  dialog:has(.finder) > .stack,.finder {gap:8px}
- .finder .roster-empty img {width:80px}
+ .finder .roster-empty .emotion-cat {width:80px}
 }
 @media (forced-colors:active) {
  .finder :is(input,button):focus-visible {outline-color:Highlight}
@@ -70,7 +70,7 @@ dialog:has(.finder) .round {min-width:44px;min-height:44px}
 .find-row > svg:first-child {margin:0 9px;color:var(--accent)}
 .find-row:focus-visible {outline:3px solid var(--accent);outline-offset:-3px;background:var(--soft)}
 .roster-empty {padding:16px 0;text-align:center}
-.roster-empty img {width:min(150px,60%);height:auto;display:block;margin:auto}
+.roster-empty .emotion-cat {width:min(150px,60%);height:auto;display:block;margin:auto}
 @media (max-width:480px) {
  .find-shortcuts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
  .find-shortcuts button {flex-direction:column;font-size:12px;padding:10px 4px;overflow-wrap:anywhere;text-wrap:balance;line-height:1.35;gap:6px}
@@ -275,7 +275,7 @@ header.mobile .inline:has(.desk-mobile) {gap:5px}
 .directory-head .query-field:only-child {width:100%}
 @container roster (max-width:480px) {
  .directory .roster-empty {padding:8px 0}
- .directory .roster-empty img {width:min(136px,50%)}
+ .directory .roster-empty .emotion-cat {width:min(136px,50%)}
  .directory .roster-empty .actions {display:grid;grid-template-columns:1fr}
 }
 

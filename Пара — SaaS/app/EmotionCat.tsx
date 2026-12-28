@@ -1,54 +1,79 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  memo,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { KittenArt as Drawing } from "../ui/kitten/KittenArt";
+import { Reading as BookDrawing } from "../ui/kitten/Reading";
+import type { Mood } from "../ui/kitten/Portrait";
+import "../ui/kitten/kitten.css";
 
-// Keep these paths literal so the standalone practice file can embed them.
-const artwork = {
-  happy: { still: "/cat-happy.webp", live: "/cat-happy-live.webp" },
-  curious: { still: "/cat-curious.webp", live: "/cat-curious-live.webp" },
-  offline: { still: "/cat-offline.webp", live: "/cat-offline-live.webp" },
-};
+const KittenArt = memo(Drawing);
+const Reading = memo(BookDrawing);
 const motionQuery = "(prefers-reduced-motion: no-preference)";
 function subscribe(notify: () => void) {
   const media = window.matchMedia(motionQuery);
   media.addEventListener("change", notify);
-  return () => media.removeEventListener("change", notify);
+  document.addEventListener("visibilitychange", notify);
+  return () => {
+    media.removeEventListener("change", notify);
+    document.removeEventListener("visibilitychange", notify);
+  };
 }
-const allowsMotion = () => window.matchMedia(motionQuery).matches;
+const allowsMotion = () =>
+  !document.hidden && window.matchMedia(motionQuery).matches;
+const staticSnapshot = () => false;
 
-export function EmotionCat({ mood }: { mood: keyof typeof artwork }) {
-  const animate = useSyncExternalStore(subscribe, allowsMotion, () => false);
-  const [unavailable, setUnavailable] = useState<typeof mood>();
-  const motion = animate && unavailable !== mood ? "live" : "still";
-  const image = useRef<HTMLImageElement>(null);
-  const src = artwork[mood][motion];
+export function EmotionCat({
+  mood,
+  pet = false,
+  still = false,
+}: {
+  mood: Mood | "reading";
+  pet?: boolean;
+  still?: boolean;
+}) {
+  const root = useRef<HTMLSpanElement>(null);
+  const motion =
+    useSyncExternalStore(subscribe, allowsMotion, staticSnapshot) && !still;
+  const [seen, visible] = useState(false);
+  const prefix = "para-cat-" + useId() + "-";
   useEffect(() => {
-    // A cached one-shot WebP can open on its last frame. Reassigning the
-    // same source restarts it without a cache-busting URL or a playback loop.
-    const el = image.current;
-    if (motion !== "live" || !el) return;
-    let active = true;
-    // The effect can run before Chrome has decoded a cached image.
-    void el.decode().then(
-      () => {
-        if (active && el.getAttribute("src") === src) el.src = src;
+    const el = root.current;
+    if (!motion || !el) return;
+    if (!("IntersectionObserver" in window)) {
+      visible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible(entry.isIntersecting && entry.intersectionRatio >= 0.25);
       },
-      () => {}, // The image's onError handler supplies the static fallback.
+      { threshold: [0, 0.25] },
     );
-    return () => {
-      active = false;
-    };
-  }, [motion, src]);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [motion]);
+
   return (
-    <img
-      ref={image}
+    <span
+      className="emotion-cat"
+      aria-hidden="true"
+      ref={root}
       data-mood={mood}
-      data-motion={motion}
-      src={src}
-      alt=""
-      width={640}
-      height={512}
-      onError={motion === "live" ? () => setUnavailable(mood) : undefined}
-    />
+      data-motion={motion && seen ? "live" : "still"}
+      data-pet={pet || undefined}
+    >
+      {mood === "reading" ? (
+        <Reading prefix={prefix} />
+      ) : (
+        <KittenArt prefix={prefix} mood={mood} />
+      )}
+    </span>
   );
 }
