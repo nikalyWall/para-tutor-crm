@@ -9,10 +9,13 @@
   pointer-events: none;
   --kitty-swing: cubic-bezier(0.77, 0, 0.175, 1);
 }
+.emotion-cat > .kitty-render,
 .emotion-cat > svg {
   display: block;
   width: 100%;
   height: 100%;
+}
+.emotion-cat > svg {
   fill: none;
   stroke: none;
   overflow: visible;
@@ -38,8 +41,34 @@
 .kitty-bell {
   transform-origin: 320px 371px;
 }
+@property --kitty-scan {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --kitty-greeting {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+.kitty-aperture,
+.kitty-glass,
+.kitty-lens-view {
+  transform-origin: 489px 363px;
+}
+.kitty-optics {
+  /* A tap can arrive anywhere in the sweep. Blend from the current angle. */
+  --kitty-turn: calc(
+    var(--kitty-scan, 0deg) + (46deg - var(--kitty-scan, 0deg)) *
+      var(--kitty-greeting, 0)
+  );
+}
+.kitty-aperture,
 .kitty-glass {
-  transform-origin: 451px 393px;
+  transform: rotate(var(--kitty-turn));
+}
+.kitty-lens-view {
+  transform: rotate(calc(-1 * var(--kitty-turn)));
 }
 .kitty-star {
   transform-origin: 0 0;
@@ -92,8 +121,9 @@
     .kitty-bell {
       animation: kitty-chime 1.35s ease-in-out;
     }
-    .kitty-glass {
+    .kitty-optics {
       animation: kitty-inspect 3.8s ease-in-out;
+      transition: --kitty-greeting 460ms ease-in-out;
     }
     .kitty-wave {
       animation: kitty-wave 1.1s ease-in-out 2;
@@ -122,8 +152,9 @@
     .kitty-star {
       animation: kitty-flash 850ms ease-in-out;
     }
-    .kitty-glass {
-      animation: kitty-listen 1s ease-in-out;
+    .kitty-optics {
+      --kitty-greeting: 1;
+      transition-duration: 380ms;
     }
   }
 }
@@ -243,16 +274,20 @@
 @keyframes kitty-inspect {
   0%,
   100% {
-    transform: none;
+    --kitty-scan: 0deg;
   }
   18% {
-    transform: translate(1px, -5px) rotate(2deg);
+    --kitty-scan: 4deg;
   }
-  45% {
-    transform: translate(-7px, 2px) rotate(-3deg);
+  37% {
+    --kitty-scan: -3deg;
   }
-  70% {
-    transform: translate(-1px, -2px) rotate(1.5deg);
+  56%,
+  71% {
+    --kitty-scan: 43deg;
+  }
+  91% {
+    --kitty-scan: -1deg;
   }
 }
 @keyframes kitty-wave {
@@ -346,17 +381,6 @@
     transform: rotate(32deg) scale(1.32);
   }
 }
-@keyframes kitty-listen {
-  0%,
-  100% {
-    transform: none;
-  }
-  40%,
-  52% {
-    transform: translate(8px, 5px) rotate(4deg);
-  }
-}
-
 .emotion-cat[data-mood="reading"] {
   aspect-ratio: 480 / 292;
 }

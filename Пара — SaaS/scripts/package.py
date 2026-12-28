@@ -25,6 +25,12 @@ filenames = [
     "package.json", "package-lock.json", "next.config.mjs", "tsconfig.json",
     "Открыть Пару.command", "Открыть конструктор.command", "Остановить конструктор.command",
 ]
+# Only the editable kitten project belongs in the source archive. Keep the
+# large master and image sequence outside the web root and the install ZIP.
+filenames.extend("art/loupe/" + name for name in [
+    "Para-Loupe.blend", "kitten.py", "verify_motion.py", "motion.json",
+    "meow.wav", "export.mjs", "README.md",
+])
 for folder, types in allowed.items():
     for p in sorted((root / folder).rglob("*")):
         if p.is_symlink():
@@ -41,7 +47,8 @@ assert all(not f.endswith(".webp") or f == "tests/fixtures/promo/" + Path(f).nam
            for f in filenames if f.startswith("tests/")), "Unexpected image"
 assert set(f for f in filenames if f.startswith("public/")) == {
     "public/" + f for f in original if f not in fixture
-} | {"public/192.png", "public/512.png", "public/meow.m4a"}
+} | {"public/192.png", "public/512.png", "public/meow.m4a",
+     "public/loupe/rest.png", "public/loupe/inspect.webp", "public/loupe/meow.webp"}
 for name, digest in original.items():
     folder = "tests/fixtures/promo" if name in fixture else "public"
     assert hashlib.sha256((root / folder / name).read_bytes()).hexdigest() == digest, name

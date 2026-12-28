@@ -7,6 +7,13 @@ export function KittenArt({ prefix, mood }: { prefix: string; mood: Mood }) {
   const offline = mood === "offline";
   const happy = mood === "happy";
   const tilt = offline ? -3 : happy ? 7.5 : -8;
+  const head = (
+    <g transform={`rotate(${tilt} 320 238)`}>
+      <g className="kitty-head">
+        <Portrait p={paint} mood={mood} />
+      </g>
+    </g>
+  );
 
   return (
     <svg
@@ -40,24 +47,23 @@ export function KittenArt({ prefix, mood }: { prefix: string; mood: Mood }) {
           </>
         )}
         <Body p={paint} offline={offline} />
-        <g id={prefix + "head"} transform={`rotate(${tilt} 320 238)`}>
-          <g className="kitty-head">
-            <Portrait p={paint} mood={mood} />
-          </g>
-        </g>
+        {mood === "curious" ? (
+          <Magnifier p={paint} prefix={prefix}>
+            {head}
+          </Magnifier>
+        ) : (
+          head
+        )}
         {offline && <Offline p={paint} />}
         <g transform={offline ? "translate(218 410)" : "translate(218 456)"}>
           <Paw p={paint} />
         </g>
-        {offline ? (
+        {offline && (
           <g transform="translate(422 410)">
             <Paw p={paint} />
           </g>
-        ) : happy ? (
-          <Wave p={paint} />
-        ) : (
-          <Magnifier p={paint} prefix={prefix} />
         )}
+        {happy && <Wave p={paint} />}
       </g>
     </svg>
   );

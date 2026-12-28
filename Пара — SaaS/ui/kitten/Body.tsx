@@ -1,3 +1,4 @@
+import type { ReactElement } from "react";
 import type { Brush } from "./Palette";
 
 export function Paw({ p }: { p: Brush }) {
@@ -176,24 +177,43 @@ export function Wave({ p }: { p: Brush }) {
   );
 }
 
-export function Magnifier({ p, prefix }: { p: Brush; prefix: string }) {
+export function Magnifier({
+  p,
+  prefix,
+  children,
+}: {
+  p: Brush;
+  prefix: string;
+  children: ReactElement;
+}) {
+  // Render the same live portrait on both sides of the rim. An SVG <use>
+  // shadow tree can lose the ancestor selectors for blinking and looking.
+  const subject = <g transform="translate(-5 25)">{children}</g>;
   return (
-    <g transform="translate(18 -6)">
-      <g className="kitty-glass">
-        <path
-          d="M397 405Q438 403 467 349C486 315 528 331 510 382C487 453 434 474 402 458Q373 444 397 405Z"
-          fill={p("fur")}
-        />
-        <defs>
-          <clipPath id={prefix + "lens"}>
-            <circle cx="392" cy="235" r="63.5" />
-          </clipPath>
-        </defs>
-        <g clipPath={`url(#${prefix}lens)`}>
-          <use
-            href={"#" + prefix + "head"}
-            transform="translate(392 235) scale(1.204) translate(-410 -229)"
+    <g className="kitty-optics" transform="translate(5 -25)">
+      <defs>
+        <clipPath id={prefix + "outside"}>
+          <path
+            className="kitty-aperture"
+            clipRule="evenodd"
+            d="M-300 -300H950V950H-300Z M328.5 235a63.5 63.5 0 1 0 127 0a63.5 63.5 0 1 0 -127 0Z"
           />
+        </clipPath>
+        <clipPath id={prefix + "lens"}>
+          <circle cx="392" cy="235" r="63.5" />
+        </clipPath>
+      </defs>
+      <g clipPath={`url(#${prefix}outside)`}>{subject}</g>
+      <path
+        d="M397 405Q438 403 467 349C486 315 528 331 510 382C487 453 434 474 402 458Q373 444 397 405Z"
+        fill={p("fur")}
+      />
+      <g className="kitty-glass">
+        <g clipPath={`url(#${prefix}lens)`}>
+          {/* Cancel the wrist rotation inside the zoom so only the field of view moves. */}
+          <g transform="translate(392 235) scale(1.24) translate(-392 -235)">
+            <g className="kitty-lens-view">{subject}</g>
+          </g>
           <circle cx="392" cy="235" r="64" fill={p("glass")} />
           <path
             d="M411 185Q430 190 439 206"

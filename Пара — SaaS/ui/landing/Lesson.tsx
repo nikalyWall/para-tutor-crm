@@ -17,7 +17,7 @@ export default function Lesson({
   function petKitten() {
     const sound = meow.current;
     if (!sound || !sound.paused) return;
-    sound.volume = 0.4;
+    sound.volume = 1;
     sound.currentTime = 0;
     sound.play().catch(() => {
       setPlaying(false);
@@ -55,7 +55,11 @@ export default function Lesson({
           onClick={petKitten}
           data-speaking={playing || undefined}
         >
-          <EmotionCat mood={done ? "happy" : "curious"} pet={playing} />
+          <EmotionCat
+            mood={done ? "happy" : "curious"}
+            pet={playing}
+            rendered
+          />
           <span className="para-meow" aria-hidden="true">
             {muted ? <VolumeX /> : <Volume2 />} {muted ? "Нет звука" : "Мяу"}
           </span>
