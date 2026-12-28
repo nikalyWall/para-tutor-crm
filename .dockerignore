@@ -1,0 +1,11 @@
+.tools
+.env*
+.git
+.next
+node_modules
+evidence
+*.log
+*.tsbuildinfo
+supabase/.temp
+
+.21st

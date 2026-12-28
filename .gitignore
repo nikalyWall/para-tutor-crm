@@ -1,0 +1,25 @@
+node_modules
+.next
+.cat-qa/
+.tools
+.env*
+!.env.example
+supabase/.temp
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Local reports can contain private demo URLs and credentials.
+evidence/*
+!evidence/.gitkeep
+!evidence/role-animations.png
+.21st/
+.taste-skill/
+.vercel/
+supabase/.branches/
+*.blend[0-9]*
+**/session.blend
+*.pem
+*.key
+*.dump
+*.bak

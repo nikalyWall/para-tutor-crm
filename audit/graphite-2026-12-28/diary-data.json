@@ -1,0 +1,9 @@
+{
+  "tests": [
+    "order independence, ongoing, unmarked boundary",
+    "local month, no false absences, actual minutes",
+    "answer is owed by the recipient of a pending change only",
+    "nearest first and reverse history, no other learner",
+    "private notes and location stay out of family view"
+  ]
+}
