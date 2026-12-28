@@ -183,7 +183,7 @@ function Chat({
   }
   if (!s) return <p>{error || "Открываем чат…"}</p>;
   return (
-    <section className="panel stack family-chat" id="chat">
+    <section className="panel stack family-chat" id="chat" tabIndex={-1}>
       <div className="spread">
         <div>
           <h2>{teacher ? "Чат с родителем" : "Чат с преподавателем"}</h2>
@@ -429,6 +429,14 @@ export function Parent() {
     "–" +
     local(l.ends, s.zone).toFormat("HH:mm");
   const current = next[0];
+  const featured = current || requests[0];
+  const pendingRequest = featured?.status === "request";
+  const jump = (id: string) => {
+    const region = document.getElementById(id);
+    if (!region) return;
+    region.focus({ preventScroll: true });
+    region.scrollIntoView({ block: "start" });
+  };
   return (
     <main className="parent-home">
       <header className="spread">
@@ -438,7 +446,7 @@ export function Parent() {
           href={familyURL(sampleAccess())}
           onClick={(e) => {
             e.preventDefault();
-            document.getElementById("chat")?.scrollIntoView();
+            jump("chat");
           }}
         >
           <MessageCircle />
@@ -464,10 +472,15 @@ export function Parent() {
           <small>Кабинет родителя · Демо</small>
           <h1>{s.child}</h1>
         </div>
-        <button className="text" onClick={() => refresh()}>
+        <button className="text" onClick={() => refresh()} aria-label={"Обновить занятия. Последнее обновление в " + stamp}>
           <RefreshCw size={16} />
-          Обновлено в {stamp}
+          <span>Обновлено в {stamp}</span>
         </button>
+      </div>
+      <div role="navigation" aria-label="В кабинете родителя" className="family-jumps">
+        <button onClick={()=>jump("attendance")}>Отметки</button>
+        {s.homework !== undefined && <button onClick={()=>jump("family-homework")}>Задание</button>}
+        <button onClick={()=>jump("chat")}>Сообщения</button>
       </div>
       {error && (
         <p role="alert" className="error">
@@ -476,7 +489,7 @@ export function Parent() {
       )}
       <div className="family-grid">
         <div className="stack">
-          <section className="family-next">
+          <section className="family-next" data-request={pendingRequest || undefined}>
             <img
               className="family-flower"
               alt=""
@@ -486,15 +499,16 @@ export function Parent() {
             />
             <span>
               <Clock3 />
-              {current && Date.parse(current.begins) <= now
+              {pendingRequest ? "Заявка на урок" : current && Date.parse(current.begins) <= now
                 ? "По расписанию сейчас"
                 : "Ближайшее занятие"}
             </span>
-            <h2>{current ? fmt(current) : "Новых занятий пока нет"}</h2>
+            <h2>{featured ? fmt(featured) : "Новых занятий пока нет"}</h2>
             <div>
-              {current?.subject || s.subject} · {s.tutor}
-              {current?.meeting && " · " + meetingName(current.meeting)}
+              {featured?.subject || s.subject} · {s.tutor}
+              {featured?.meeting && " · " + meetingName(featured.meeting)}
             </div>
+            {pendingRequest && <p>Преподаватель ещё не подтвердил время.</p>}
             {current?.proposal && (
               <p>
                 Предложен перенос на{" "}
@@ -525,7 +539,7 @@ export function Parent() {
               </small>
             )}
           </section>
-          <FamilyRequests requests={requests} zone={s.zone} />
+          <FamilyRequests requests={pendingRequest ? requests.slice(1) : requests} zone={s.zone} />
           <Attendance history={history} zone={s.zone} />
           {next.length > 1 && (
             <section className="panel stack">
@@ -549,7 +563,7 @@ export function Parent() {
         <div className="stack">
           <Chat thread={thread} />
           {s.homework !== undefined && (
-            <section className="panel stack">
+            <section className="panel stack" tabIndex={-1} id="family-homework">
               <h2>Домашнее задание</h2>
               <p className="assignment-body">{s.homework || "Преподаватель пока не оставил задание."}</p>
             </section>

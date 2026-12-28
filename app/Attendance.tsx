@@ -19,7 +19,7 @@ export function Attendance({history,zone}:{history:DiaryEntry[];zone:string}) {
   const rows=data.entries.filter(l=>!filter||l.status===filter);
   const controls=[["done","Посещено",data.done],["absent","Пропущено",data.missed],["planned","Без отметки",data.waiting]] as const;
   const changeFilter=(key:Status|"")=>{apply(key===filter?"":key);more(6)};
-  return <section className="panel stack attendance" id="attendance">
+  return <section className="panel stack attendance" id="attendance" tabIndex={-1}>
     <div className="att-head">
       <h2>Посещаемость</h2>
       <select aria-label="Период посещаемости" value={month} onChange={e=>{choose(e.target.value);changeFilter("")}}>
