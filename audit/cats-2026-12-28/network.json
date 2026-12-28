@@ -1,0 +1,2162 @@
+[
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 1,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 818,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 2,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 816,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 3,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 808,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 4,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 808,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 5,
+    "retry": false,
+    "unstable": true,
+    "premature": false,
+    "ms": 812,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 6,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 830,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 7,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 850,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 8,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 830,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 9,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 805,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 10,
+    "retry": true,
+    "unstable": true,
+    "premature": false,
+    "ms": 807,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 11,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 806,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 12,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 818,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 13,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 824,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 14,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 831,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 15,
+    "retry": false,
+    "unstable": true,
+    "premature": false,
+    "ms": 833,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 16,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 825,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 17,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 826,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 18,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 823,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 19,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 809,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "attempt": 20,
+    "retry": true,
+    "unstable": true,
+    "premature": false,
+    "ms": 807,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 1,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 803,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 2,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 811,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 3,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 806,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 4,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 812,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 5,
+    "retry": false,
+    "unstable": true,
+    "premature": false,
+    "ms": 817,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 6,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 823,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 7,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 818,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 8,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 835,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 9,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 840,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 10,
+    "retry": true,
+    "unstable": true,
+    "premature": false,
+    "ms": 818,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 11,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 820,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 12,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 827,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 13,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 817,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 14,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 827,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 15,
+    "retry": false,
+    "unstable": true,
+    "premature": false,
+    "ms": 811,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 16,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 808,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 17,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 807,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 18,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 809,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 19,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 807,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "attempt": 20,
+    "retry": true,
+    "unstable": true,
+    "premature": false,
+    "ms": 809,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 1,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 805,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 2,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 804,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 3,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 803,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 4,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 805,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 5,
+    "retry": false,
+    "unstable": true,
+    "premature": false,
+    "ms": 816,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 6,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 819,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 7,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 818,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 8,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 818,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 9,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 823,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 10,
+    "retry": true,
+    "unstable": true,
+    "premature": false,
+    "ms": 890,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 11,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 887,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 12,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 828,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 13,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 807,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 14,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 821,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 15,
+    "retry": false,
+    "unstable": true,
+    "premature": false,
+    "ms": 807,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 16,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 811,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 17,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 806,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 18,
+    "retry": true,
+    "unstable": false,
+    "premature": false,
+    "ms": 810,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 19,
+    "retry": false,
+    "unstable": false,
+    "premature": false,
+    "ms": 808,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  },
+  {
+    "width": 1366,
+    "height": 768,
+    "attempt": 20,
+    "retry": true,
+    "unstable": true,
+    "premature": false,
+    "ms": 812,
+    "ok": true,
+    "log": [
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "HEAD",
+        "/offline.html",
+        200,
+        false
+      ],
+      [
+        "GET",
+        "/t/anna",
+        200,
+        true
+      ],
+      [
+        "POST",
+        "/api",
+        200,
+        false
+      ]
+    ]
+  }
+]
