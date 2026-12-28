@@ -53,8 +53,11 @@ try {
   await click("Создать аккаунт");
   await fill("Электронная почта", slug + "@example.invalid");
   await fill("Пароль", random());
+  await page.locator("input[name=terms]").check();
+  await page.locator("input[name=processing]").check();
   await click("Создать аккаунт и сохранить");
   await page.locator("dialog").waitFor({ state: "hidden" });
+  await page.locator("input[name=distribute]").check();
   await click("Опубликовать сайт");
   await page.getByText("Сайт опубликован", { exact: true }).waitFor();
   await click("Закрыть");

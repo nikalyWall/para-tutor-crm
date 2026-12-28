@@ -18,6 +18,7 @@ import {
   type Site,
   type Block,
 } from "../lib/site";
+import { DocLink } from "./Documents";
 import { cost, money } from "../lib/shared";
 import "./teacher-site.css";
 
@@ -133,6 +134,7 @@ export function TeacherSite({
                     </button>
                   ))}
 
+                {live && <DocLink id="privacy">Обработка данных</DocLink>}
                 {live && full && (
                   <a href="/cabinet/learn">
                     Кабинет <ArrowUpRight />

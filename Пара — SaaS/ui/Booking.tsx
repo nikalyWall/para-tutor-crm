@@ -3,6 +3,8 @@ import { useState, useEffect, type FormEvent } from "react";
 import { CalendarDays, ChevronDown, Check } from "lucide-react";
 import { post, message, ApiError } from "../lib/client";
 import { local, money, meetingName, type Meeting } from "../lib/shared";
+import { DocLink } from "./Documents";
+import { legalEdition } from "../lib/legal";
 import { Times } from "./Times";
 import "./booking.css";
 type Choices = {
@@ -88,6 +90,7 @@ export function Booking({ slug, name }: { slug: string; name: string }) {
         meeting: mode,
         start,
         agree: data.agree === "on",
+        edition: legalEdition,
       });
       try {
         sessionStorage.setItem(key, r.token);
@@ -242,11 +245,18 @@ export function Booking({ slug, name }: { slug: string; name: string }) {
                       onChange={(e) => save({ ...given, goal: e.target.value })}
                     />
                   </label>
+                  <p>
+                    В демо укажите вымышленные имя и контакт взрослого.{" "}
+                    <DocLink id="privacy">Политика обработки данных</DocLink>
+                  </p>
                   <label className="b-agree">
                     <input name="agree" type="checkbox" required />{" "}
                     <span>
-                      Согласен передать имя и контакт преподавателю ({name}) для
-                      согласования занятия.
+                      Даю{" "}
+                      <DocLink id="booking">
+                        согласие на обработку данных
+                      </DocLink>{" "}
+                      для записи на урок. Заявку получит {name}.
                     </span>
                   </label>
                   <p>

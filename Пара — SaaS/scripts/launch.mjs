@@ -146,6 +146,9 @@ if (!running)
   );
 console.log("Конструктор " + url + "/studio");
 console.log("Тарифы " + url + "/pricing");
-console.log("Исходный сайт " + url + "/");
+console.log("Лендинг и выбор тарифа " + url + "/");
 if (launch && process.platform === "darwin")
-  run("/usr/bin/open", url + "/studio");
+  run(
+    "/usr/bin/open",
+    url + (process.argv.includes("--home") ? "/" : "/studio"),
+  );

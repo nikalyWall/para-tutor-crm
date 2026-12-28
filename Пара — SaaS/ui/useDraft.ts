@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import { legalEdition } from "../lib/legal";
 import { post, message, ApiError } from "../lib/client";
 import {
   type Site,
@@ -10,8 +11,7 @@ import {
 } from "../lib/site";
 import type { Plan } from "../lib/plans";
 
-const key = "para-studio-guest-v1";
-type Snapshot = { site: Site; plan: Plan };
+import { guestKey, readGuest, forgetGuest } from "./guest";
 export function useDraft(
   initial: Space | null,
   theme: Theme | null,
@@ -39,19 +39,15 @@ export function useDraft(
   const [ready, setReady] = useState(false);
   useEffect(() => {
     if (!initial) {
-      try {
-        const old: Snapshot = JSON.parse(sessionStorage.getItem(key) || "null");
-        if (old?.site?.blocks?.length && old.site.links) {
-          current.current = saved.current = theme
-            ? withTemplate(old.site, theme)
-            : old.site;
-          setDraft(current.current);
-          choice.current = requested || old.plan;
-          setPlan(choice.current);
-          status("В этой вкладке");
-        }
-      } catch {
-        status("Гостевой режим");
+      const old = readGuest();
+      if (old) {
+        current.current = saved.current = theme
+          ? withTemplate(old.site, theme)
+          : old.site;
+        setDraft(current.current);
+        choice.current = requested || old.plan;
+        setPlan(choice.current);
+        status("В этой вкладке");
       }
     }
     setReady(true);
@@ -60,7 +56,7 @@ export function useDraft(
     if (space.current) return;
     try {
       sessionStorage.setItem(
-        key,
+        guestKey,
         JSON.stringify({ site: current.current, plan: choice.current }),
       );
       status("В этой вкладке");
@@ -190,16 +186,26 @@ export function useDraft(
     warn("");
     setConflict(false);
     paused.current = false;
-    try {
-      sessionStorage.removeItem(key);
-    } catch {}
+    forgetGuest();
   }
-  async function commit(action: string, version?: number) {
+  async function commit(
+    action: string,
+    version?: number,
+    acceptedDraft?: Site | null,
+  ) {
     await flush();
+    if (action === "publish" && acceptedDraft !== current.current)
+      throw new Error(
+        "Проверьте обновлённый черновик и подтвердите публикацию.",
+      );
     const w = await post<Space>(action, {
       workspace: space.current?.teacher,
       revision: revision.current,
       version,
+      ...(action === "publish" && {
+        edition: legalEdition,
+        distribute: acceptedDraft === current.current,
+      }),
     });
     receive(w, action === "publish");
     return w;

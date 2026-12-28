@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Layers3,
   Palette,
@@ -23,12 +23,14 @@ import {
   UserRound,
   Menu,
 } from "lucide-react";
-import { type Space, type Theme, publicationError, slugify } from "../lib/site";
+import { type Space, type Theme, publicationError } from "../lib/site";
 import { type Plan, plans, planIds, entitled, rub } from "../lib/plans";
 import { message, post } from "../lib/client";
-import { Logo, Sheet, CopyLink, Alert, Pass, Field } from "./Basics";
+import { Logo, Sheet, CopyLink, Alert, Field } from "./Basics";
 import { TeacherSite } from "./TeacherSite";
 import { Inspector, type Tab } from "./Inspector";
+import { DocLink } from "./Documents";
+import { RegistrationForm } from "./Register";
 import { useDraft } from "./useDraft";
 import "./builder.css";
 
@@ -65,6 +67,7 @@ export function Builder({
 }: Props) {
   const ctrl = useDraft(initial, theme, requested);
   const { model: space, draft: s, plan, change } = ctrl;
+  const [acceptedDraft, allow] = useState<typeof s | null>(null);
   const [tab, setTab] = useState<Tab>(contact ? "contact" : "blocks");
   const [selected, setSelected] = useState(contact ? "contact" : "hero");
   const [mobilePanel, setPanel] = useState(contact);
@@ -152,28 +155,6 @@ export function Builder({
     if (space) visit("/account#plans");
     else popup("pricing");
   }
-  async function register(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    if (busy) return;
-    const form = Object.fromEntries(new FormData(e.currentTarget));
-    setBusy(true);
-    warn("");
-    try {
-      const name = String(form.name).trim();
-      await post("register", {
-        ...form,
-        plan,
-        draft: { ...s, name, slug: s.slug || slugify(name) },
-      });
-      await ctrl.refresh();
-      setModal(null);
-      note("Аккаунт создан. Черновик сохранён.");
-    } catch (e) {
-      warn(message(e));
-    } finally {
-      setBusy(false);
-    }
-  }
   async function act(action: "publish" | "unpublish" | "restore") {
     if (busy) return;
     if (!space) {
@@ -187,7 +168,8 @@ export function Builder({
         const issue = publicationError(s, plan);
         if (issue) throw new Error(issue);
       }
-      await ctrl.commit(action, version);
+      await ctrl.commit(action, version, acceptedDraft);
+      allow(null);
       if (action === "publish") setModal("done");
       else {
         setModal(null);
@@ -205,6 +187,12 @@ export function Builder({
   }
   useEffect(() => {
     setOrigin(location.origin);
+    if (initial?.requested)
+      note(
+        "Заявка на тариф «" +
+          plans[initial.requested].title +
+          "» на рассмотрении.",
+      );
     if (contact) focus(s.blocks.at(-1)!.id);
     return () => {
       if (timer.current) clearTimeout(timer.current);
@@ -532,13 +520,34 @@ export function Builder({
                       )}
                     </div>
                   )}
+                  {space && dirty && !issue && (
+                    <label className="w-check doc-publish">
+                      <input
+                        type="checkbox"
+                        name="distribute"
+                        checked={acceptedDraft === s}
+                        disabled={busy}
+                        onChange={(e) => allow(e.target.checked ? s : null)}
+                      />
+                      <span>
+                        Даю{" "}
+                        <DocLink id="publication">
+                          согласие на распространение моих данных
+                        </DocLink>{" "}
+                        на этой странице
+                      </span>
+                    </label>
+                  )}
                   <button
                     type="button"
                     className="w-button bright"
                     disabled={
                       busy ||
                       (!!space &&
-                        (!dirty || !!issue || check === "Этот адрес уже занят"))
+                        (!dirty ||
+                          !!issue ||
+                          acceptedDraft !== s ||
+                          check === "Этот адрес уже занят"))
                     }
                     onClick={() => act("publish")}
                   >
@@ -692,57 +701,20 @@ export function Builder({
         >
           <Alert error={error} />
           {modal === "signup" && (
-            <form className="w-stack" onSubmit={register}>
-              <p>
-                Создайте аккаунт, чтобы продолжить работу на другом устройстве
-                или опубликовать страницу.
-              </p>
-              <Field
-                title="Ваше имя"
-                name="name"
-                defaultValue={s.name}
-                required
-                autoComplete="name"
-                minLength={2}
-                maxLength={65}
-              />
-              <Field
-                title="Электронная почта"
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                maxLength={250}
-              />
-              <Pass newPass />
-              <label className="w-label">
-                Тариф
-                <select
-                  className="w-input"
-                  value={plan}
-                  onChange={(e) => ctrl.planChange(e.target.value as Plan)}
-                >
-                  {planIds.map((p) => (
-                    <option value={p} key={p}>
-                      {plans[p].title} · {rub(plans[p].monthly)}/мес.
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <p className="w-hint">
-                {pilot
-                  ? "Локальный пилот. Любой тариф доступен без списаний."
-                  : plan === "site"
-                    ? "Онлайн-оплата отключена."
-                    : "До подтверждения заявки действует тариф «Сайт». Списаний нет."}
-              </p>
-              <button className="w-button bright" disabled={busy}>
-                {busy ? "Сохраняем…" : "Создать аккаунт и сохранить"}
-              </button>
-              <a className="w-link" href="/login">
-                Уже есть аккаунт? Войти
-              </a>
-            </form>
+            <RegistrationForm
+              plan={plan}
+              choose={ctrl.planChange}
+              pilot={pilot}
+              embedded
+              draft={s}
+              busy={busy}
+              setBusy={setBusy}
+              complete={async () => {
+                await ctrl.refresh();
+                setModal(null);
+                note("Аккаунт создан. Черновик сохранён.");
+              }}
+            />
           )}
           {modal === "pricing" && (
             <>

@@ -1,6 +1,6 @@
 import "./pricing.css";
 import { Check, ArrowUpRight } from "lucide-react";
-import { plans, planIds, rub, type Plan } from "../lib/plans";
+import { plans, planIds, rub, planDestination, type Plan } from "../lib/plans";
 type Props = {
   signed?: boolean;
   pilot?: boolean;
@@ -24,7 +24,7 @@ export function Pricing({
           <h2>Тарифы для преподавателя</h2>
           <p>
             {pilot
-              ? "Пока идёт пилот, можно менять тариф без списаний."
+              ? "В демо можно попробовать любой тариф без оплаты."
               : "Выберите набор возможностей. Подключение по заявке, без оплаты на сайте."}
           </p>
         </div>
@@ -70,11 +70,12 @@ export function Pricing({
                         : "Подать заявку"}
                 </button>
               ) : (
-                <a
-                  href={signed ? "/account#plans" : "/studio?plan=" + plan}
-                  className="p-choose"
-                >
-                  {signed ? "Управлять тарифом" : "Выбрать тариф"}{" "}
+                <a href={planDestination(plan, active)} className="p-choose">
+                  {signed
+                    ? plan === active
+                      ? "Мой сайт"
+                      : "Сменить тариф"
+                    : "Выбрать тариф"}{" "}
                   <ArrowUpRight />
                 </a>
               )}

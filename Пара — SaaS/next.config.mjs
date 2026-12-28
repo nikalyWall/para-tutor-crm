@@ -1,9 +1,9 @@
 export default {
+  async redirects() {
+    return [{ source: "/index.html", destination: "/", permanent: false }];
+  },
   async rewrites() {
-    return [
-      { source: "/", destination: "/index.html" },
-      { source: "/film", destination: "/film.html" },
-    ];
+    return [{ source: "/film", destination: "/film.html" }];
   },
   htmlLimitedBots: /.*/,
   devIndicators: false,

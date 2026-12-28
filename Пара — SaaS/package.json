@@ -14,7 +14,7 @@
     "worker": "node --import tsx scripts/worker.ts",
     "plan": "node --import tsx scripts/plan.ts",
     "stop": "node scripts/launch.mjs --stop",
-    "open": "node scripts/launch.mjs --open",
+    "open": "node scripts/launch.mjs --open --home",
     "check": "npm run typecheck && npm test && npm run build && npm run e2e"
   },
   "dependencies": {

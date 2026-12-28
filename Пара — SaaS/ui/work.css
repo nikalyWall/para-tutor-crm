@@ -332,6 +332,23 @@
     border: 1px solid var(--edge);
     border-radius: 20px;
   }
+  .w-auth.w-register {
+    padding-block: clamp(20px, 4vh, 44px);
+    gap: 20px;
+  }
+  .w-auth.w-register > section {
+    width: min(470px, 100%);
+    gap: 20px;
+  }
+  .w-auth.w-register form {
+    gap: 16px;
+  }
+  .w-register .w-button {
+    text-wrap: balance;
+  }
+  .w-auth > a.w-hint:hover {
+    color: var(--light);
+  }
   .w-auth h1 {
     font-size: 30px;
   }

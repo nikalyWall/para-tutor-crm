@@ -1,5 +1,6 @@
 import { type DB, ok, str, expire, digest } from "./db";
 import { person, slots } from "./schedule";
+import { requireConfirmation, recordConfirmation } from "./confirmations";
 import { apply } from "./actions";
 import { meetingOptions, cost } from "./shared";
 import { entitled } from "./plans";
@@ -42,6 +43,11 @@ export async function booking(d: DB, x: any) {
     "Это время уже недоступно. Выберите другое.",
     409,
   );
+  requireConfirmation(
+    x.edition,
+    x.agree,
+    "Подтвердите согласие на обработку данных для записи.",
+  );
   const r = await apply(d, {
     teacher: t.id,
     guest: true,
@@ -51,6 +57,10 @@ export async function booking(d: DB, x: any) {
     name: x.name,
     contact: x.contact,
     goal: x.goal || "",
+  });
+  await recordConfirmation(d, w.teacher, "booking", {
+    lesson: r.id,
+    revision: w.published_revision,
   });
   return { token: r.token, expires: d.now.plus({ minutes: 30 }).toISO() };
 }

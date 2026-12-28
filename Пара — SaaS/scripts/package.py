@@ -15,15 +15,15 @@ allowed = {
     "lib": {".ts"},
     "database": {".sql"},
     "scripts": {".mjs", ".ts", ".py"},
-    "tests": {".mjs", ".ts", ".json"},
+    "tests": {".mjs", ".ts", ".json", ".html", ".css", ".js"},
     "practice": {".tsx", ".css"},
-    "ui": {".tsx", ".ts", ".css"},
+    "ui": {".tsx", ".ts", ".css", ".json"},
     "public": {".html", ".js", ".css", ".woff2", ".webp", ".jpg", ".svg", ".png", ".txt", ".mp4"}
 }
 filenames = [
     ".env.example", ".gitignore", "README.md", "DESIGN.md", "AGENTS.md",
     "package.json", "package-lock.json", "next.config.mjs", "tsconfig.json",
-    "Открыть конструктор.command", "Остановить конструктор.command",
+    "Открыть Пару.command", "Открыть конструктор.command", "Остановить конструктор.command",
 ]
 for folder, types in allowed.items():
     for p in sorted((root / folder).rglob("*")):
@@ -35,11 +35,13 @@ for folder, types in allowed.items():
             filenames.append(p.relative_to(root).as_posix())
 original = json.loads((root / "tests/promo.sha256.json").read_text())
 assert len(original) == 56
+fixture = {"index.html", "page.js", "page.css"}
 assert set(f for f in filenames if f.startswith("public/")) == {
-    "public/" + f for f in original
+    "public/" + f for f in original if f not in fixture
 } | {"public/192.png", "public/512.png"}
 for name, digest in original.items():
-    assert hashlib.sha256((root / "public" / name).read_bytes()).hexdigest() == digest, name
+    folder = "tests/fixtures/promo" if name in fixture else "public"
+    assert hashlib.sha256((root / folder / name).read_bytes()).hexdigest() == digest, name
 
 with NamedTemporaryFile(dir=out, delete=False) as f:
     tmp = Path(f.name)

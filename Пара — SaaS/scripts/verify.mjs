@@ -83,6 +83,8 @@ try {
     ? tasks
     : [
         "promo",
+        "design",
+        "onboarding",
         "film",
         "journey",
         "workspace",
@@ -99,6 +101,8 @@ try {
         "notifications",
         "manual",
         "promo",
+        "design",
+        "onboarding",
         "film",
       ].includes(id),
     );

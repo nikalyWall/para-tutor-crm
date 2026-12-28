@@ -45,3 +45,9 @@ export function entitled(plan: Plan, feature: Feature) {
 export const isPlan = (x: unknown): x is Plan => planIds.includes(x as Plan);
 export const rub = (price: number) =>
   new Intl.NumberFormat("ru-RU").format(price) + " ₽";
+
+// Only a confirmed action inside the account can switch a signed-in teacher's plan.
+export function planDestination(plan: Plan, active?: Plan) {
+  if (!active) return "/register?plan=" + plan;
+  return active === plan ? "/studio" : "/account?plan=" + plan + "#plans";
+}

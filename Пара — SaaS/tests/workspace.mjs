@@ -1,3 +1,4 @@
+import { legalEdition } from "../lib/legal.ts";
 import { owner, random } from "./api-helper.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -55,7 +56,11 @@ try {
     slug,
     links: first.draft.links,
   });
-  await b.api("publish", { revision: other.revision }, 409);
+  await b.api(
+    "publish",
+    { revision: other.revision, edition: legalEdition, distribute: true },
+    409,
+  );
   await b.api(
     "save",
     { workspace: first.teacher, revision: other.revision, draft: other.draft },
@@ -128,6 +133,7 @@ try {
     slug,
     version: availability.version,
     agree: true,
+    edition: legalEdition,
     start: availability.starts[6],
     meeting: "in_person",
     name: "Сергей",

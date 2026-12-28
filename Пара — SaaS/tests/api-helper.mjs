@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
+import { legalEdition } from "../lib/legal.ts";
 import { request } from "playwright";
 export const base = process.env.QA_URL;
 assert.equal(base, "http://127.0.0.1:8967");
@@ -38,6 +39,9 @@ export const owner = async () => {
     password,
     async register(plan = "site") {
       await api("register", {
+        terms: true,
+        processing: true,
+        edition: legalEdition,
         name: "Дарья Соколова",
         subject: "Французский",
         email,
@@ -47,7 +51,12 @@ export const owner = async () => {
       return await api("space");
     },
     async publish(w) {
-      return api("publish", { revision: w.revision, workspace: w.teacher });
+      return api("publish", {
+        distribute: true,
+        edition: legalEdition,
+        revision: w.revision,
+        workspace: w.teacher,
+      });
     },
     async store(w, draft) {
       const obj = await api("save", {

@@ -1,4 +1,5 @@
 "use client";
+import { Documents } from "./Documents";
 import { useState, useEffect } from "react";
 import { Logo, Alert } from "./Basics";
 import { post, message } from "../lib/client";
@@ -56,6 +57,7 @@ export function Join() {
         <a href="/login" className="w-link">
           Вход для преподавателя
         </a>
+        <Documents />
       </div>
     </main>
   );

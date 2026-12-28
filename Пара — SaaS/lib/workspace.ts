@@ -1,4 +1,5 @@
 import { type DB, ok, str, botReady, pilotMode, Problem, num } from "./db";
+import { requireConfirmation, recordConfirmation } from "./confirmations";
 import { entitled } from "./plans";
 import { publicationError, type Site, type Space } from "./site";
 import { parseSite } from "./validate";
@@ -40,6 +41,11 @@ export async function edit(d: DB, id: string, x: any) {
   ok(w);
   revision(x.revision, w.revision);
   if (x.action === "unpublish") {
+    if (w.published_revision != null)
+      await recordConfirmation(d, id, "publication", {
+        revision: w.published_revision,
+        withdrawn: true,
+      });
     await d.rows(
       "update workspaces set published=null,published_revision=null,published_at=null,revision=revision+1 where teacher=$1",
       [id],
@@ -74,6 +80,11 @@ export async function edit(d: DB, id: string, x: any) {
   const site: Site = w.draft;
   const error = publicationError(site, w.plan);
   if (error) throw new Problem(error, 400);
+  requireConfirmation(
+    x.edition,
+    x.distribute,
+    "Разрешите публикацию выбранных данных.",
+  );
   const row = await d.one(
     "insert into site_addresses(slug,teacher)values($1,$2) on conflict(slug) do update set slug=excluded.slug where site_addresses.teacher=excluded.teacher returning teacher",
     [site.slug, id],
@@ -104,6 +115,7 @@ export async function edit(d: DB, id: string, x: any) {
     "update workspaces set published=draft,published_revision=revision,published_at=now() where teacher=$1",
     [id],
   );
+  await recordConfirmation(d, id, "publication", { revision: w.revision });
   return space(d, id);
 }
 export async function publicSite(d: DB, slug: string) {

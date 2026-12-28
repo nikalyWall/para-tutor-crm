@@ -1,3 +1,4 @@
+import { legalEdition } from "./legal";
 import { DateTime, IANAZone } from "luxon";
 import { randomUUID } from "node:crypto";
 import { DB, ok, num, str, Problem, env } from "./db";
@@ -103,7 +104,7 @@ export async function apply(d: DB, x: Input, me?: Person) {
     goal: str(x.goal || "", 500, true),
     source: me ? "Кабинет" : "Сайт",
     consent: DateTime.utc().toISO(),
-    consentVersion: x.guest ? "booking-v1" : undefined,
+    consentVersion: x.guest ? legalEdition : undefined,
   };
   for (const k of [
     "utm_source",

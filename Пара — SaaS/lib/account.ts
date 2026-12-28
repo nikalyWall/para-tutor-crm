@@ -1,5 +1,6 @@
 import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { type DB, digest, ok, str, tx, pilotMode } from "./db";
+import { requireConfirmation, recordConfirmation } from "./confirmations";
 import { isPlan } from "./plans";
 import { makeSite, slugify } from "./site";
 import { profile } from "./shared";
@@ -56,6 +57,16 @@ async function check(pw: string, saved?: string) {
 }
 export async function register(x: any) {
   const email = emailAddress(x.email);
+  requireConfirmation(
+    x.edition,
+    x.terms,
+    "Примите пользовательское соглашение.",
+  );
+  requireConfirmation(
+    x.edition,
+    x.processing,
+    "Подтвердите согласие на обработку персональных данных.",
+  );
   const requested = x.plan ?? "site";
   ok(isPlan(requested), "Укажите тариф", 400);
   const plan = pilotMode ? requested : "site";
@@ -66,8 +77,9 @@ export async function register(x: any) {
       "Почта уже используется. Войдите в аккаунт.",
       409,
     );
-    const name = str(x.draft?.name || x.name || "Преподаватель", 65);
-    const site = x.draft || makeSite(name, x.subject || "Математика");
+    const name = str(x.draft?.name ?? x.name, 65);
+    ok(name.length >= 2, "Укажите имя преподавателя", 400);
+    const site = x.draft || makeSite(name, x.subject || "Математика", "glass");
     const t = await d.one(
       "insert into people(name,role) values($1,'teacher') returning id",
       [name],
@@ -102,6 +114,8 @@ export async function register(x: any) {
         "insert into plan_history(teacher,previous,target,via) values($1,$2,$3,'request')",
         [t.id, plan, requested],
       );
+    await recordConfirmation(d, t.id, "terms");
+    await recordConfirmation(d, t.id, "registration");
     return await d.token("owner", t.id, null, lifetime);
   });
 }

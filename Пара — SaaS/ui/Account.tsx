@@ -1,5 +1,6 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { Documents } from "./Documents";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUpRight, ChevronRight, LockKeyhole } from "lucide-react";
 import { entitled, plans, rub, type Plan } from "../lib/plans";
 import type { Space } from "../lib/site";
@@ -8,14 +9,25 @@ import { Pricing } from "./Pricing";
 import { Logo, Pass, Sheet, Alert, Exit } from "./Basics";
 import "./account.css";
 
-export function Account({ initial: w }: { initial: Space }) {
+export function Account({
+  initial: w,
+  suggested,
+}: {
+  initial: Space;
+  suggested: Plan | null;
+}) {
   const [plan, activate] = useState(w.plan),
     [request, setRequest] = useState(w.requested);
-  const [target, choose] = useState<Plan | null>(null),
+  const [target, choose] = useState<Plan | null>(
+      suggested !== w.plan && suggested !== w.requested ? suggested : null,
+    ),
     [busy, wait] = useState(false),
     [error, warn] = useState(""),
     [note, notify] = useState("");
   const [change, toggle] = useState(false);
+  useEffect(() => {
+    if (suggested) history.replaceState(history.state, "", "/account#plans");
+  }, [suggested]);
   async function confirm() {
     if (!target) return;
     wait(true);
@@ -204,6 +216,7 @@ export function Account({ initial: w }: { initial: Space }) {
             </form>
           </Sheet>
         )}
+        <Documents />
       </div>
     </main>
   );

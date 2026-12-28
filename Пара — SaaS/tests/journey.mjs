@@ -54,10 +54,31 @@ function assertScreen(page) {
     .then((v) => assert.ok(v, "Нет горизонтальной прокрутки " + page.url()));
 }
 try {
-  await p.goto("/pricing");
+  await p.goto("/");
+  await p
+    .locator("header")
+    .getByRole("link", { name: "Создать сайт", exact: true })
+    .click();
+  await p.waitForURL("**/#pricing");
   await p.locator(".p-choose").nth(1).click();
-  await p.waitForURL("**/studio?plan=crm");
+  await p.waitForURL("**/register?plan=crm");
+  assert.equal(
+    await p.getByLabel("Тариф", { exact: true }).inputValue(),
+    "crm",
+  );
   await field("Ваше имя", "Анна Соколова");
+  await field("Электронная почта", mail);
+  await field("Пароль", password);
+  await p.locator("input[name=terms]").check();
+  await p.locator("input[name=processing]").check();
+  await click("Зарегистрироваться");
+  await p.waitForURL("**/studio");
+  await p.getByLabel("Ваше имя", { exact: true }).waitFor();
+  assert.equal(
+    await p.getByLabel("Ваше имя", { exact: true }).inputValue(),
+    "Анна Соколова",
+  );
+  assert.equal((await api(p, "space")).plan, "crm");
   await field("Предмет", "Физика");
   await field("Заголовок", "Физика в примерах");
   await click("Запись", p.locator(".ed-tabs"));
@@ -65,11 +86,8 @@ try {
   await p.getByLabel("Показывать календарь").check();
   await click("Опубликовать");
   await field("Адрес сайта", tag);
-  await click("Создать аккаунт");
-  await field("Электронная почта", mail);
-  await field("Пароль", password);
-  await click("Создать аккаунт и сохранить");
-  await p.locator("dialog").waitFor({ state: "hidden" });
+  await p.getByText("Адрес доступен", { exact: true }).waitFor();
+  await p.locator("input[name=distribute]").check();
   await click("Опубликовать сайт");
   await p.getByText("Сайт опубликован", { exact: true }).waitFor();
   await shot(p, "published");
