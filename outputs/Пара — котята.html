@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Три настроения котёнка · Пара</title>
+  <link rel="icon" href="../public/mark.svg">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; color: #153f36; background: #fcfaf4; font: 16px/1.45 system-ui, sans-serif }
+    main { width: min(1060px, 91%); margin: auto; padding: 32px 0 42px }
+    header, footer, .brand, .play { display: flex; align-items: center; gap: 10px }
+    header, footer { flex-wrap: wrap; justify-content: space-between }
+    header { border-bottom: 1px solid #d5ded4; padding-bottom: 22px }
+    .brand { font-size: 24px; font-weight: 750; letter-spacing: -.05em }
+    a { color: #155e4b; font-size: 15px; font-weight: 600; text-underline-offset: 4px }
+    h1 { font-size: clamp(35px, 5vw, 58px); letter-spacing: -.054em; line-height: 1.08; margin: clamp(32px, 7vh, 68px) 0 14px }
+    p { margin: 0; color: #48665e; text-wrap: pretty }
+    section { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 34px 0 }
+    button { font: inherit; color: inherit; text-align: left; cursor: pointer; border: 0; border-radius: 26px; padding: 22px; background: #dfede9 }
+    button:nth-child(2) { background: #f9edcb }
+    button:nth-child(3) { background: #fbe2d7 }
+    .scene { display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 5 / 4; margin: 0 auto 18px }
+    strong { display: block; font-size: clamp(19px, 2.1vw, 24px); letter-spacing: -.035em }
+    .play { width: fit-content; margin-top: 16px; background: #ffffffc9; border-radius: 60px; padding: 10px 18px; font-size: 15px; font-weight: 650 }
+    .play::before { content: ""; border: 6px solid transparent; border-left: 9px solid; margin-right: -6px }
+    button:hover .play, button:focus-visible .play { color: white; background: #115849 }
+    :focus-visible { outline: 3px solid #0e604e; outline-offset: 5px }
+    footer { border-top: 1px solid #d5ded4; padding-top: 20px; font-size: 14px }
+    #message:empty { display: none }
+    #message { padding-bottom: 20px }
+    @media (max-width: 760px) {
+      main { max-width: 460px; padding-top: 22px }
+      section { grid-template-columns: 1fr; gap: 14px; margin: 24px 0 }
+      button { padding: 18px 16px; display: grid; grid-template-columns: 42% 1fr; column-gap: 12px; align-items: end }
+      .scene { grid-row: span 2; align-self: center; margin: 0 }
+      .play { align-self: start; padding: 9px 13px; margin-top: 10px }
+      a { font-size: 14px }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <span class="brand"><img width="31" height="31" src="../public/mark.svg" alt="">Пара</span>
+      <a href="Пара — пробный кабинет.html">Пробный кабинет ↗</a>
+    </header>
+    <h1>Три настроения котёнка</h1>
+    <p>Выберите сцену. Котёнок покажет своё движение один раз, за 2,8 секунды.</p>
+    <section aria-label="Сцены">
+      <button type="button" data-clip="../public/cat-offline-live.webp">
+        <img class="scene" width="320" height="256" src="../public/cat-offline.webp" alt="Котёнок опускает ушки">
+        <strong>Нет связи</strong><span class="play">Смотреть</span>
+      </button>
+      <button type="button" data-clip="../public/cat-curious-live.webp">
+        <img class="scene" width="320" height="256" src="../public/cat-curious.webp" alt="Котёнок ищет с лупой">
+        <strong>Нет совпадений</strong><span class="play">Смотреть</span>
+      </button>
+      <button type="button" data-clip="../public/cat-happy-live.webp">
+        <img class="scene" width="320" height="256" src="../public/cat-happy.webp" alt="Котёнок машет лапкой">
+        <strong>День пройден</strong><span class="play">Смотреть</span>
+      </button>
+    </section>
+    <p id="message" role="status"></p>
+    <footer>
+      <p>Blender · 56 кадров на сцену · 20 кадров в секунду</p>
+      <a href="../art/kitten/emotions.png">Все три статичные позы</a>
+    </footer>
+  </main>
+  <script>
+    const message = document.querySelector("#message");
+    let active;
+    let take = 0;
+    for (const button of document.querySelectorAll("button[data-clip]")) {
+      const picture = button.querySelector("img");
+      const still = picture.src;
+      const play = button.querySelector(".play");
+      const stop = () => {
+        picture.onerror = null;
+        picture.src = still;
+        active = undefined;
+      };
+      button.addEventListener("click", () => {
+        active?.();
+        message.textContent = "";
+        active = stop;
+        picture.onerror = () => {
+          stop();
+          message.textContent = "Не удалось открыть анимацию. Проверьте, что папка public лежит рядом с папкой outputs.";
+        };
+        picture.src = button.dataset.clip + "?play=" + (++take);
+        play.textContent = "Повторить";
+      });
+    }
+  </script>
+</body>
+</html>
