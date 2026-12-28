@@ -287,7 +287,7 @@ function StudioDay({look}:{look:Look}){
 export function Studio(props:StudioProps){
  const {page,show,go}=useApp();
  const t=props.teacher;
- const [look,setLook]=useState<Look>(()=>looks.find(([key])=>new URLSearchParams(location.search).get("look")===key)?.[0]||readFavorite()||"mint");
+ const [look,setLook]=useState<Look>(()=>looks.find(([key])=>new URLSearchParams(location.search).get("look")===key)?.[0]||(document.documentElement.dataset.entry==="glass"?"glass":readFavorite())||"mint");
  const teacher=page!=="student"&&page!=="family";
  const who=teacher?"today":page;
  useFinderShortcut(teacher,()=>show("finder"));
@@ -295,7 +295,7 @@ export function Studio(props:StudioProps){
    const root=document.documentElement;
    root.dataset.look=look;
    const tag=document.querySelector('meta[name="theme-color"]');
-   tag?.setAttribute("content",look==="dusk"?"#181a28":look==="mint"?"#f8f6ed":look==="glass"?"#ecf2fd":"#f4f6fb");
+   tag?.setAttribute("content",look==="dusk"?"#181a28":look==="mint"?"#f8f6ed":look==="glass"?"#020203":"#f4f6fb");
    return ()=>{delete root.dataset.look;tag?.setAttribute("content","#123f37")};
  },[look]);
  useEffect(()=>{
