@@ -17,6 +17,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { App, Avatar, Dialog, fields, type Data } from "../app/common";
+import { EmotionCat } from "../app/EmotionCat";
 import { Kitten } from "../app/kitten";
 import { Modal } from "../app/forms";
 import {
@@ -685,7 +686,7 @@ export function Practice() {
             <div className={celebrate ? "try-next try-finish" : "try-next"}>
               {celebrate && (
                 <>
-                  <img src="/cat-happy.webp" alt="" width={640} height={512} />
+                  <EmotionCat mood="happy" />
                   <p role="status">Пробный день пройден</p>
                 </>
               )}

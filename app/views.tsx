@@ -31,6 +31,7 @@ import {
   suggestedSlots,
 } from "../lib/shared";
 import { Avatar, useApp, Empty } from "./common";
+import { EmotionCat } from "./EmotionCat";
 import { bookingUrl, personalURL, jumpSection } from "../lib/navigation";
 const sum = (list: any[], k: string) => list.reduce((v, r) => v + r[k], 0);
 const expired = (l: Lesson, s: State) =>
@@ -1108,9 +1109,7 @@ export function Roster() {
       })}
       {!list.length && (
         <div className="roster-empty">
-          {query && (
-            <img src="/cat-curious.webp" alt="" width={640} height={512} />
-          )}
+          {query && <EmotionCat mood="curious" />}
           <p role="status">{query ? "Нет совпадений" : "Пока нет учеников"}</p>
           <div className="actions">
             {query && (

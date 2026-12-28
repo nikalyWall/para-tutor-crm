@@ -14,7 +14,16 @@ const root = "http://127.0.0.1:8765";
 const site = "http://site.localhost:8765";
 const ready = () => p.waitForFunction(() => navigator.serviceWorker.controller);
 const cats = ["/cat-offline.webp", "/cat-happy.webp", "/cat-curious.webp"];
-const checkNotice = async (state, container = p) => {
+const liveCats = cats.map((src) => src.replace(".webp", "-live.webp"));
+const checkCat = async (parent, mood, motion) => {
+  const img = parent.locator(
+    `img[data-mood="${mood}"][data-motion="${motion}"]`,
+  );
+  const src = "/cat-" + mood + (motion === "live" ? "-live" : "") + ".webp";
+  assert.equal(await img.getAttribute("src"), src);
+  await img.evaluate((el) => el.decode());
+};
+const checkNotice = async (state, container = p, motion = "still") => {
   const notice = container.locator(".connection." + state);
   await notice.waitFor();
   assert.equal(await p.locator(".connection").count(), 1);
@@ -23,12 +32,7 @@ const checkNotice = async (state, container = p) => {
     await notice.innerText(),
     state === "offline" ? /Нет связи/ : /Связь восстановлена/,
   );
-  const img = notice.locator("img");
-  assert.equal(
-    await img.getAttribute("src"),
-    state === "offline" ? cats[0] : cats[1],
-  );
-  await img.evaluate((el) => el.decode());
+  await checkCat(notice, state === "offline" ? "offline" : "happy", motion);
   await notice.scrollIntoViewIfNeeded();
   const fits = await notice.evaluate((box) => {
     const bounds = box.getBoundingClientRect();
@@ -80,13 +84,13 @@ const checkCache = async () => {
   });
   assert.deepEqual(
     entries.map((c) => c.key),
-    ["para-static-v11"],
+    ["para-static-v12"],
   );
   const paths = entries[0].paths;
   assert(
     paths.includes("/offline.html") &&
       paths.includes("/kitten.webp") &&
-      cats.every((src) => paths.includes(src)) &&
+      [...cats, ...liveCats].every((src) => paths.includes(src)) &&
       paths.includes("/offline.js"),
   );
   assert(
@@ -134,12 +138,40 @@ try {
           return [img.naturalWidth, img.naturalHeight];
         }),
       ),
-    cats,
+    [...cats, ...liveCats],
   );
   assert.deepEqual(
-    images,
+    images.slice(0, cats.length),
     cats.map(() => [640, 512]),
   );
+  for (const [width, height] of images.slice(cats.length))
+    assert(width > 0 && width * 4 === height * 5);
+  for (const src of liveCats) {
+    const { loops, frames } = await p.evaluate(async (url) => {
+      const response = await caches.match(url);
+      const data = new DataView(await response.arrayBuffer());
+      let loops = 0,
+        frames = 0;
+      // Walk RIFF chunks, including the padding byte after odd-sized payloads.
+      for (let pos = 12; pos + 8 <= data.byteLength;) {
+        const tag = new TextDecoder().decode(
+          new Uint8Array(data.buffer, pos, 4),
+        );
+        const size = data.getUint32(pos + 4, true);
+        if (tag === "ANIM") loops = data.getUint16(pos + 12, true);
+        if (tag === "ANMF") frames++;
+        pos += 8 + size + (size % 2);
+      }
+      return { loops, frames };
+    }, src);
+    assert.equal(loops, 1, src);
+    assert(frames > 1, src);
+  }
+  await p.emulateMedia({ reducedMotion: "no-preference" });
+  await checkNotice("offline", p, "live");
+  await p.locator(".connection img").dispatchEvent("error");
+  await checkNotice("offline");
+  await p.emulateMedia({ reducedMotion: "reduce" });
   await p.setViewportSize({ width: 320, height: 640 });
   await checkNotice("offline");
   assert(
@@ -173,14 +205,16 @@ try {
   await ctx.setOffline(true);
   await p.reload();
   await p.getByText("Пока нет связи").waitFor();
-  await p
-    .locator('img[src="/cat-offline.webp"]')
-    .evaluate((img) => img.decode());
+  await checkCat(p, "offline", "still");
   assert(
     await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
   );
   assert(!(await p.locator("body").innerText()).includes("Учебный черновик"));
   await save("offline");
+  await p.emulateMedia({ reducedMotion: "no-preference" });
+  await checkCat(p, "offline", "live");
+  await p.locator("header img").dispatchEvent("error");
+  await checkCat(p, "offline", "still");
   await p.getByRole("button", { name: "Попробовать снова" }).click();
   await p.getByText(/Связи пока нет/).waitFor();
   await ctx.setOffline(false);
@@ -202,12 +236,14 @@ try {
   await dialog.locator("[name=minutes]").fill("35");
   await ctx.setOffline(true);
   await dialog.getByText(/Оставьте форму открытой/).waitFor();
-  await checkNotice("offline", dialog);
+  await checkNotice("offline", dialog, "live");
   await save("dialog");
   await dialog.getByRole("button", { name: "Проверить время" }).click();
   await dialog.getByRole("alert").waitFor();
   assert.equal(await dialog.getByRole("alert").locator("img").count(), 0);
   await ctx.setOffline(false);
+  await checkNotice("restored", dialog, "live");
+  await p.emulateMedia({ reducedMotion: "reduce" });
   await checkNotice("restored", dialog);
   await dialog
     .getByText(/Оставьте форму открытой/)
@@ -224,7 +260,7 @@ try {
   await p.locator(".teacher-day").waitFor();
   assert.deepEqual(errors, []);
   console.log(
-    "4 манифеста, кэш общих файлов и трёх котят, плашки связи, сохранение формы, ручной повтор и возврат — OK",
+    "4 манифеста, три однократные анимации, статичные варианты, плашки связи, сохранение формы, ручной повтор и возврат — OK",
   );
 } finally {
   await browser.close();

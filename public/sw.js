@@ -1,4 +1,9 @@
-const name = "para-static-v11";
+const name = "para-static-v12";
+const animations = [
+  "/cat-offline-live.webp",
+  "/cat-happy-live.webp",
+  "/cat-curious-live.webp",
+];
 const files = [
   "/offline.html",
   "/offline.js",
@@ -32,7 +37,11 @@ self.addEventListener("install", (e) =>
   e.waitUntil(
     caches
       .open(name)
-      .then((c) => c.addAll(files))
+      .then(async (cache) => {
+        await cache.addAll(files);
+        // A missing animation must not prevent the offline page from installing.
+        await Promise.allSettled(animations.map((src) => cache.add(src)));
+      })
       .then(() => self.skipWaiting()),
   ),
 );
@@ -50,6 +59,7 @@ self.addEventListener("activate", (e) =>
         "para-static-v8",
         "para-static-v9",
         "para-static-v10",
+        "para-static-v11",
       ].map((v) => caches.delete(v)),
     ).then(() => self.clients.claim()),
   ),
@@ -64,7 +74,7 @@ self.addEventListener("fetch", (e) => {
         caches.open(name).then((c) => c.match("/offline.html")),
       ),
     );
-  else if (files.includes(u.pathname))
+  else if (files.includes(u.pathname) || animations.includes(u.pathname))
     e.respondWith(
       caches
         .open(name)

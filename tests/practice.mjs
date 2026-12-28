@@ -1,19 +1,28 @@
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 const source = pathToFileURL(
   process.cwd() + "/outputs/Пара — пробный кабинет.html",
 ).href;
+const html = readFileSync(new URL(source), "utf8");
+const embedded = html.match(/data:image\/[\w+]+;base64,[A-Za-z0-9+/=]+/g) || [];
+assert.equal(
+  new Set(embedded).size,
+  embedded.length,
+  "Duplicate illustrations",
+);
+assert(!html.includes("cat-offline"), "Server fallback in standalone file");
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const errors = [];
 mkdirSync(".tools/launch", { recursive: true });
 try {
   for (const width of [390, 1280, 320]) {
+    const motion = width === 1280;
     const context = await browser.newContext({
       viewport: { width, height: width === 320 ? 660 : 844 },
       offline: true,
-      reducedMotion: width === 1280 ? "no-preference" : "reduce",
+      reducedMotion: motion ? "no-preference" : "reduce",
     });
     const p = await context.newPage();
     p.setDefaultTimeout(2800);
@@ -22,20 +31,35 @@ try {
     const dialog = p.getByRole("dialog");
     const submit = async (name) =>
       dialog.getByRole("button", { name, exact: true }).click();
-    const checkCat = async (selector) => {
-      const cat = p.locator(selector + " img");
+    const checkCat = async (mood, animate = motion) => {
+      const state = animate ? "live" : "still";
+      const cat = p.locator(`img[data-mood="${mood}"][data-motion="${state}"]`);
       await cat.waitFor();
+      const name = `cat-${mood}${animate ? "-live" : ""}.webp`;
+      const bytes = readFileSync("public/" + name);
+      if (animate) {
+        const chunk = bytes.indexOf("ANIM");
+        assert(chunk >= 0 && bytes.includes("ANMF"), "Missing motion: " + name);
+        assert.equal(
+          bytes.readUInt16LE(chunk + 12),
+          1,
+          "Expected one play: " + name,
+        );
+      }
+      const src = "data:image/webp;base64," + bytes.toString("base64");
+      assert((await cat.getAttribute("src")) === src, "Wrong artwork: " + name);
       assert(
         await cat.evaluate(async (img) => {
           await img.decode();
           return (
-            img.currentSrc.startsWith("data:image/webp;base64,") &&
-            img.naturalWidth === 640 &&
-            img.naturalHeight === 512 &&
+            (img.dataset.motion === "live"
+              ? img.naturalWidth > 0
+              : img.naturalWidth === 640) &&
+            img.naturalWidth * 4 === img.naturalHeight * 5 &&
             img.getBoundingClientRect().width >= 80
           );
         }),
-        selector + " illustration at " + width,
+        name + " illustration at " + width,
       );
     };
     const check = async (k) => {
@@ -65,12 +89,31 @@ try {
       await p.keyboard.press("Enter");
       await p.locator(".teacher-day").waitFor();
       await check("today");
+      assert(
+        await p.evaluate(
+          () =>
+            getComputedStyle(
+              document.querySelector(".chalk"),
+              "::before",
+            ).backgroundImage.includes("data:image/webp;base64,") &&
+            getComputedStyle(
+              document.querySelector(".book-mark"),
+            ).maskImage.includes("data:image/svg+xml;base64,"),
+        ),
+        "Embedded clock and logo",
+      );
       assert.equal(await p.locator(".try-finish").count(), 0);
       await click("Ученики");
       const search = p.getByRole("textbox", { name: "Поиск" });
       await search.fill("Без совпадений");
-      await checkCat(".roster-empty");
+      await checkCat("curious");
       await check("empty");
+      if (motion) {
+        await p.emulateMedia({ reducedMotion: "reduce" });
+        await checkCat("curious", false);
+        await p.emulateMedia({ reducedMotion: "no-preference" });
+        await checkCat("curious", true);
+      }
       await click("Очистить поиск");
       assert.equal(await search.inputValue(), "");
       assert(await search.evaluate((el) => el === document.activeElement));
@@ -124,10 +167,10 @@ try {
       await dialog.locator("[name=notes]").selectOption({ index: 1 });
       await submit("Сохранить карточку");
       await p.getByText("4 из 4").waitFor();
-      await checkCat(".try-finish");
+      await checkCat("happy");
       await p.reload();
       await p.getByText("4 из 4").waitFor();
-      await checkCat(".try-finish");
+      await checkCat("happy");
       await check("finish");
       await click("Результат в кабинете ученика");
       await check("student");

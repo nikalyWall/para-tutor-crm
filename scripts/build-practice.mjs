@@ -6,7 +6,7 @@ const read = (f) => readFileSync(f, "utf8");
 const encoded = (f, mime) =>
   "data:" + mime + ";base64," + readFileSync(f).toString("base64");
 const assets = new Map();
-const image = (_match, file) => {
+const image = (file) => {
   const path = file.split("?")[0];
   if (!assets.has(path))
     assets.set(
@@ -16,7 +16,7 @@ const image = (_match, file) => {
         path.endsWith("svg") ? "image/svg+xml" : "image/webp",
       ),
     );
-  return assets.get(path);
+  return path;
 };
 const bundle = await build({
   stdin: {
@@ -36,9 +36,11 @@ const bundle = await build({
   legalComments: "none",
 });
 const js = bundle.outputFiles[0].text
-  .replace(/"\/([\w-]+\.(?:webp|svg)(?:\?v=\d+)?)"/g, (_, name) =>
-    JSON.stringify(image(_, name)),
-  )
+  .replace(/"\/([\w-]+\.(?:webp|svg)(?:\?v=\d+)?)"/g, (_, name) => {
+    // The standalone file never displays the site's connection error page.
+    if (/^cat-offline(?:-live)?\.webp$/.test(name)) return "(null)";
+    return `(practiceImages[${JSON.stringify(image(name))}])`;
+  })
   .replace(/<\/script/gi, "<\\/script");
 const fonts = ["cyrillic", "latin"]
   .map((group) => {
@@ -59,6 +61,7 @@ const fonts = ["cyrillic", "latin"]
     );
   })
   .join("");
+const styleImages = new Map();
 const css = [
   "app/styles.css",
   "app/teacher.css",
@@ -68,10 +71,11 @@ const css = [
 ]
   .map(read)
   .join("\n")
-  .replace(
-    /url\(["']?\/([\w-]+\.(?:webp|svg))["']?\)/g,
-    (_, name) => 'url("' + image(_, name) + '")',
-  );
+  .replace(/url\(["']?\/([\w-]+\.(?:webp|svg))["']?\)/g, (_, name) => {
+    const key = "--practice-" + name.replace(".", "-");
+    styleImages.set(key, image(name));
+    return `var(${key})`;
+  });
 const licenses = [
   "react/LICENSE",
   "react-dom/LICENSE",
@@ -87,16 +91,26 @@ for (const name of [
   "steps.webp",
   "anna.svg",
   "cat-curious.webp",
+  "cat-curious-live.webp",
   "cat-happy.webp",
+  "cat-happy-live.webp",
 ])
   if (!assets.has(name)) throw Error("Missing practice illustration: " + name);
+// Share one copy of each image across React, CSS backgrounds and the icon.
+image("mark.svg");
+const artwork = `
+const practiceImages = ${JSON.stringify(Object.fromEntries(assets))};
+for (const [key, name] of ${JSON.stringify([...styleImages])})
+  document.documentElement.style.setProperty(key, 'url("' + practiceImages[name] + '")');
+document.querySelector('link[rel="icon"]').href = practiceImages["mark.svg"];
+`;
 const html = `<!doctype html><html lang="ru"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#123f37"><title>Пара · Пробный кабинет репетитора</title>
-<link rel="icon" href="${image(null, "mark.svg")}"><style>${fonts}\n${css}</style></head>
-<body><div id="root">Откройте этот файл в браузере с поддержкой JavaScript.</div><script>${js}</script><!--\n${licenses}\n--></body></html>`;
+<link rel="icon"><style>${fonts}\n${css}</style></head>
+<body><div id="root">Откройте этот файл в браузере с поддержкой JavaScript.</div><script>(()=>{${artwork}${js}})()</script><!--\n${licenses}\n--></body></html>`;
 mkdirSync("outputs", { recursive: true });
 const dest = "outputs/Пара — пробный кабинет.html";
 writeFileSync(dest, html);

@@ -33,6 +33,7 @@ import {
 } from "../lib/navigation";
 import { App, Brand, Avatar, Data, Login, Public, Status, uid } from "./common";
 import { TeacherFamily } from "./family";
+import { EmotionCat } from "./EmotionCat";
 import { RoleStart } from "./roles";
 import { KitMenu } from "./personal";
 import { InstallGuide } from "./install-guide";
@@ -337,12 +338,7 @@ export default function CRM() {
       role="status"
       className={`connection ${network}${modal.type ? "" : " toast"}`}
     >
-      <img
-        src={offline ? "/cat-offline.webp" : "/cat-happy.webp"}
-        alt=""
-        width={640}
-        height={512}
-      />
+      <EmotionCat mood={offline ? "offline" : "happy"} />
       <span>
         {!offline
           ? "Связь восстановлена"

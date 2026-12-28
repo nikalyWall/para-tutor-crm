@@ -24,3 +24,21 @@ async function reconnect() {
 }
 window.addEventListener("online", reconnect);
 retry.addEventListener("click", reconnect);
+
+const cat = document.querySelector('img[data-mood="offline"]');
+if (cat && window.matchMedia) {
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  function updateCat() {
+    const mode = motion.matches ? "live" : "still";
+    if (cat.dataset.motion === mode) return;
+    cat.dataset.motion = mode;
+    cat.src = mode === "live" ? "/cat-offline-live.webp" : "/cat-offline.webp";
+  }
+  cat.addEventListener("error", () => {
+    if (cat.dataset.motion !== "live") return;
+    cat.dataset.motion = "still";
+    cat.src = "/cat-offline.webp";
+  });
+  motion.addEventListener("change", updateCat);
+  updateCat();
+}
