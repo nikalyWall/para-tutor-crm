@@ -31,7 +31,7 @@ function docker(args, input) {
     [
       "exec",
       "-i",
-      ...(isolated ? ["-e", "PGHOST=/tmp", db] : ["supabase_db_tutor-crm"]),
+      ...(isolated ? ["-e", "PGHOST=/tmp", db] : ["supabase_db_para-demo-edits"]),
       ...args,
     ],
     { input, maxBuffer: 128 * 1024 * 1024 },
@@ -127,7 +127,7 @@ const { expected, dump, authUid } = JSON.parse(
 const uid =
   authUid ||
   sql("postgres", "select pg_get_functiondef('auth.uid()'::regprocedure)");
-const image = raw(["inspect", "-f", "{{.Image}}", "supabase_db_tutor-crm"]);
+const image = raw(["inspect", "-f", "{{.Image}}", "supabase_db_para-demo-edits"]);
 assert(/^sha256:[a-f0-9]{64}$/.test(image));
 const cid = raw([
   "run",

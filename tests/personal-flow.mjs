@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 const live = process.argv.includes("--cloud"),
-  base = live ? "https://para-tutor-demo.vercel.app" : "http://127.0.0.1:8765";
+  base = live ? "https://para-tutor-demo.vercel.app" : "http://127.0.0.1:8865";
 const browser = await chromium.launch({ channel: "chrome" });
 const errors = [];
 async function page(width = 390) {

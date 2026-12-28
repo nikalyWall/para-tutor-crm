@@ -1,7 +1,7 @@
 import { request } from "playwright";
 import assert from "node:assert/strict";
-const hub = "http://127.0.0.1:8765",
-  teacher = "http://teacher.localhost:8765";
+const hub = "http://127.0.0.1:8865",
+  teacher = "http://teacher.localhost:8865";
 const sessions = [],
   times = [],
   errors = [];

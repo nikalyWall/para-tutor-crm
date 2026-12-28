@@ -10,7 +10,7 @@ try {
   await p.goto(
     process.argv.includes("--cloud")
       ? "https://para-tutor-demo.vercel.app/"
-      : "http://127.0.0.1:8765/",
+      : "http://127.0.0.1:8865/",
   );
   await p.waitForSelector(".kitten[data-walking=true]");
   const icons = p.locator(".role-icon img");

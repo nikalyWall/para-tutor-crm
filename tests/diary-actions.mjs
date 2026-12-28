@@ -51,7 +51,7 @@ async function run(look,device){
   const stat=async()=>await el(".att-totals b").allTextContents();
   try{
     await p.clock.setFixedTime(new Date("2026-12-28T07:20:00Z"));
-    await p.goto(web?"http://student.localhost:8765/":url+"?look="+look);
+    await p.goto(web?"http://student.localhost:8865/":url+"?look="+look);
     if(!web)await role("Ученик");
     await diary.waitFor();
     assert.equal(await el(".desk-search").count(),0);
@@ -92,7 +92,7 @@ async function run(look,device){
       await role("Родитель");
       step("role change, invitation, confirmation and switching learner");
     }else{
-      await p.goto("http://127.0.0.1:8765/parent#crm=practice-family");
+      await p.goto("http://127.0.0.1:8865/parent#crm=practice-family");
     }
     await el(".attendance").waitFor();
     await record("family",true);

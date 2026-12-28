@@ -22,7 +22,7 @@ try {
   page.setDefaultTimeout(7500);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message.slice(0, 120)));
-  await page.goto("http://127.0.0.1:8765/");
+  await page.goto("http://127.0.0.1:8865/");
   const kitten = page.locator(".kitten");
   await page.locator('.kitten[data-walking="true"]').waitFor();
   const control = kitten.locator("button");

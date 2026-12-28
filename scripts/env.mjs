@@ -20,7 +20,7 @@ if (
 )
   throw Error("Проверьте supabase status");
 const vars = {
-  SITE_URL: "http://127.0.0.1:8765",
+  SITE_URL: "http://127.0.0.1:8865",
   LOCAL_DEMO: 1,
   DATABASE_URL: data.DB_URL,
   SUPABASE_URL: data.API_URL,

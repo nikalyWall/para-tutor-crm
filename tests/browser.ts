@@ -1,7 +1,7 @@
 import { chromium, Page } from "playwright";
 import assert from "node:assert/strict";
 import { State } from "../lib/shared";
-const base = "http://127.0.0.1:8766";
+const base = "http://127.0.0.1:8866";
 const btn = (p: Page, n: string) =>
   p.getByRole("button", { name: n, exact: true }).first();
 const request = (p: Page, action: string, data: any = {}) =>
@@ -74,7 +74,7 @@ async function test() {
     await clock(a, "2027-01-11T08:00");
     for (const p of [guest, other]) {
       await p.goto(
-        "http://site.localhost:8766/t/anna?utm_source=vk&utm_campaign=algebra",
+        "http://site.localhost:8866/t/anna?utm_source=vk&utm_campaign=algebra",
       );
       await p.locator(".days button").nth(1).click();
       await btn(p, p === guest ? "16:00" : "16:30").click();

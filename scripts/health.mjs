@@ -4,7 +4,7 @@ const live = process.argv.includes("--cloud");
 async function run() {
   const origin = live
     ? "https://para-tutor-demo.vercel.app"
-    : "http://127.0.0.1:8765";
+    : "http://127.0.0.1:8865";
   const probes = [
     ["hub", origin + "/account"],
     ["session", origin + "/api"],
@@ -12,7 +12,7 @@ async function run() {
       z,
       live
         ? "https://para-tutor-" + z + ".vercel.app/"
-        : "http://" + z + ".localhost:8765/",
+        : "http://" + z + ".localhost:8865/",
     ]),
   ];
   const results = await Promise.all(
