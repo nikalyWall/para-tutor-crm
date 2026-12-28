@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Пара · Время между уроками</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--text:#f7f9fc;--soft:#a6adb7;--mint:#a5efd9;--line:#ffffff1a;--sub:#c0c6d1}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 60% -30%,#132328 0%,transparent 55%),#060709;min-height:100vh;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(1520px,91vw);padding:clamp(20px,4vh,58px) 0 42px;margin:auto}
+header,.brand,footer,.cta,.time,.caption{display:flex;align-items:center}
+header,footer,.caption{justify-content:space-between;gap:14px}
+.brand{font-size:25px;letter-spacing:-.05em;gap:9px;font-weight:700}
+.brand svg{color:var(--mint);width:29px;height:29px}
+a{color:var(--mint);text-decoration:none}
+button{color:inherit;background:none;border:0;cursor:pointer;font:inherit}
+.cta{border-radius:100px;padding:13px 22px;background:var(--text);color:#0a1012;gap:15px;line-height:1.2;font-size:15px;font-weight:600;min-height:46px;justify-content:center}
+.cta:hover{background:var(--mint)}
+:is(button,a,video):focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+h1{font-size:clamp(38px,4.4vw,70px);letter-spacing:-.048em;line-height:1.04;margin:clamp(26px,5vh,68px) 0 clamp(22px,3.8vh,46px);font-weight:650;text-wrap:balance}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(282px,23vw,358px);gap:clamp(24px,3vw,52px);align-items:start}
+.rail{border-top:1px solid var(--line);padding-block:8px 0}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:20px;box-shadow:0 0 0 1px #ffffff18,0 30px 60px #0005}
+.time{gap:10px;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+.caption{margin-top:14px;min-height:44px}
+#cc{color:var(--soft);border:1px solid var(--line);font-size:14px;padding:9px 16px;border-radius:32px;min-height:44px}
+#cc[aria-pressed=true]{color:var(--mint);background:#a5efd914;border-color:#a5efd964}
+h2{font-size:22px;letter-spacing:-.03em;margin:10px 0 15px}
+nav button{display:grid;align-items:center;grid-template-columns:46px 1fr 8px;gap:10px;width:100%;text-align:left;min-height:clamp(56px,4.2vw,72px);line-height:1.24;position:relative;padding:14px 0;border-top:1px solid var(--line);color:#d8dce2;font-size:16px;font-weight:500;letter-spacing:-.015em}
+nav button span{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;letter-spacing:0;font-weight:400}
+nav button::before{content:"";position:absolute;top:-1px;left:0;height:2px;background:var(--mint);width:var(--progress,0%)}
+nav button[aria-current=true]::after{content:"";display:block;width:7px;height:7px;border-radius:100%;background:var(--mint)}
+nav button[aria-current=true],nav button[aria-current=true] span,nav button:hover,#cc:hover{color:var(--mint)}
+footer{color:var(--soft);font-size:14px;margin-top:24px;padding-top:22px;border-top:1px solid var(--line);align-items:baseline}
+footer p{max-width:640px;margin:0}footer a:hover{text-decoration:underline}footer a{white-space:nowrap}
+#error{color:#ffd4b8;font-size:15px}
+@media(max-width:980px){.grid{grid-template-columns:1fr;gap:15px}main{width:min(92vw,775px);padding-top:20px}.rail{border:0}footer{display:grid;gap:15px;margin-top:0}.cta{font-size:14px;padding:12px 16px}nav button{min-height:55px}.brand{font-size:22px}.brand svg{width:24px;height:24px}video{border-radius:14px}h1{margin:28px 0 20px;font-size:clamp(33px,6.6vw,48px)}}
+@media(max-width:430px){.caption{gap:4px}#cc{padding:8px 11px}.time{font-size:13px}.brand{gap:6px}h2{font-size:20px}}
+@media(max-width:342px){.cta{gap:5px;font-size:13px}.brand{font-size:20px}.time{font-size:12px}#cc{font-size:12px}}
+</style>
+<main>
+<header>
+<div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+  <path d="M12.5 5.5a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0m16 0a4.5 4.5 0 1 1-9 0 4.5 4.5 0 1 1 9 0"/>
+  <path d="M.5 14q0-2 2-1.8c4.2.4 8.1 1.8 10.7 4.2q1.2 1.1 1.2 3v10.1q0 2.4-2.1 1.1C9.4 28.8 6.4 28 3 27.5Q.5 27.2.5 24.7Z"/>
+  <path d="M31.5 14q0-2-2-1.8c-4.2.4-8.1 1.8-10.7 4.2q-1.2 1.1-1.2 3v10.1q0 2.4 2.1 1.1c2.9-1.8 5.9-2.6 9.3-3.1q2.5-.3 2.5-2.8Z"/>
+</svg>
+Пара</div>
+<a class="cta" href="Пара — Стекло.html">Открыть демо <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M3 2h11v11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</header>
+<h1>Время между уроками</h1>
+<div class="grid">
+<section aria-label="Ролик о приложении Пара">
+<video id="film" controls playsinline preload="metadata" poster="Пара — Время между уроками.jpg" src="Пара — Время между уроками.mp4" aria-label="Пара. Время между уроками. Русская озвучка"></video>
+<p id="error" role="alert" hidden>Не удалось открыть видео. Сохраните MP4 и страницу просмотра рядом в одной папке.</p>
+<div class="caption"><div class="time">1 мин 55 с · Full HD</div><button id="cc" aria-pressed="false" type="button">Субтитры</button></div>
+</section>
+<nav class="rail" aria-label="Главы фильма">
+<h2>В этом ролике</h2>
+<button type="button" data-at="0"><span>0:00</span>Три кабинета</button>
+<button type="button" data-at="19.2"><span>0:19</span>Страница и запись</button>
+<button type="button" data-at="38.4"><span>0:38</span>Расписание и переносы</button>
+<button type="button" data-at="57.6"><span>0:58</span>Урок и карточка ученика</button>
+<button type="button" data-at="76.8"><span>1:17</span>Дневник и семья</button>
+<button type="button" data-at="96"><span>1:36</span>Оплаты и отчёт</button>
+<button type="button" data-at="105.6"><span>1:46</span>Четыре оформления</button>
+</nav>
+</div>
+<footer><p>В ролике показан учебный день на вымышленных данных. Уведомления в Telegram проходят пилотное тестирование.</p><a href="Пара — сравнение стилей.html">Сравнить стили</a></footer>
+</main>
+<script>
+const film=document.getElementById('film'),cc=document.getElementById('cc'),errorBox=document.getElementById('error');
+const nav=[...document.querySelectorAll('nav button')],cues=[[[0.55,3.55,"До следующего урока сорок минут."],[3.92,6.45,"Максим просит перенести занятие."],[6.68,9.45,"А его мама спрашивает,\nчто задали на дом."],[9.95,12.25,"Хорошо, когда всё это под рукой."],[12.43,14.22,"Для этого есть Пара."],[14.38,18.75,"У преподавателя, ученика и родителей\nздесь свои кабинеты."]],[[0.33,2.24,"Анна преподаёт математику."],[2.37,4.35,"Вот её страница для записи."],[4.64,8.84,"Анна выбирает цвет, ставит цену\nи задаёт рабочие часы."],[9.37,11.98,"По ссылке ученик видит свободное время"],[12.01,13.77,"и выбирает, как встретиться."],[14.12,16.02,"Можно заниматься онлайн или очно."],[16.15,18.74,"А новую заявку Анна подтверждает\nв кабинете."]],[[0.35,1.56,"Откроем календарь."],[1.68,4.35,"Вот вся неделя, а вот план на сегодня."],[4.8,7.01,"Можно сразу назначить серию встреч"],[7.06,9.12,"и проверить, нет ли накладок."],[9.58,11.07,"Нужно перенести урок?"],[11.28,13.4,"Предложите удобное время."],[13.88,16.24,"А в Телеграме мы тестируем бота."],[16.36,18.64,"Он сообщит, когда место свободно."]],[[0.25,2.04,"А как прошёл урок Максима?"],[2.25,4.58,"Вместо часа он занимался\nсорок пять минут."],[4.98,6.68,"Укажем, сколько длился урок."],[6.82,9.2,"Готово! К оплате девятьсот рублей."],[9.75,13.51,"Набираем имя и сразу видим\nкарточку Максима."],[14.06,16.1,"Задание увидит вся семья."],[16.24,18.58,"А личные записи видны только вам."]],[[0.32,2.73,"Максим открывает дневник на телефоне."],[2.84,4.15,"Задание уже здесь."],[4.53,6.59,"Здесь же он проверяет расписание,"],[6.7,9.07,"подтверждает урок и видит свой прогресс."],[9.58,11.46,"У мамы свой кабинет."],[11.73,13.45,"Вход подтверждает Анна."],[13.76,15.55,"Здесь она видит посещаемость,"],[15.6,18.6,"читает задания и может написать\nАнне в чате."]],[[0.38,4.08,"В конце дня Анна отмечает оплату за урок."],[4.49,6.76,"Авансы и долги видны отдельно."],[7.05,9.05,"Отчёт за месяц можно скачать."],[9.58,10.87,"Попробуйте сами."],[10.98,13.35,"Пройдите один день\nв каждой из трёх ролей."],[14.12,15.1,"Пара."],[15.24,18.76,"Время между уроками теперь ваше."]]];
+const track=film.addTextTrack('captions','Русские','ru');
+track.mode='hidden';
+for (const [k,lines] of cues.entries()) for (const [a,b,text] of lines) track.addCue(new VTTCue(k*19.2+a,k*19.2+b,text));
+function reflect() {
+ const t=film.currentTime;
+ nav.forEach((b,i)=>{
+   const a=Number(b.dataset.at),end=i===nav.length-1?115.2:Number(nav[i+1].dataset.at);
+   const active=t>=a&&(t<end||i===nav.length-1);
+   if(active)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');
+   b.style.setProperty('--progress',active?Math.min(100,(t-a)/(end-a)*100)+'%':'0%');
+ })
+}
+function captionState(){cc.setAttribute('aria-pressed',String(track.mode==='showing'))}
+cc.addEventListener('click',()=>{track.mode=track.mode==='showing'?'hidden':'showing';captionState()});
+film.textTracks.addEventListener('change',captionState);
+for(const ev of ['timeupdate','seeked','loadedmetadata','ended'])film.addEventListener(ev,reflect);
+film.addEventListener('error',()=>errorBox.hidden=false);
+if(film.error)errorBox.hidden=false;
+nav.forEach(b=>b.addEventListener('click',()=>{
+ film.currentTime=Number(b.dataset.at)+.04;reflect();
+ film.play().catch(()=>{if(film.error)errorBox.hidden=false});
+ if(matchMedia('(max-width:980px)').matches)film.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+}));
+reflect()
+</script>
+</html>

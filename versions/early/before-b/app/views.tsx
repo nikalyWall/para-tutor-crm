@@ -1,0 +1,816 @@
+"use client";
+import { useState } from "react";
+import {
+  ChevronRight,
+  ChevronLeft,
+  Clock3,
+  ArrowRight,
+  Check,
+  Plus,
+  Download,
+  Video,
+  MapPin,
+  Copy,
+} from "lucide-react";
+import {
+  Lesson,
+  State,
+  labels,
+  local,
+  duration,
+  money,
+  progress,
+  ledger,
+} from "../lib/shared";
+import { Avatar, useApp, Empty } from "./common";
+const sum = (list: any[], k: string) => list.reduce((v, r) => v + r[k], 0);
+const expired = (l: Lesson, s: State) =>
+  l.status === "planned" && l.ends <= s.now;
+const active = (l: Lesson) => ["planned", "done", "absent"].includes(l.status);
+const upcoming = (s: State) =>
+  s.lessons.find((l) => l.status === "planned" && l.ends > s.now);
+export function Badge({ l }: { l: Lesson }) {
+  const { s } = useApp();
+  const tag = expired(l, s)
+    ? "mark"
+    : l.proposal
+      ? "move"
+      : l.status === "planned"
+        ? l.reply
+        : l.status;
+  return (
+    <span className={"badge " + tag}>
+      {tag === "mark"
+        ? "Без отметки"
+        : tag === "move"
+          ? "Перенос"
+          : labels[tag]}
+    </span>
+  );
+}
+export function Commands({ l }: { l: Lesson }) {
+  const { s, show, run } = useApp(),
+    teacher = s.me.role === "teacher";
+  const act = (action: string) =>
+    run(action, { id: l.id, version: l.version }, "Сохранено");
+  if (!["planned", "request"].includes(l.status))
+    return teacher && ["done", "absent"].includes(l.status) ? (
+      <button onClick={() => show("correct", l.id)}>Исправить факт</button>
+    ) : null;
+  if (expired(l, s))
+    return teacher ? (
+      <div className="actions">
+        <button className="primary" onClick={() => act("done")}>
+          <Check />
+          Проведён · {l.minutes} мин
+        </button>
+        <button onClick={() => show("fact", l.id)}>Изменить время</button>
+        <button onClick={() => act("absent")}>Ученик не пришёл</button>
+        <button onClick={() => show("cancel", l.id)}>Отменён</button>
+      </div>
+    ) : (
+      <small>Ожидает отметки преподавателя</small>
+    );
+  return (
+    <>
+      {l.proposal && (
+        <div className="hint">
+          Предложено {local(l.proposal, s.zone).toFormat("dd.MM в HH:mm")}.{" "}
+          {l.proposer === s.me.id ? "Ждём ответа." : "Согласны?"}
+          {l.proposer !== s.me.id && (
+            <div className="actions">
+              <button className="primary" onClick={() => act("move")}>
+                Согласовать перенос
+              </button>
+              <button onClick={() => act("keep")}>Оставить как было</button>
+            </div>
+          )}
+        </div>
+      )}
+      <div className="actions">
+        {teacher && l.status === "request" && (
+          <button className="primary" onClick={() => show("accept", l.id)}>
+            Подтвердить заявку
+          </button>
+        )}
+        {!teacher && l.reply === "waiting" && l.status === "planned" && (
+          <button className="primary" onClick={() => act("yes")}>
+            <Check />
+            Подтвердить
+          </button>
+        )}
+        {!l.proposal && l.begins > s.now && (
+          <button onClick={() => show("propose", l.id)}>
+            {l.status === "request" ? "Другое время" : "Перенести"}
+          </button>
+        )}
+        {teacher && l.status === "request" ? (
+          <button onClick={() => show("decline", l.id)}>Отклонить</button>
+        ) : (
+          (teacher || l.begins > s.now) && (
+            <button onClick={() => show("cancel", l.id)}>Отменить</button>
+          )
+        )}
+      </div>
+    </>
+  );
+}
+export function LessonDetails({ l }: { l: Lesson }) {
+  const { s, run, toast } = useApp(),
+    t = s.me.role === "teacher",
+    date = local(l.begins, s.zone);
+  return (
+    <>
+      <div className="row">
+        <Avatar name={t ? l.sname : l.tname} />
+        <div className="grow">
+          <h3>{t ? l.sname : l.tname}</h3>
+          <span>{l.subject}</span>
+        </div>
+        <Badge l={l} />
+      </div>
+      <div className="hint stack">
+        <b>
+          {date.toFormat("d MMMM, HH:mm")}–
+          {local(l.ends, s.zone).toFormat("HH:mm")} · {s.zone}
+        </b>
+        <span>
+          План {duration(l.minutes)} · {money(l.rate)}/ч
+        </span>
+        {active(l) && <Place text={l.place} />}
+        {t && l.contact && <span>{l.contact}</span>}
+        {l.status === "request" && (
+          <b>Резерв до {local(l.expires, s.zone).toFormat("dd.MM HH:mm")}</b>
+        )}
+        {l.source && (
+          <small>
+            {l.source.goal} ·{" "}
+            {Object.values(l.source)
+              .filter((v) => v !== l.source!.goal && v !== l.source!.consent)
+              .join(" / ")}
+          </small>
+        )}
+        {t && l.status === "planned" && (
+          <>
+            <small>
+              {l.linked
+                ? labels[l.delivery || "pending"]
+                : "Telegram не подключён"}
+            </small>
+            <button
+              onClick={async () => {
+                const r = await run("copy", { id: l.id });
+                if (r)
+                  await navigator.clipboard
+                    .writeText(r.text)
+                    .then(() => toast("Приглашение скопировано"));
+              }}
+            >
+              <Copy />
+              Копировать приглашение
+            </button>
+          </>
+        )}
+        {l.reason && <p>{l.reason}</p>}
+        {l.status === "done" && (
+          <b>
+            Факт {duration(l.fact)} · {money(l.cost)}
+          </b>
+        )}
+        {s.changes
+          .filter((x) => x.lesson === l.id)
+          .map((x, i) => (
+            <small key={i}>
+              {x.old_fact} → {x.new_fact} мин · {x.reason}
+            </small>
+          ))}
+      </div>
+      <Commands l={l} />
+    </>
+  );
+}
+function Place({ text }: { text: string }) {
+  return /^https:\/\//.test(text) ? (
+    <a className="link" href={text} target="_blank" rel="noreferrer">
+      <Video size={17} />
+      Ссылка на урок
+    </a>
+  ) : (
+    <span className="inline">
+      <MapPin />
+      {text}
+    </span>
+  );
+}
+function Hero({ l }: { l?: Lesson }) {
+  const { s, show } = useApp(),
+    t = s.me.role === "teacher",
+    d = l && local(l.begins, s.zone);
+  if (!l)
+    return (
+      <section className="hero art">
+        <b>Расписание</b>
+        <h2>Пока нет новых уроков</h2>
+        <button className="primary" onClick={() => show(t ? "create" : "book")}>
+          <Plus />
+          {t ? "Добавить урок" : "Записаться"}
+        </button>
+      </section>
+    );
+  const now = l.begins <= s.now;
+  return (
+    <section className="hero art">
+      <b className="inline kicker">
+        <i />
+        {now ? "Идёт урок" : "Ближайший урок"}
+      </b>
+      <h2>{t ? l.sname : l.subject}</h2>
+      <div className="inline subject">
+        {t ? l.subject : l.tname}
+        <span>·</span>
+        {duration(l.minutes)}
+      </div>
+      <div className="inline when">
+        <Clock3 />
+        {d!.hasSame(local(s.now, s.zone), "day")
+          ? "Сегодня"
+          : d!.toFormat("d MMMM")}
+        , {d!.toFormat("HH:mm")}–{local(l.ends, s.zone).toFormat("HH:mm")}
+      </div>
+      {t && (
+        <button className="primary" onClick={() => show("lesson", l.id)}>
+          Открыть урок
+          <ArrowRight />
+        </button>
+      )}
+    </section>
+  );
+}
+export function LessonRow({ l, date = false }: { l: Lesson; date?: boolean }) {
+  const { s, show } = useApp(),
+    t = s.me.role === "teacher",
+    d = local(l.begins, s.zone);
+  return (
+    <button className="lesson" onClick={() => show("lesson", l.id)}>
+      <div className="time">
+        <b>{d.toFormat("HH:mm")}</b>
+        <small>
+          {date ? d.toFormat("dd.MM") : local(l.ends, s.zone).toFormat("HH:mm")}
+        </small>
+      </div>
+      <Avatar name={t ? l.sname : l.tname} />
+      <div className="grow">
+        <b>{t ? l.sname : l.subject}</b>
+        <small>
+          {t ? l.subject : l.tname}
+          {l.series ? " · серия" : ""}
+        </small>
+      </div>
+      <Badge l={l} />
+      <ChevronRight className="arrow" />
+    </button>
+  );
+}
+export function Today() {
+  const { s, go, show } = useApp(),
+    now = local(s.now, s.zone);
+  const today = s.lessons.filter(
+    (l) => active(l) && local(l.begins, s.zone).hasSame(now, "day"),
+  );
+  const marks = s.lessons.filter((l) => expired(l, s));
+  const request = s.lessons.filter((l) => l.status === "request");
+  const week = s.lessons.filter(
+    (l) => active(l) && local(l.begins, s.zone).hasSame(now, "week"),
+  );
+  const bars = Array.from({ length: 7 }, (_, i) =>
+    week.filter((l) => local(l.begins, s.zone).weekday === i + 1),
+  );
+  const max = Math.max(
+    60,
+    ...bars.map((b) => sum(b, "minutes")),
+    ...bars.map((b) => sum(b, "fact")),
+  );
+  const debt = ledger(s.lessons, s.payments).reduce(
+    (a, r) => a + Math.max(0, r.balance),
+    0,
+  );
+  return (
+    <div className="dash">
+      <div className="stack biggap">
+        <Hero l={upcoming(s)} />
+        <section className="panel list">
+          <div className="spread">
+            <h2>
+              Уроки на сегодня <em>{today.length}</em>
+            </h2>
+            <button className="text" onClick={() => go("week")}>
+              Расписание <ChevronRight />
+            </button>
+          </div>
+          {today.map((l) => (
+            <LessonRow l={l} key={l.id} />
+          ))}
+          {!today.length && (
+            <Empty>
+              Свободный день.{" "}
+              <button onClick={() => show("create")}>Назначить урок</button>
+            </Empty>
+          )}
+        </section>
+      </div>
+      <div className="stack biggap">
+        <section className="panel list">
+          <div className="spread">
+            <h2>
+              Новые заявки <em>{request.length}</em>
+            </h2>
+            <button
+              aria-label="Все заявки"
+              className="text"
+              onClick={() => go("requests")}
+            >
+              Все <ChevronRight />
+            </button>
+          </div>
+          {request.slice(0, 3).map((l) => (
+            <button
+              className="requestrow"
+              key={l.id}
+              onClick={() => show("lesson", l.id)}
+            >
+              <Avatar name={l.sname} />
+              <div className="grow">
+                <b>{l.sname}</b>
+                <small>
+                  {local(l.begins, s.zone).toFormat("d MMMM, HH:mm")}
+                </small>
+              </div>
+              <ChevronRight />
+            </button>
+          ))}
+          {!request.length && (
+            <Empty>
+              Новых заявок нет.{" "}
+              <a className="link" href={"/t/" + s.me.slug}>
+                Открыть страницу записи
+              </a>
+            </Empty>
+          )}
+        </section>
+        {marks.length > 0 && (
+          <button
+            className="pending"
+            onClick={() => show("lesson", marks[0].id)}
+          >
+            <div className="icon">
+              <Clock3 />
+            </div>
+            <div className="grow">
+              <b>Без отметки · {marks.length}</b>
+              <small>
+                {marks[0].sname} ·{" "}
+                {local(marks[0].begins, s.zone).toFormat("dd.MM, HH:mm")}
+              </small>
+            </div>
+            <ChevronRight />
+          </button>
+        )}
+        <section className="panel stack">
+          <div className="spread">
+            <h2>Эта неделя</h2>
+            <button className="text" onClick={() => go("ledger")}>
+              Табель <ChevronRight />
+            </button>
+          </div>
+          <div className="total">
+            <b>{duration(sum(week, "fact"))}</b> из{" "}
+            {duration(sum(week, "minutes"))}
+          </div>
+          <div className="bars">
+            {bars.map((b, i) => (
+              <div key={i} className={now.weekday === i + 1 ? "current" : ""}>
+                <div className="bar">
+                  <i
+                    style={{
+                      height:
+                        Math.max(5, (sum(b, "minutes") / max) * 100) + "%",
+                    }}
+                  />
+                  <b style={{ height: (sum(b, "fact") / max) * 100 + "%" }} />
+                </div>
+                {["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"][i]}
+              </div>
+            ))}
+          </div>
+          <div className="spread">
+            <span>Начислено</span>
+            <b>{money(sum(week, "cost"))}</b>
+          </div>
+          <div className="spread above">
+            <span>Общий долг</span>
+            <b>{money(debt)}</b>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}
+export function Student() {
+  const { s, show } = useApp(),
+    l = upcoming(s),
+    r = progress(s.lessons, s.now, s.zone);
+  return (
+    <div className="dash">
+      <div className="stack biggap">
+        <section className="panel flush">
+          <Hero l={l} />
+          {l && (
+            <div className="stack pad">
+              <div className="spread">
+                <Place text={l.place} />
+                <Badge l={l} />
+              </div>
+              <Commands l={l} />
+              <button className="soft" onClick={() => show("book")}>
+                <Plus />
+                Записаться ещё
+              </button>
+            </div>
+          )}
+        </section>
+        <section className="panel list">
+          <h2>Все занятия</h2>
+          {s.lessons.map((l) => (
+            <LessonRow l={l} key={l.id} date />
+          ))}
+          {!s.lessons.length && <Empty>Выберите первое занятие</Empty>}
+        </section>
+      </div>
+      <div className="stack biggap">
+        <section className="panel stack chip">
+          <h2>Моя неделя</h2>
+          <h1>{r.count} из 2</h1>
+          <p>
+            {s.me.prefs.motivate
+              ? r.count >= 2
+                ? "Цель достигнута!"
+                : r.count
+                  ? "Ещё один урок до цели!"
+                  : "Чип ждёт первого урока!"
+              : "Проведено уроков"}
+          </p>
+          <progress value={Math.min(r.count, 2)} max="2" />
+          <small>Недель подряд — {r.streak}</small>
+        </section>
+        <section className="panel stack">
+          <h2>Домашнее задание</h2>
+          {s.cards.map((c) => (
+            <div key={c.teacher}>
+              <b>
+                {c.subject} · {c.name}
+              </b>
+              <p>{c.homework || "Заданий пока нет"}</p>
+            </div>
+          ))}
+        </section>
+        <section className="panel stack">
+          <h2>Оплата</h2>
+          {s.cards.map((c) => {
+            const owed = sum(
+                s.lessons.filter((l) => l.teacher === c.teacher),
+                "cost",
+              ),
+              p = s.payments.filter((m) => m.teacher === c.teacher),
+              paid = sum(p, "amount");
+            return (
+              <div className="stack" key={c.teacher}>
+                <b>{c.name}</b>
+                <span>
+                  Начислено {money(owed)} · Внесено {money(paid)}
+                </span>
+                <b>
+                  {paid > owed ? "Аванс" : "Остаток"}{" "}
+                  {money(Math.abs(owed - paid))}
+                </b>
+                {p.map((m) => (
+                  <small key={m.id}>
+                    {m.paid.split("-").reverse().join(".")} · {money(m.amount)}
+                  </small>
+                ))}
+              </div>
+            );
+          })}
+        </section>
+      </div>
+    </div>
+  );
+}
+export function Requests() {
+  const { s } = useApp();
+  const arr = s.lessons
+    .filter((l) => l.source)
+    .sort(
+      (a, b) =>
+        Number(b.status === "request") - Number(a.status === "request") ||
+        b.begins.localeCompare(a.begins),
+    );
+  return (
+    <div className="stack">
+      {!arr.length && (
+        <Empty>
+          Пока нет заявок.{" "}
+          <a href={"/t/" + s.me.slug} className="link">
+            Открыть страницу записи
+          </a>
+        </Empty>
+      )}
+      {arr.map((l) => (
+        <section className="panel stack" key={l.id}>
+          <LessonDetails l={l} />
+        </section>
+      ))}
+    </div>
+  );
+}
+export function Schedule() {
+  const { s, show, go } = useApp(),
+    [n, step] = useState(0),
+    [week, mode] = useState(true),
+    now = local(s.now, s.zone),
+    day = now.plus({ days: n }),
+    start = week ? day.startOf("week") : day;
+  const days = Array.from({ length: week ? 7 : 1 }, (_, i) =>
+    start.plus({ days: i }),
+  );
+  const entries = s.lessons.filter((l) => active(l) || l.status === "request");
+  return (
+    <div className="stack">
+      <div className="spread wrap">
+        <div className="inline">
+          <button
+            className="round"
+            aria-label="Назад"
+            onClick={() => step(n - (week ? 7 : 1))}
+          >
+            <ChevronLeft />
+          </button>
+          <b>
+            {start.toFormat("d MMMM")}
+            {week ? " – " + days[6].toFormat("d MMMM") : ""}
+          </b>
+          <button
+            className="round"
+            aria-label="Вперёд"
+            onClick={() => step(n + (week ? 7 : 1))}
+          >
+            <ChevronRight />
+          </button>
+        </div>
+        <div className="inline">
+          <button onClick={() => step(0)}>Сегодня</button>
+          <button className={!week ? "soft" : ""} onClick={() => mode(false)}>
+            День
+          </button>
+          <button className={week ? "soft" : ""} onClick={() => mode(true)}>
+            Неделя
+          </button>
+        </div>
+      </div>
+      <div className={"planner " + (week ? "seven" : "")}>
+        {days.map((d) => (
+          <div
+            className={"day " + (d.hasSame(now, "day") ? "current" : "")}
+            key={+d}
+          >
+            <b className="cap">{d.toFormat("ccc, d")}</b>
+            {entries
+              .filter((l) => local(l.begins, s.zone).hasSame(d, "day"))
+              .map((l) =>
+                week ? (
+                  <button
+                    key={l.id}
+                    className={"event " + l.status}
+                    onClick={() => show("lesson", l.id)}
+                  >
+                    {local(l.begins, s.zone).toFormat("HH:mm")}
+                    <strong>{l.sname}</strong>
+                    <small>
+                      {l.status === "request" ? "Резерв" : l.subject}
+                    </small>
+                  </button>
+                ) : (
+                  <LessonRow key={l.id} l={l} />
+                ),
+              )}
+            <button
+              aria-label={"Добавить " + d.toISODate()}
+              className="text"
+              onClick={() => show("create", d.toISODate()!)}
+            >
+              <Plus /> Урок
+            </button>
+          </div>
+        ))}
+      </div>
+      <button onClick={() => go("settings")}>
+        Рабочие часы, перерывы и выходные
+      </button>
+    </div>
+  );
+}
+export function Roster() {
+  const { s, show } = useApp(),
+    [q, search] = useState("");
+  const list = s.cards.filter((c) =>
+    c.name.toLowerCase().includes(q.toLowerCase()),
+  );
+  return (
+    <div className="panel list">
+      <input
+        aria-label="Поиск"
+        placeholder="Найти ученика"
+        value={q}
+        onChange={(e) => search(e.target.value)}
+      />
+      {list.map((c) => {
+        const balance =
+          sum(
+            s.lessons.filter((l) => l.student === c.student),
+            "cost",
+          ) -
+          sum(
+            s.payments.filter((l) => l.student === c.student),
+            "amount",
+          );
+        return (
+          <button
+            key={c.student}
+            className="requestrow"
+            onClick={() => show("card", c.student)}
+          >
+            <Avatar name={c.name} />
+            <div className="grow">
+              <b>{c.name}</b>
+              <small>{c.contact}</small>
+            </div>
+            <div>
+              {money(c.price || s.me.info.price)}/ч
+              <small>
+                {balance < 0 ? "Аванс" : "Долг"} {money(Math.abs(balance))}
+              </small>
+            </div>
+            <ChevronRight />
+          </button>
+        );
+      })}
+      {!list.length && (
+        <Empty>
+          Нет совпадений.{" "}
+          <button onClick={() => show("student")}>Добавить ученика</button>
+        </Empty>
+      )}
+    </div>
+  );
+}
+export function Ledger() {
+  const { s, show } = useApp(),
+    [student, filter] = useState(""),
+    [from, setFrom] = useState(""),
+    [to, setTo] = useState("");
+  const list = ledger(s.lessons, s.payments).filter((l) => {
+    const day = local(l.begins, s.zone).toISODate()!;
+    return (
+      (!student || student === l.student) && day >= from && (!to || day <= to)
+    );
+  });
+  const columns = [
+    "Дата",
+    "Ученик",
+    "План",
+    "Факт",
+    "Ставка",
+    "Начислено",
+    "Оплачено",
+    "Остаток",
+  ];
+  const data = list.map((l) => [
+    local(l.begins, s.zone).toFormat("dd.MM.yyyy HH:mm"),
+    l.sname + " · " + l.subject,
+    duration(l.minutes),
+    duration(l.fact),
+    money(l.rate),
+    money(l.cost),
+    money(l.paid),
+    money(l.balance),
+  ]);
+  const csv = [columns, ...data]
+    .map((line) =>
+      line
+        .map(
+          (v) =>
+            '"' + v.replace(/^[\s=+@-]/, "' $&").replaceAll('"', '""') + '"',
+        )
+        .join(";"),
+    )
+    .join("\r\n");
+  return (
+    <div className="stack">
+      <div className="filters panel">
+        <label>
+          Ученик
+          <select value={student} onChange={(e) => filter(e.target.value)}>
+            <option value="">Все ученики</option>
+            {s.cards.map((c) => (
+              <option key={c.student} value={c.student}>
+                {c.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          С<input type="date" onChange={(e) => setFrom(e.target.value)} />
+        </label>
+        <label>
+          По
+          <input type="date" onChange={(e) => setTo(e.target.value)} />
+        </label>
+        <a
+          className="btn soft"
+          download="Табель.csv"
+          href={
+            "data:text/csv;charset=utf-8," + encodeURIComponent("\ufeff" + csv)
+          }
+        >
+          <Download />
+          Экспорт CSV
+        </a>
+      </div>
+      <div className="totals">
+        {["minutes", "fact", "cost", "paid", "balance"].map((k, i) => (
+          <div key={k}>
+            <small>
+              {
+                [
+                  "План",
+                  "Факт",
+                  "Начислено",
+                  "Оплачено",
+                  sum(list, "balance") < 0 ? "Аванс" : "Остаток",
+                ][i]
+              }
+            </small>
+            <b>
+              {i < 2 ? duration(sum(list, k)) : money(Math.abs(sum(list, k)))}
+            </b>
+          </div>
+        ))}
+      </div>
+      <section className="panel list ledger">
+        <div className="tr">
+          {columns.map((c) => (
+            <small key={c}>{c}</small>
+          ))}
+        </div>
+        {data.map((row, i) => (
+          <button
+            className="tr"
+            key={list[i].id}
+            onClick={() => show("lesson", list[i].id)}
+          >
+            {row.map((v, k) => (
+              <span key={k} data-title={columns[k]}>
+                {v}
+              </span>
+            ))}
+          </button>
+        ))}
+        {!list.length && (
+          <Empty>
+            Нет уроков за этот период. Измените фильтр или добавьте занятие.
+          </Empty>
+        )}
+      </section>
+      <small>
+        Платежи распределяются от старых занятий к новым. Период относится к
+        дате урока. Отменённые уроки сохраняют план.
+      </small>
+      <section className="panel stack">
+        <h2>История платежей</h2>
+        {s.payments
+          .filter((p) => !student || p.student === student)
+          .map((p) => (
+            <div className="spread" key={p.id}>
+              <span>
+                {p.paid.split("-").reverse().join(".")} ·{" "}
+                {s.cards.find((c) => c.student === p.student)?.name}
+              </span>
+              <b>{money(p.amount)}</b>
+            </div>
+          ))}
+        {!s.payments.length && (
+          <button onClick={() => show("pay")}>Внести первую оплату</button>
+        )}
+      </section>
+    </div>
+  );
+}

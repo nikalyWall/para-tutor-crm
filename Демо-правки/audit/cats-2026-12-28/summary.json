@@ -1,0 +1,211 @@
+{
+  "date": "2026-12-28",
+  "environment": "Google Colab, Linux, Chrome headless, test API and CRM client pages",
+  "physical_devices": false,
+  "public_deploy": false,
+  "chrome": "159.0.8154.112",
+  "pixel_comparison": "Tesla T4",
+  "devices": {
+    "phone": {
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 3,
+      "touch": true,
+      "scenarios": [
+        "search",
+        "network",
+        "pwa",
+        "draft",
+        "walk",
+        "practice",
+        "student",
+        "missing-file"
+      ],
+      "series": 19,
+      "cache": "para-static-v13",
+      "missing_file_requests_expected": 2,
+      "unexpected_errors": [],
+      "repeat_search_change_pct": 33.15,
+      "before_repeat_search_pct": 0.0
+    },
+    "laptop": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "touch": false,
+      "scenarios": [
+        "search",
+        "network",
+        "pwa",
+        "draft",
+        "walk",
+        "practice",
+        "student",
+        "missing-file"
+      ],
+      "series": 19,
+      "cache": "para-static-v13",
+      "missing_file_requests_expected": 2,
+      "unexpected_errors": [],
+      "repeat_search_change_pct": 32.37,
+      "before_repeat_search_pct": 0.0
+    },
+    "landscape": {
+      "viewport": [
+        844,
+        390
+      ],
+      "dpr": 2,
+      "touch": true,
+      "scenarios": [
+        "search",
+        "network",
+        "pwa",
+        "draft",
+        "walk",
+        "practice"
+      ],
+      "series": 4,
+      "cache": "para-static-v13",
+      "missing_file_requests_expected": 0,
+      "unexpected_errors": [],
+      "repeat_search_change_pct": 31.47,
+      "before_repeat_search_pct": null
+    },
+    "compact": {
+      "viewport": [
+        320,
+        568
+      ],
+      "dpr": 2,
+      "touch": true,
+      "scenarios": [
+        "search",
+        "network",
+        "pwa",
+        "draft",
+        "walk",
+        "practice"
+      ],
+      "series": 4,
+      "cache": "para-static-v13",
+      "missing_file_requests_expected": 0,
+      "unexpected_errors": [],
+      "repeat_search_change_pct": 33.15,
+      "before_repeat_search_pct": null
+    },
+    "large": {
+      "viewport": [
+        430,
+        932
+      ],
+      "dpr": 3,
+      "touch": true,
+      "scenarios": [
+        "search",
+        "network",
+        "pwa",
+        "draft",
+        "walk",
+        "practice"
+      ],
+      "series": 4,
+      "cache": "para-static-v13",
+      "missing_file_requests_expected": 0,
+      "unexpected_errors": [],
+      "repeat_search_change_pct": 33.24,
+      "before_repeat_search_pct": null
+    },
+    "android": {
+      "viewport": [
+        360,
+        800
+      ],
+      "dpr": 3,
+      "touch": true,
+      "scenarios": [
+        "search",
+        "network",
+        "pwa",
+        "draft",
+        "walk",
+        "practice"
+      ],
+      "series": 4,
+      "cache": "para-static-v13",
+      "missing_file_requests_expected": 0,
+      "unexpected_errors": [],
+      "repeat_search_change_pct": 33.14,
+      "before_repeat_search_pct": null
+    },
+    "desktop": {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "touch": false,
+      "scenarios": [
+        "search",
+        "network",
+        "pwa",
+        "draft",
+        "walk",
+        "practice"
+      ],
+      "series": 4,
+      "cache": "para-static-v13",
+      "missing_file_requests_expected": 0,
+      "unexpected_errors": [],
+      "repeat_search_change_pct": 32.59,
+      "before_repeat_search_pct": null
+    }
+  },
+  "jobs": [
+    "main",
+    "motion_checks",
+    "webp",
+    "pwa",
+    "practice",
+    "entrance",
+    "roles",
+    "tour",
+    "orientation",
+    "recovery",
+    "cache_upgrade",
+    "report"
+  ],
+  "scenarios": 46,
+  "samples": 510,
+  "series": 58,
+  "motion": 46,
+  "rotation": 15,
+  "reconnect": 60,
+  "flicker": 12,
+  "sha256": {
+    "audit/cats-2026-12-28/screens.zip": "f3522abccddb1ea9c15aae3bdc6183110ddc10eb836f6bd91e1acbae6f76ba5c",
+    "audit/cats-2026-12-28/additional.zip": "3557391e2be9f8b6940aea767041e6f8e5efa196eef9d6c04e37cb479ebefc45",
+    "audit/cats-2026-12-28/network.json": "85d634c857439e4aac4d03b136c8cb5952bd03d22d7fad3dd430052528d4a590",
+    "audit/cats-2026-12-28/rotate.json": "8c1a924506a6728caadca51a1594de84fb2fe71b9f51f88a2b7e5f4f8d92849b",
+    "tests/colab-cats/run.mjs": "4221200852a6835d607622a891875e1c12df184d61a7cce9361d0af7b37eb339",
+    "tests/colab-cats/serve.mjs": "2c6e0eb98f2a7cad7a6b65399dc0950657ce821b6d422d912fb9976f5adc85f0",
+    "tests/colab-cats/rotate.mjs": "b3a2cb328c98a2573ff2034e5e691e7ae94663c17a64406592cab1164a5bec78",
+    "tests/colab-cats/reconnect.mjs": "cd5c01e5f254f7e4dcfd907841611cdd244550e1f990293996a581bd79898856",
+    "tests/colab-cats/verify-report.mjs": "9a166a4cf4ec7193c5776c422f59fc6868ce57de03fbc22095bd18023d44e852",
+    "tests/colab-cats/upgrade.mjs": "4e552300a36bef90a26d4022819a088fed92a217b92f08812e4b8b7f477a3ecf",
+    "app/EmotionCat.tsx": "5ee8b825c1a210e9bdacfb3130076041f43965bb21c882c55b255eb690dc0a8b",
+    "app/entrance.css": "854a4233f2a040c052d679c12e60c7e7ab2279b6946be6280f432922548f8a1e",
+    "public/sw.js": "67ca251367736035fa2c18a1ce33df36a21931bbc84cd09d9e1d293a2da2ff5a",
+    "public/offline.js": "ab8cae7e32a05a2eb0089789736e47fb76a5a8fbc2fdea9a10f642c6665fc5d9",
+    "tests/offline.mjs": "284dbbabc7f48f373067bd4fdc496367b78786a6bb8354c8a3f0d8133e85fe0d",
+    "tests/colab-cats/analyze.py": "dd9bf7f890de1c457366b7c88cfe15b3351e60693d4e7779a4fa38722402cd8a",
+    "tests/colab-cats/report.py": "459622ea51495a2e2b383b5c1f71d51a71801c14657118fdb1201a198a84c558",
+    "tests/colab-cats/template.html": "2bf1e0734225a449e7d4c006a2dbad4742cff85722ef50e37f36487b5d91cf21",
+    "outputs/Пара — проверка котят.html": "c493b7788b41a8ab7ed9cf8c55b3a4351f88aa1d4082402a79b880798dc8c4ce",
+    "outputs/Пара — пробный кабинет.html": "7da0c445ab5b4c135be7962db21a5edf182eaf1d698b70acba222a4c19ec4208"
+  }
+}

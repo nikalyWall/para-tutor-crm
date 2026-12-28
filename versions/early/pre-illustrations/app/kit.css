@@ -1,0 +1,487 @@
+[data-kit="sea"] {
+  --tone: #384993;
+  --ink: #243160;
+  --accent: #384993;
+  --forest: #243160;
+  --board: #384993;
+  --soft: #e6e9fc;
+  --bg: #f6f7fc;
+  --line: #dce1ef;
+  --muted: #525f7c;
+}
+[data-kit="clay"] {
+  --tone: #993f2e;
+  --ink: #572316;
+  --accent: #993f2e;
+  --forest: #63291d;
+  --board: #993f2e;
+  --soft: #f9eae2;
+  --bg: #fcf7f2;
+  --line: #eadbd2;
+  --muted: #785a53;
+}
+[data-kit] .brand-title,
+[data-kit] .brand,
+[data-kit] .account > div,
+[data-kit] :is(h1, h2, h3, .profileName, .cover-title),
+.family-chat,
+.family-row,
+.family-intro,
+.parent-home p,
+.kit-copy {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+[data-kit] .book-mark {
+  flex: none;
+}
+[data-kit] .brand {
+  font-size: clamp(20px, 2.1vw, 28px);
+}
+[data-kit] aside .brand {
+  font-size: 22px;
+}
+[data-kit] .pubhead .return-link {
+  flex: none;
+}
+[data-kit] .kit-menu .cover-title {
+  font-size: clamp(36px, 4.4vw, 62px);
+  margin-right: 30px;
+}
+[data-kit] .kit-menu .cover img {
+  max-height: 275px;
+  object-fit: contain;
+}
+[data-kit] .kit-menu .pad {
+  gap: 16px;
+  padding: 34px clamp(22px, 3.8vw, 52px);
+}
+.kit-menu a.account {
+  display: flex;
+  align-items: center;
+  font-weight: 650;
+  border: 1px solid var(--line);
+  transition: 0.16s;
+}
+.kit-menu .account:hover,
+.kit-menu a.account:first-child {
+  background: var(--soft);
+  border-color: var(--soft);
+}
+.kit-menu a.account:first-child .book-mark {
+  width: 44px;
+  height: 30px;
+}
+.kit-menu .account-list {
+  gap: 10px;
+}
+.kit-menu a.account:hover {
+  border-color: var(--accent);
+}
+.kit-menu .account svg {
+  flex: none;
+}
+.kit-menu .account small,
+.kit-preview-body small,
+.kit-destination small,
+.family-row small {
+  display: block;
+}
+.kit-menu .account .avatar {
+  border-radius: 14px;
+}
+.kit-copy button {
+  width: 100%;
+  color: var(--accent);
+  gap: 10px;
+  justify-content: center;
+}
+.kit-options {
+  display: grid;
+  gap: 14px;
+}
+.kit-options .check {
+  font-size: 14px;
+  align-items: flex-start;
+}
+.kit-pair {
+  display: grid;
+  gap: 15px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.kit-alert {
+  background: var(--soft);
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+.studio-access {
+  align-self: flex-start;
+  min-height: 32px;
+}
+html[data-kit]:not([data-kit="pine"])
+  :is(.next-class, .subject-cover, .chip, .account:hover) {
+  background: var(--soft);
+  color: var(--ink);
+}
+html[data-kit] .subject-cover p,
+html[data-kit] .next-class p {
+  color: var(--ink);
+}
+html[data-kit] :is(.hero, .chalk) h2 {
+  color: white;
+}
+html[data-kit] .mobile .brand {
+  font-size: 21px;
+}
+html[data-kit] .profileName .avatar,
+html[data-kit] .mobile .inline {
+  flex: none;
+}
+html[data-kit] .sidefoot .user {
+  flex-shrink: 0;
+}
+html[data-kit] nav button.active,
+html[data-kit] aside button:hover,
+html[data-kit] aside .navlink:hover {
+  background: #ffffff24;
+}
+html[data-kit]:not([data-kit="pine"])
+  :is(.primary, .selected):not(.hero .primary, .chalk .primary):hover {
+  background: var(--forest);
+}
+html[data-kit] .intro .spread {
+  flex-wrap: wrap;
+}
+html[data-kit] .hero h2,
+html[data-kit] .subject-cover h1 {
+  text-wrap: balance;
+}
+html[data-kit] input,
+html[data-kit] select,
+html[data-kit] textarea {
+  font-size: 16px;
+}
+.parent-home {
+  width: min(1080px, 92%);
+  margin: 0 auto 60px;
+}
+.parent-home > header,
+.family-intro,
+.family-row,
+.family-next > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.parent-home > header,
+.family-intro,
+.family-row {
+  justify-content: space-between;
+}
+.parent-home > header {
+  min-height: 78px;
+  border-bottom: 1px solid var(--line);
+}
+.parent-home > header .brand {
+  align-self: center;
+}
+.family-intro {
+  margin: 34px 0 25px;
+  flex-wrap: wrap;
+}
+.family-intro h1 {
+  margin-top: 6px;
+}
+.family-intro button {
+  font-size: 13px;
+  font-weight: 550;
+}
+.family-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.family-grid > .stack,
+.family-teacher > .panel {
+  min-width: 0;
+  gap: 18px;
+  align-self: start;
+}
+.family-next {
+  background: var(--board);
+  border-radius: 20px;
+  color: white;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.family-next > span {
+  color: var(--chalk);
+  font-size: 14px;
+}
+.family-next h2 {
+  font-size: clamp(25px, 2.5vw, 36px);
+  margin: 14px 0 9px;
+  color: white;
+}
+.family-next p {
+  margin-top: 10px;
+  color: #ffefb8;
+}
+.family-counts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 16px 0;
+  background: var(--soft);
+  border-radius: 16px;
+  gap: 5px;
+  text-align: center;
+  font-size: 13px;
+}
+.family-counts b {
+  display: block;
+  font: normal 35px var(--serif);
+  margin-bottom: 4px;
+}
+.family-row {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+  font-size: 14px;
+}
+.family-row strong {
+  font-size: 13px;
+  color: #82601b;
+  text-align: right;
+}
+.family-row strong[data-status="done"] {
+  color: #166749;
+}
+.family-row strong[data-status="absent"] {
+  color: #ac382c;
+}
+.family-row strong[data-status="cancel"] {
+  color: var(--muted);
+}
+.family-chat {
+  align-self: start;
+  scroll-margin-top: 12px;
+}
+.family-chat textarea {
+  font-size: 16px;
+  min-height: 84px;
+}
+.family-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 350px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.family-messages > div {
+  padding: 10px 14px;
+  max-width: 92%;
+  background: #f4f4ee;
+  display: grid;
+  gap: 6px;
+  border-radius: 16px 16px 16px 4px;
+  align-self: start;
+}
+.family-messages > div.sent {
+  background: var(--soft);
+  align-self: end;
+  border-radius: 16px 16px 4px 16px;
+}
+.family-messages span {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.family-messages small {
+  font-size: 11px;
+}
+.family-teacher.dash {
+  grid-template-columns: minmax(255px, 0.8fr) minmax(0, 1.2fr);
+}
+@media (max-width: 930px) {
+  .family-grid,
+  .family-teacher.dash {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .parent-home {
+    max-width: 590px;
+  }
+}
+@media (max-width: 770px) {
+  [data-kit] .kit-menu .cover img {
+    max-height: 115px;
+    max-width: 42%;
+  }
+  [data-kit] .kit-menu .pad {
+    padding: 21px;
+    gap: 13px;
+  }
+  [data-kit] .kit-menu .cover {
+    min-height: 108px;
+    padding-block: 12px;
+  }
+  [data-kit] .kit-menu .cover .brand {
+    font-size: 24px;
+    max-width: 53%;
+  }
+  .kit-menu .pad h1 {
+    font-size: 30px;
+  }
+  .kit-menu .account {
+    font-size: 15px;
+    min-height: 62px;
+    padding: 9px 11px;
+  }
+  .kit-menu .pad p {
+    font-size: 14px;
+  }
+  html[data-kit] .pubhead {
+    flex-wrap: wrap;
+  }
+  .parent-home > header {
+    min-height: 62px;
+  }
+  .family-intro {
+    margin: 20px 0 14px;
+    gap: 0;
+  }
+  .family-intro h1 {
+    font-size: 32px;
+  }
+  .family-intro .text {
+    min-height: 32px;
+    padding: 0;
+  }
+  .family-next {
+    padding: 20px;
+  }
+  .family-next > span {
+    font-size: 13px;
+  }
+  .family-next h2 {
+    font-size: 26px;
+  }
+  .family-counts {
+    font-size: clamp(10px, 2.9vw, 13px);
+  }
+  .family-row,
+  .family-row strong {
+    font-size: 12px;
+  }
+  .family-row > div {
+    max-width: 63%;
+  }
+  .family-grid > .stack {
+    gap: 14px;
+  }
+  .family-grid .panel {
+    padding: 18px;
+  }
+  .kit-pair {
+    gap: 12px;
+  }
+  .kit-options label.check {
+    font-size: 13px;
+  }
+}
+@media (max-width: 460px) {
+  .kit-pair {
+    grid-template-columns: 1fr;
+  }
+  .kit-menu .kit-copy button {
+    font-size: 13px;
+  }
+}
+.role-start .account-list a.account {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  font-size: 18px;
+  gap: 14px;
+  padding: 15px;
+  color: var(--ink);
+}
+.role-start .account-list a.account:hover,
+.role-start .account-list a.account:focus-visible {
+  background: var(--soft);
+  border-color: var(--tone);
+}
+.role-start .account small {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.role-start .role-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  flex-shrink: 0;
+  background: #ffe8de;
+  color: #9a412b;
+}
+.role-start .student {
+  background: #fff1b8;
+  color: #785019;
+}
+.role-start .teacher {
+  background: #dbf0e5;
+  color: #165442;
+}
+.role-start .role-icon svg {
+  color: inherit;
+  margin: 0;
+}
+.role-start .pad {
+  gap: 20px;
+}
+.role-start .link,
+.role-demo {
+  justify-content: center;
+  text-align: center;
+}
+.role-demo {
+  font-size: 14px;
+  color: var(--muted);
+}
+.join-number {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  font-size: 26px;
+}
+.code-box {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--soft);
+  display: grid;
+  gap: 5px;
+}
+.code-box b {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  .role-start .pad {
+    padding: 24px 18px;
+  }
+  .role-start .account-list a.account {
+    gap: 10px;
+    padding: 13px 10px;
+  }
+  .role-start .role-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .role-start .account small {
+    font-size: 12px;
+  }
+}

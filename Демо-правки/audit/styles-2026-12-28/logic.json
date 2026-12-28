@@ -1,0 +1,14 @@
+{
+  "passed": [
+    "russian input, digit grouping, whitespace",
+    "do not surface teachers' private notes",
+    "balances stay separate",
+    "single-teacher scope",
+    "advance before first lesson",
+    "oldest charges first and no leakage into future classes",
+    "correct order across timezone offsets and calendar year",
+    "currency and CSV round trips",
+    "control and comparison use independent event streams",
+    "filtering and totals for a large synthetic roster"
+  ]
+}

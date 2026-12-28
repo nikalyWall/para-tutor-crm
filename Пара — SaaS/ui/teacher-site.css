@@ -1,0 +1,431 @@
+.teacher-page {
+  width: 100%;
+  color: var(--type);
+  background: var(--sheet);
+  font:
+    500 16px/1.55 "Manrope Variable",
+    Arial,
+    sans-serif;
+  letter-spacing: normal;
+  container: sheet / inline-size;
+  color-scheme: light;
+  --line-t: color-mix(in srgb, var(--type) 18%, transparent);
+  --wash: color-mix(in srgb, var(--highlight) 6%, var(--sheet));
+  --heading: "Manrope Variable", Arial, sans-serif;
+  --kern: -0.05em;
+  --weight: 600;
+  text-align: left;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  isolation: isolate;
+}
+.teacher-page[data-theme="glass"] {
+  color-scheme: dark;
+  --wash: #20232a;
+}
+.teacher-page[data-font="book"] {
+  --heading: Georgia, "Times New Roman", serif;
+  --kern: -0.045em;
+  --weight: 400;
+}
+.teacher-page .t-inner {
+  width: min(100%, 1380px);
+  margin: 0 auto;
+  --t-pad: clamp(20px, 6cqi, 88px);
+  --t-y: clamp(44px, 7.5cqi, 104px);
+  font-size: clamp(15px, 1.65cqi, 21px);
+}
+.teacher-page :where(h1, h2, p, blockquote, figure) {
+  margin: 0;
+  color: inherit;
+}
+.teacher-page :where(p, blockquote) {
+  white-space: pre-line;
+}
+.teacher-page :where(p) {
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--type) 83%, var(--sheet));
+}
+.teacher-page :where(button, a) {
+  transition:
+    opacity 0.2s,
+    background-color 0.2s,
+    transform 0.2s;
+  text-decoration: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+}
+.teacher-page :where(button, a):active {
+  transform: scale(0.975);
+}
+.teacher-page :where(a, button):hover {
+  opacity: 0.82;
+}
+.teacher-page
+  :where(button:focus-visible, summary:focus-visible, a:focus-visible) {
+  outline-color: var(--highlight);
+}
+.teacher-page :is(h1, h2, blockquote, .t-copy > strong, .t-fee strong) {
+  font-family: var(--heading);
+  letter-spacing: var(--kern);
+  font-weight: var(--weight);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.teacher-page :is(h1, .t-copy > strong) {
+  display: block;
+  font-size: clamp(40px, 6.7cqi, 96px);
+  max-width: 18ch;
+}
+.teacher-page :is(h2, blockquote, .t-fee strong) {
+  font-size: clamp(32px, 4.25cqi, 60px);
+}
+.teacher-page svg:not(:where(.emotion-cat > svg)) {
+  width: 1.2em;
+  height: 1.2em;
+  stroke-width: 1.75;
+}
+.teacher-page .t-part {
+  position: relative;
+  padding: var(--t-y) var(--t-pad);
+  scroll-margin-top: 12px;
+}
+.teacher-page .t-part + .t-part::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--t-pad) auto;
+  height: 1px;
+  background: var(--line-t);
+}
+.teacher-page .t-part[data-kind="hero"] {
+  padding-block: 0;
+}
+.teacher-page .t-top,
+.teacher-page .t-bottom {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(13px, 1.32cqi, 17px);
+  padding: clamp(16px, 2.4cqi, 34px) 0;
+  border-bottom: 1px solid var(--line-t);
+}
+.teacher-page .t-sign,
+.teacher-page .t-navigation,
+.teacher-page .t-bottom a,
+.teacher-page .t-navigation a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.teacher-page .t-sign {
+  font-weight: 650;
+  font-size: 1.12em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+.teacher-page .t-sign span {
+  font-size: 0.86em;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  background: var(--highlight);
+  color: var(--inverse);
+  display: grid;
+  place-items: center;
+  width: 2.6em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  flex: none;
+}
+.teacher-page .t-navigation {
+  gap: 2.4cqi;
+  white-space: nowrap;
+}
+.teacher-page .t-navigation a {
+  gap: 2px;
+  color: var(--highlight);
+}
+.teacher-page .t-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 4cqi;
+  align-items: center;
+  padding-block: var(--t-y);
+}
+.teacher-page .t-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: clamp(16px, 2.25cqi, 32px);
+}
+.teacher-page .t-copy p {
+  max-width: 47ch;
+  font-size: clamp(15px, 1.55cqi, 21px);
+}
+.teacher-page .t-subject {
+  display: flex;
+  gap: 0.75em;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: clamp(12px, 1.3cqi, 16px);
+  font-weight: 600;
+  color: var(--highlight);
+}
+.teacher-page .t-subject i {
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+  border-radius: 99px;
+}
+.teacher-page .t-primary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.25em;
+  font-weight: 600;
+  border: 0;
+  font-size: clamp(14px, 1.5cqi, 18px);
+  padding: 0.9em 1.45em;
+  border-radius: 100px;
+  min-height: 44px;
+  line-height: 1.4;
+  background: var(--highlight);
+  color: var(--inverse);
+  margin-top: 6px;
+}
+.teacher-page .t-art {
+  align-self: center;
+  display: grid;
+  place-items: center;
+}
+.teacher-page .t-art :is(img, .emotion-cat) {
+  display: block;
+  max-width: 100%;
+  width: 100%;
+  max-height: clamp(210px, 36cqi, 500px);
+  object-fit: contain;
+}
+.teacher-page .t-art[data-photo="true"] img {
+  border-radius: clamp(16px, 2.5cqi, 40px);
+  object-fit: cover;
+  aspect-ratio: 1/1.08;
+  max-height: 580px;
+}
+.teacher-page .t-hero:is([data-layout="center"], [data-layout="text"]) {
+  grid-template-columns: 1fr;
+  text-align: center;
+  justify-items: center;
+}
+.teacher-page .t-hero:is([data-layout="center"], [data-layout="text"]) .t-copy {
+  align-items: center;
+}
+.teacher-page .t-hero[data-layout="center"] .t-art {
+  max-width: 320px;
+  width: 48%;
+  order: -1;
+}
+.teacher-page .t-hero[data-layout="center"] .t-art :is(img, .emotion-cat) {
+  max-height: 280px;
+}
+.teacher-page .t-two,
+.teacher-page .t-lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.3fr);
+  gap: 5cqi;
+}
+.teacher-page .t-lesson {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+}
+.teacher-page .t-lesson p {
+  margin-top: 1em;
+}
+.teacher-page .t-fee,
+.teacher-page .t-end,
+.teacher-page .t-quote {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  text-align: center;
+}
+.teacher-page .t-fee {
+  padding: clamp(24px, 4cqi, 52px) 18px;
+  background: var(--wash);
+  border-radius: clamp(16px, 2.2cqi, 32px);
+  gap: 12px;
+}
+.teacher-page .t-fee span {
+  font-size: 0.84em;
+}
+.teacher-page details {
+  border-bottom: 1px solid var(--line-t);
+  padding: 1em 0;
+}
+.teacher-page details:first-child {
+  padding-top: 0.3em;
+}
+.teacher-page details:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.teacher-page summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  font-weight: 600;
+}
+.teacher-page summary::-webkit-details-marker {
+  display: none;
+}
+.teacher-page details p {
+  margin-top: 0.65em;
+  font-size: 0.95em;
+}
+.teacher-page details[open] svg {
+  transform: rotate(180deg);
+}
+.teacher-page .t-quote blockquote {
+  max-width: 34ch;
+  line-height: 1.15;
+}
+.teacher-page .t-figure :is(img, .emotion-cat) {
+  display: block;
+  max-height: 64cqi;
+  width: 100%;
+  object-fit: contain;
+}
+.teacher-page figcaption {
+  text-align: center;
+  font-size: 0.85em;
+  margin-top: 12px;
+}
+.teacher-page .t-end {
+  gap: 20px;
+}
+.teacher-page .t-end > p {
+  max-width: 58ch;
+}
+.teacher-page .t-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.teacher-page .t-contacts:empty {
+  display: none;
+}
+.teacher-page .t-bottom {
+  margin: 0 var(--t-pad);
+  border: 0;
+  border-top: 1px solid var(--line-t);
+  flex-wrap: wrap;
+  padding-block: 28px;
+}
+.teacher-page .t-bottom a {
+  gap: 6px;
+}
+.teacher-page .t-bottom img {
+  width: 18px;
+}
+.teacher-page[data-theme="glass"] .t-bottom img {
+  filter: brightness(0) invert(1);
+}
+.teacher-page .t-book-sample {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--line-t);
+  border-radius: 16px;
+}
+.teacher-page[data-mode="edit"] .t-part {
+  cursor: pointer;
+  transition: box-shadow 0.18s;
+}
+.teacher-page[data-mode="edit"] .t-part:hover {
+  box-shadow: inset 0 0 0 1px #588edd;
+}
+.teacher-page[data-mode="edit"] .t-part[data-picked="true"] {
+  box-shadow: inset 0 0 0 2px #447edf;
+}
+.teacher-page .t-edit {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+  right: 4px;
+  top: 4px;
+  gap: 1px;
+  border-radius: 8px;
+  background: #173760;
+  color: white;
+  box-shadow: 0 2px 8px #0002;
+  font:
+    500 12px/1.3 "Manrope Variable",
+    Arial,
+    sans-serif;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.teacher-page .t-edit button {
+  padding: 7px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  min-width: 32px;
+  justify-content: center;
+}
+.teacher-page .t-edit:focus-within,
+.teacher-page .t-part:hover .t-edit,
+.teacher-page .t-part[data-picked="true"] .t-edit {
+  opacity: 1;
+}
+.teacher-page .t-edit button:hover {
+  background: #ffffff25;
+  border-radius: 8px;
+}
+.teacher-page .t-edit button:focus-visible {
+  outline-color: #6498e8;
+}
+@container sheet (max-width: 690px) {
+  .teacher-page .t-navigation button {
+    display: none;
+  }
+  .teacher-page .t-hero,
+  .teacher-page .t-two,
+  .teacher-page .t-lesson {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .teacher-page .t-copy {
+    gap: 16px;
+  }
+  .teacher-page h1 {
+    font-size: clamp(39px, 10cqi, 60px);
+  }
+  .teacher-page .t-copy p {
+    max-width: 56ch;
+  }
+  .teacher-page .t-art {
+    width: min(95%, 420px);
+    justify-self: center;
+  }
+  .teacher-page .t-art[data-photo="true"] img {
+    max-height: 420px;
+  }
+  .teacher-page .t-bottom {
+    font-size: 12px;
+  }
+  .teacher-page .t-fee {
+    justify-items: start;
+    text-align: left;
+    padding: 24px;
+  }
+  .teacher-page .t-subject {
+    gap: 0.5em;
+  }
+}

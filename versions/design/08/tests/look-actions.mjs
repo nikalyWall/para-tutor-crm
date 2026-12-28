@@ -1,0 +1,211 @@
+// UI-level exercises against the exported standalone file on a remote test host.
+// All inputs are generated, all network requests are blocked.
+import assert from "node:assert/strict";
+import {chromium} from "playwright-core";
+import {mkdirSync,writeFileSync,readFileSync} from "node:fs";
+import {resolve} from "node:path";
+import {pathToFileURL} from "node:url";
+import {contrastReport} from "./contrast.mjs";
+const url=pathToFileURL(resolve("outputs/Пара — четыре стиля.html")).href;
+const output=resolve(process.env.CAT_OUTPUT||".lookbook");
+mkdirSync(output,{recursive:true});
+const browser=await chromium.launch({executablePath:process.env.CHROME_BIN});
+const results={browser:browser.version(),cases:[],fails:[]};
+const viewport={small:[320,568],phone:[390,844],android:[360,800],laptop:[1024,768],desktop:[1440,900],landscape:[844,390]};
+const styles=["mint","tempo","dusk","glass"];
+const text=async x=>(await x.innerText()).replace(/\s/g,"");
+async function run(look,device){
+ const [width,height]=viewport[device],mobile=width<=900;
+ const c=await browser.newContext({locale:"ru-RU",timezoneId:"Europe/Moscow",viewport:{width,height},offline:true,hasTouch:mobile,isMobile:mobile,deviceScaleFactor:mobile?2:1,acceptDownloads:true});
+ const p=await c.newPage();
+ p.setDefaultTimeout(7500);
+ const key=look+"-"+device, errors=[];
+ const detail={key,steps:[],screens:{},errors};
+ const step=name=>{detail.steps.push(name)};
+ const loc=x=>p.locator(x);
+ const dlg=p.getByRole("dialog");
+ const b=(name,root=p)=>root.getByRole("button",{name,exact:typeof name==="string"});
+ const click=async item=>mobile?item.tap():item.click();
+ const tab=async label=>click(b(new RegExp("^"+label),loc(".studio-tabs")));
+ const role=async name=>click(b(name,loc(".look-roles")));
+ const noModal=async()=>await dlg.waitFor({state:"hidden"});
+ const esc=async()=>{await p.keyboard.press("Escape");await noModal()};
+ const audit=async (id,shot=false)=>{
+   const bad=await p.evaluate(()=>{
+     const opened=document.querySelector("dialog[open]");
+     return [Math.max(0,document.documentElement.scrollWidth-innerWidth),opened?Math.max(0,opened.scrollWidth-opened.clientWidth):0];
+   });
+   assert(bad.every(n=>n<2),id+" overflow "+bad.join(","));
+   await p.evaluate(()=>Promise.allSettled(document.getAnimations().filter(a=>a instanceof CSSTransition).map(a=>a.finished)));
+   detail.screens[id]=await p.evaluate(contrastReport);
+   if(shot&&["phone","desktop"].includes(device))await p.screenshot({path:output+"/"+key+"-"+id+".jpg",quality:87,scale:"css",animations:"disabled"});
+ };
+ const pay=async (person,amount)=>{
+   await click(b("Внести оплату · "+person));
+   await dlg.waitFor();
+   assert.equal(await text(dlg.locator("select option:checked")),person.replace(/\s/g,""));
+   assert.equal(await dlg.locator("[name=amount]").inputValue(),amount);
+ };
+ const dollars=async (a,b)=>{
+   const values=await loc(".ledger-numbers strong").allTextContents();
+   assert.deepEqual(values.map(v=>v.replace(/\s/g,"")),[a+"₽",b+"₽"]);
+ };
+ const download=async filename=>{
+   const promise=p.waitForEvent("download");
+   await click(p.getByRole("link",{name:"Экспорт CSV"}));
+   const file=await promise;
+   assert.equal(file.suggestedFilename(),filename);
+   const data=readFileSync(await file.path(),"utf8");
+   assert(data.startsWith("\ufeff"));await file.delete();return data;
+ };
+ p.on("pageerror",e=>errors.push(e.message.slice(0,200)));
+ p.on("request",r=>{if(/^https?:/.test(r.url()))errors.push("Network access: "+r.url().slice(0,80))});
+ p.on("console",m=>{if(m.type()==="error")errors.push(m.text().slice(0,210))});
+ try {
+   await p.goto(url);
+   await click(loc("[data-swatch="+look+"]"));
+   await click(b("Запомнить этот стиль"));
+   await p.reload();
+   await loc("html[data-look="+look+"] .studio-board").waitFor();
+   assert.equal(await loc(".look-star").getAttribute("aria-pressed"),"true");
+   assert.equal(await p.evaluate(()=>localStorage.getItem("para-practice-v1")),null);
+   step("favorite and isolated storage");
+   const cat=loc(".studio-art [data-mood]");
+   if(look!=="tempo"){
+     await loc(".studio-art [data-motion=live]").waitFor();
+     assert.equal(await cat.getAttribute("data-mood"),"curious");
+     await p.emulateMedia({reducedMotion:"reduce"});
+     await loc(".studio-art [data-motion=still]").waitFor();
+     await p.emulateMedia({reducedMotion:"no-preference"});
+     await loc(".studio-art [data-motion=live]").waitFor();
+     step("cat motion preference");
+   }
+   await click(loc(".studio-board .actions .primary"));
+   await loc(".studio-board .chalk-title").getByText(/Ближайший урок/).waitFor();
+   if(look!=="tempo")await loc(".studio-art [data-mood=happy]").waitFor();
+   assert.equal(await text(loc(".studio-money b").last()),"1800₽");
+   await click(loc("[data-swatch="+styles[(styles.indexOf(look)+1)%4]+"]"));
+   assert.equal(await text(loc(".studio-money b").last()),"1800₽");
+   await click(loc("[data-swatch="+look+"]"));
+   await click(b("Отменить последнее действие"));
+   await loc(".studio-board .chalk-title").getByText(/Без отметки/).waitFor();
+   assert.equal(await text(loc(".studio-money b").last()),"600₽");
+   step("mark, switch style, undo");
+   await click(loc(".window-slot").first());
+   await dlg.waitFor();
+   assert((await dlg.locator("[name=start]").inputValue()).endsWith("T12:00"));
+   await audit("slot");await esc();
+   await click(b("Следующая неделя",loc(".day-list")));
+   await click(b("Сегодня",loc(".day-list")));
+   assert.equal(await loc(".tl-row").count(),4);
+   step("weekly navigation and exact time");
+   if(mobile)await click(b("Быстрый поиск"));else await p.keyboard.press("Control+k");
+   const search=b("Очистить запрос",dlg);
+   const field=dlg.getByRole("textbox",{name:"Поиск по кабинету"});
+   await field.waitFor();
+   assert(await field.evaluate(e=>document.activeElement===e));
+   await field.fill("  СОКОЛОВ  макс  ");
+   await audit("finder",true);
+   assert.equal(await dlg.locator("section").first().locator(".find-row").count(),1);
+   await p.keyboard.press("ArrowDown");
+   assert(await dlg.locator(".find-row").first().evaluate(e=>e===document.activeElement));
+   await p.keyboard.press("ArrowUp");
+   await click(search);await field.fill("Соколов");await p.keyboard.press("Enter");
+   await p.getByRole("dialog",{name:"Максим Соколов"}).waitFor();
+   await dlg.locator("[name=homework]").selectOption({index:2});
+   await dlg.locator("[name=notes]").selectOption({index:1});
+   await click(b("Сохранить карточку",dlg));await noModal();
+   step("finder, keyboard, homework");
+   for(const name of ["Ученик","Родитель"]){
+     await role(name);await loc(".studio-person").waitFor();
+     assert.match(await loc(".try-work").innerText(),/Решить задания/);
+     assert.doesNotMatch(await loc(".try-work").innerText(),/Разобрать ошибки/);
+     assert.equal(await loc(".desk-search").count(),0);
+     await p.keyboard.press("Control+k");
+     assert.equal(await dlg.count(),0);
+     await audit(name==="Ученик"?"student-work":"family-work");
+   }
+   step("role permissions and teacher notes");
+   await role("Репетитор");
+   await tab("Ученики");
+   await click(b(/^К оплате/,loc(".directory-tabs")));
+   assert.equal(await loc(".directory-entry").count(),1);
+   await click(b("Назначить урок · София Орлова"));
+   assert.equal(await dlg.locator("[name=student]").inputValue(),"p1");await esc();
+   await pay("София Орлова","600");
+   const amt=dlg.locator("[name=amount]");
+   await amt.fill("700.50");
+   assert.match(await text(dlg.locator(".payment-review")),/Аванс100,5₽/);
+   await audit("payment",true);
+   await amt.fill("200");await click(b("Сохранить оплату",dlg));await noModal();
+   await loc(".directory-balance").getByText(/400/).waitFor();
+   await click(b(/^С авансом/,loc(".directory-tabs")));
+   await pay("Мария Ким","");await esc();
+   await click(b(/^Все\b|^Все\s|^Все\d/,loc(".directory-tabs")));
+   await loc(".directory-head select").selectOption("debt");
+   assert.match(await loc(".directory-name").first().innerText(),/София/);
+   await loc(".directory-head select").selectOption("next");
+   assert.match(await loc(".directory-name").first().innerText(),/София/);
+   await loc(".directory-head input").fill("Другое имя");
+   await loc(".roster-empty img[data-motion=live]").waitFor();
+   await click(b("Очистить поиск"));
+   assert.equal(await loc(".directory-entry").count(),4);
+   step("directory, sorting, preset, partial payment, clear search");
+   await tab("Табель");
+   await dollars(400,900);
+   assert.match(await text(loc(".totals")),/Остаток400₽/);
+   await click(b("По ученикам"));
+   await click(b(/София/,loc(".ledger-people")));
+   await dollars(400,0);
+   await click(b("Сбросить фильтры"));
+   const ledger=await download("Табель.csv");
+   assert(ledger.includes("София Орлова")&&ledger.includes("Остаток"));
+   await click(b("Платежи",loc(".ledger-switch")));
+   assert.equal(await loc(".receipt").count(),4);
+   const csv=await download("Платежи.csv");
+   assert(csv.includes("Дата оплаты")&&csv.includes("София Орлова")&&!csv.includes("Ставка"));
+   step("separate balances and two CSV downloads");
+   await click(b(/^Фильтры/,loc(".ledger-control")));
+   await loc(".filters select").selectOption("p0");
+   assert.equal(await loc(".receipt").count(),0);
+   assert.match(await loc(".receipt-list").innerText(),/Нет оплат/);
+   await loc(".filters select").selectOption("");
+   await loc(".filters input").first().fill("2030-10-10");
+   await loc(".filters input").last().fill("2029-01-01");
+   await loc(".ledger-control [role=alert]").waitFor();
+   assert.equal(await loc(".ledger-export a").count(),0);
+   await audit("invalid-dates");
+   await click(b("Сбросить фильтры"));
+   await p.reload();await tab("Табель");await dollars(400,900);
+   await click(b("Отменить последнее действие"));await dollars(600,900);
+   step("invalid dates, empty result, reload, undo");
+   await tab("Заявки");
+   await click(b("Подтвердить заявку"));
+   await click(b("Принять заявку",dlg));await noModal();
+   await role("Ученик");
+   assert.match(await loc(".try-work").innerText(),/Учебная ул/);
+   await role("Родитель");
+   assert.doesNotMatch(await loc(".try-work").innerText(),/Разобрать ошибки/);
+   step("accept request, verify student and parent");
+   await role("Репетитор");
+   await click(b("Снять выбор"));await p.reload();
+   await loc("html[data-look=mint]").waitFor();
+   assert.equal(await p.evaluate(()=>localStorage.getItem("para-practice-v1")),null);
+   step("clear favorite");
+   assert.deepEqual(errors,[]);
+ }catch(e){
+   results.fails.push({key,after:detail.steps.at(-1),reason:String(e).slice(0,420),where:String(e.stack).split("\n").find(t=>t.includes("look-actions"))});
+   await p.screenshot({path:output+"/"+key+"-error.jpg",scale:"css",quality:88}).catch(()=>{});
+ }finally{
+   results.cases.push(detail);await c.close();
+   console.log(key,detail.steps.length,results.fails.at(-1)?.key===key?JSON.stringify(results.fails.at(-1)):"ok");
+   writeFileSync(output+"/actions.json",JSON.stringify(results,null,2))
+ }
+}
+try {
+ const args=process.argv.slice(2);
+ const devices=args.filter(a=>a in viewport),themes=args.filter(a=>styles.includes(a));
+ for(const device of devices.length?devices:["phone","desktop"])for(const look of themes.length?themes:styles)await run(look,device);
+}finally{await browser.close()}
+console.log("Cases",results.cases.length,"failed",results.fails.length);
+if(results.fails.length)process.exitCode=1;

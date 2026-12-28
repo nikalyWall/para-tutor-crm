@@ -1,0 +1,59 @@
+.doc-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.21em;
+  text-decoration-color: currentColor;
+  text-decoration-color: color-mix(in srgb, currentColor 44%, transparent);
+}
+.doc-link:focus-visible,
+.doc-link:hover {
+  text-decoration-color: currentColor;
+}
+.doc-checks {
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+}
+.doc-checks .w-check,
+.work .w-check.doc-publish {
+  font-size: 13.5px;
+  line-height: 1.48;
+}
+.work .w-check .doc-link {
+  color: var(--light);
+}
+.doc-links {
+  display: flex;
+  gap: 8px 18px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.work .doc-links {
+  color: var(--dim);
+}
+.work .w-auth .doc-links {
+  justify-content: center;
+  text-align: center;
+}
+.work .account > .doc-links {
+  margin-top: 32px;
+}
+.para-landing footer .doc-links {
+  color: var(--dim);
+  grid-column: 2 / -1;
+  align-items: baseline;
+}
+.para-landing footer .doc-link {
+  text-decoration: none;
+}
+.para-landing footer .doc-link:hover {
+  color: white;
+}
+@media (max-width: 950px) {
+  .para-landing footer .doc-links {
+    grid-column: 1 / -1;
+    margin-top: -16px;
+  }
+}

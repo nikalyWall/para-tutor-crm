@@ -1,0 +1,107 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Пара · Прогресс проекта</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4ead9;color:#163d34;font:15px/1.48 -apple-system,system-ui,sans-serif}main{max-width:780px;margin:24px auto;padding:0 14px}header{background:#c1e8d4;border-radius:23px;padding:22px;position:relative}header img{float:right;width:24%;max-width:138px}h1{font:normal clamp(27px,5vw,39px)/1.07 Georgia;margin:9px 0}p{margin:7px 0}small,.meta{font-size:13px;color:#49635b}nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}button,a{font:inherit;font-weight:600;color:inherit}button{background:#fffaf0;border:1px solid #d6d7ca;cursor:pointer;border-radius:13px;min-height:44px;padding:8px 13px;font-size:14px}button[aria-pressed=true],.copy{background:#185746;color:white;border-color:#185746}details{border-radius:16px;background:#fffcf6;margin:8px 0;overflow:hidden}summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px;font-weight:650;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:'＋';font-size:17px}details[open] summary:after{content:'−'}summary span{flex:1}em{font-style:normal;font-size:12px;padding:4px 9px;border-radius:22px;background:#f9e5bc;color:#794610;white-space:nowrap}em.ok{background:#d9f2df;color:#16573c}em.no{background:#f8ded3;color:#823d28}em.fail{background:#9e332c;color:white}.body{padding:0 16px 16px;overflow-wrap:anywhere}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;background:#f5efdf;padding:10px;border-radius:10px}blockquote{margin:12px 0;padding:12px;background:#e8f4ec;border-radius:12px}footer{margin:20px 0 42px}.meta{margin:10px 0}#note{font-weight:600;color:#874523}h2{font-size:14px;margin:18px 0 8px}a{display:inline-block;padding:10px 0}button:focus-visible,summary:focus-visible{outline:3px solid #429b83;outline-offset:-3px}@media(max-width:480px){main{margin:10px auto}header{padding:16px}summary{font-size:14px;padding:12px 10px;gap:6px}nav button{padding:7px 10px;font-size:13px}header img{width:26%}em{font-size:11px}}
+</style>
+<main><header><img src="../public/bell.webp" alt="" id="art"><b>Пара / Аудит проекта</b><h1>Учебная бета</h1><p>Можно показывать на вымышленных данных. Для работы с реальными семьями нужны отдельные проверки.</p><small id="meta"></small></header>
+<p id="note" role="status"></p><p id="stat"></p><nav id="filters"></nav><div id="rows"></div>
+<footer><details><summary><span>Как обновляются результаты</span></summary><div class="body">«Прогресс Пары.command» открывает локальное окно. Оно сверяет исходники и отчёты каждые 30 секунд. «Проверить Пару.command» запускает тесты заново. Нужны запущенная локальная CRM, актуальная сборка, Chrome и доступ к сети. Проверки используют тестовую БД и вымышленные профили. Новую версию приложения сначала соберите и перезапустите.
+<p>Для тестов срок актуальности 7 дней, для доступности сайта — сутки. Монитор на Mac обновляется примерно раз в 5 минут. Пункты с пометкой «Обзор» проверяются вручную. После изменения кода попросите повторный аудит.</p>
+<p>Для локальных проверок без обращения к облаку используйте <code>node scripts/progress.mjs --check --local-only</code>. Кнопка «Обновить сводку» перечитывает результаты без запуска тестов.</p>
+<p>«Готово» относится к проверенному сценарию. Число пунктов не измеряет процент готовности к коммерческому запуску.</p></div></details><span id="demo"></span><button id="refresh">Обновить сводку</button><div id="mode" class="meta"></div></footer></main>
+<script>
+let data=/*DATA*/null;
+const $=id=>document.getElementById(id),date=t=>t?new Date(t).toLocaleString('ru-RU',{dateStyle:'short',timeStyle:'short'}):'нет данных',day=86400000;
+const items=[
+['Вход и три роли','roles accounts','Запрос по коду, подтверждение, восстановление и отзыв учебного доступа.','Проверь вход трёх ролей и восстановление заявки после обрыва связи на временных профилях.'],
+['Расписание и запись','core flow meetings','Очные и онлайн-уроки, выдача адреса после подтверждения, общие окна, повторения, переносы, отмены и истечение резерва.','Прогони запись двух учеников на один слот и перенос урока. Проверь расписание обеих сторон.'],
+['Уроки и домашние задания','core flow','Учёт проведённых занятий, заданий и прогресса ученика.','Проверь путь от проведённого урока до задания и прогресса в кабинете ученика.'],
+['Оплаты и отчёты','core flow','Ручной учёт платежа, остаток, аванс, исправления и CSV.','Проверь расчёт за 45 минут, повторную отметку оплаты, аванс и экспорт CSV.'],
+['Родители и чат','samples personal','Посещаемость, переписка, раздельные ссылки детей и отзыв доступа.','Проверь на двух вымышленных детях, что родители видят только свои сообщения и отметки.'],
+['Персональная CRM','samples personal','Студия, оформление, сайт записи и связанные кабинеты.','Создай временное демо в студии, пройди запись и отзови тестовые ссылки.'],
+['Навигация и сеансы','nav','Смена профиля, возврат из записи, два кабинета в одном браузере.','Проверь переходы между адресами, выход из одного кабинета и сохранение второго сеанса.'],
+['Пробный файл и знакомство','practice showcase guest intro','Один автономный файл, три роли, выбор формата, расчёт стоимости и переход к пробному уроку.','Открой /about без входа, проверь все роли и расчёт цены на телефоне.'],
+['Анимации на сайте','art motion','Миниатюры, пауза и уменьшение движения в браузере.','Проверь три анимации на главной и в туре, паузу и режим уменьшения движения.'],
+['PWA и восстановление связи','pwa guide offline layout','Подсказки, запуск с домашнего экрана в эмуляции Chrome, сохранение открытой формы и возврат после потери связи.','Повтори проверки cabinet-launch и install-guide, включая смену роли.'],
+['Типы и тесты базы','types core','TypeScript и сценарии тестовой базы. Это не проверка всех возможных ошибок.','Запусти npm run typecheck и npm test. Исправь сбои и обнови сводку.'],
+['Доступность демо','cloud','Четыре публичных адреса и ответ API. Вход в кабинет этим не проверяется.','Запусти node scripts/health.mjs --cloud и разбери каждый сбой отдельно.'],
+['Окна в Telegram · автотесты','core pilot','Подписка, тихие часы, отписка, однократная запись и подтверждение. Отдельно проверяем, что второй чат не получает доступ к личному тесту.','Прогони тесты свободных окон в симуляторе. Проверь цену, конкурирующие заявки и отписку без отправок.'],
+['Локальная CRM','monitor','Пять проверок на этом Mac.','Проверь локальный сервер, базу и scripts/ops.mjs. Не сбрасывай пользовательские данные.'],
+['Локальная копия','backup','Наблюдатель проверяет восстановление локального архива в отдельном контейнере.','Проверь восстановление последней копии в изолированном контейнере и сравни итоги.'],
+['Настоящая почта и вход','manual','Код показывается в учебном письме. Владение реальным адресом не подтверждается.','Спроектируй реальный вход, подтверждение почты и восстановление. Проверь на макете без отправок.','lib/accounts.ts · mailbox, demoCode'],
+['Данные детей и доступ семьи','manual','Есть сверка номера заявки. Полномочия родителя, согласия и сроки хранения требуют отдельного решения.','Составь перечень данных детей и план проверки полномочий, согласий, хранения и удаления до пилота.','OPERATIONS.md · Данные и удаление'],
+['Удаление и восстановление','manual','Учебное удаление реализовано. Возврат удалённых записей из старых копий требует отдельной проверки.','На тестовом клоне проверь удаление и восстановление из старой копии. Опиши, как исключить возврат удалённых данных.','lib/accounts.ts · OPERATIONS.md'],
+['Облачные копии и мониторинг','manual','Есть разовые проверки. Постоянное оповещение и восстановление облачной среды не подтверждены.','Подготовь план мониторинга и репетиции восстановления облака на отдельной копии. Не подключай платные услуги.','scripts/ops.mjs · OPERATIONS.md'],
+['Настоящие iPhone и Android','manual','Эмуляция не подтверждает установку и возврат в кабинет на физических телефонах.','Составь короткий тест для Safari и Android Chrome. Зафиксируй фактические результаты установки, входа и возврата.','tests/cabinet-launch.ts'],
+['Нагрузка перед пилотом','manual','Есть локальные сценарии. Для целевого числа пользователей облачная ёмкость не подтверждена.','Определи размер пилота и проверь задержки на отдельном тестовом стенде без нагрузки на рабочий сайт.','tests/mixed-load.mjs'],
+['Telegram и напоминания','manual','@ParaNAparu_bot подключён для личного теста на Mac. Заявка через Telegram поступила. Постоянный сервер, напоминания и доставка после перезапуска требуют проверки.','Пройди личный тест по TELEGRAM.md. Проверь подписку, уведомление об отмене, резерв и подтверждение. Отдельно проверь постоянный сервер без рассылки людям.','scripts/telegram-pilot.ts · lib/bot.ts','c531e5c86e3a'],
+['Тарифы и подписка','no','490 ₽ в месяц — пример. Цена не утверждена, продажа подписки не подключена.','Предложи варианты цены для репетитора и условия бесплатного доступа семьи. Не подключай оплату без согласования.','app/about/tour.tsx'],
+['Онлайн-оплата уроков','no','Сейчас преподаватель отмечает платежи вручную. Онлайн-касса не входит в проверенный сценарий.','Уточни, нужна ли онлайн-оплата. Если да, спроектируй тестовый сценарий оплаты и возврата без реальных денег.','app/views.tsx · lib/actions.ts']
+];
+const labels={all:'Все',ok:'Готово',manual:'Частично',no:'Не сделано',fail:'Сбой',old:'Проверить',skip:'Пропущено'}
+let filter='all'
+function current(key,r){
+ return r?.id===data.id&&r.at>=data.startedAt&&Date.now()-r.at<=(key==='cloud'?day:day*7)&&
+  !(data.newer&&['flow','nav','personal','pwa','guide','roles'].includes(key))
+}
+function row([name,job,desc,prompt,src,reviewed='b4127fb9ae20'],i){
+ const now=Date.now(),e=[],keys=job.split(' ');let state='ok'
+ if(src){state=job;e.push('Обзор · '+src+' · версия '+reviewed);if(data.id!==reviewed)state='old'}
+ else if(job==='backup'){state=now-data.backup<day*1.25?'ok':'old';e.push('Проверенная копия · '+date(data.backup))}
+ else if(job==='monitor'){state=!data.opsAt||now-data.opsAt>420000?'old':data.ops?.length===5&&data.ops.every(x=>x.level==='ok')?'ok':'fail';e.push('scripts/ops.mjs · '+date(data.opsAt));for(const x of data.ops||[])e.push(x.target+' · '+x.status+' · '+x.level)}
+ else for(const key of keys){
+ const r=data.checks[key]
+ if(key==='cloud'&&data.localOnly){
+  state='skip';e.push('Облачная проверка пропущена.')
+  if(r)e.push('Предыдущая проверка · '+date(r.at)+' · '+(r.id||'версия неизвестна')+' · '+(r.ok?'OK':'сбой'))
+  continue
+ }
+ if(!r){if(state!=='fail')state='old';e.push(key+' · пока нет результата');continue}
+ const expired=!current(key,r)
+ if(expired){if(state!=='fail')state='old'}else if(!r.ok)state='fail'
+ if(r.lastFailure)e.push('Предыдущая попытка · '+date(r.lastFailure)+' · сбой')
+ e.push(r.cmd+' · '+date(r.at)+' · '+(r.ok?'OK':'сбой')+(r.passed?' · '+r.passed+' тестов':'')+(expired?' · обновить':''))
+ for(const x of r.probes||[])e.push(x.target+' · HTTP '+x.status+' · '+x.ms+' мс')
+ }
+ return {i,name,desc,state,prompt,proof:e.join('\n')}}
+function el(tag,txt,cls){let a=document.createElement(tag);a.textContent=txt;if(cls)a.className=cls;return a}
+function draw(){
+ const all=items.map(row),count=k=>all.filter(x=>x.state===k||k==='all').length
+ $('meta').textContent='Код '+data.id+' · Сводка '+date(data.at)
+ $('note').textContent=data.stale?'Исходники изменились. Повторите проверки.':data.newer?'Сборку нужно обновить.':count('fail')?'Есть сбои. Откройте фильтр «Сбой».':''
+ const passed=data.included.filter(key=>data.checks[key]?.ok&&current(key,data.checks[key])).length
+ $('stat').textContent=(data.localOnly?'Локальные проверки':'Проверки текущей версии')+' — успешно '+passed+' из '+data.totalJobs+'.'+
+  (data.localOnly?' Облачная проверка пропущена.':'')+
+  (data.partial?' При последнем запуске обновились только проверки типов, основной логики и Telegram.':'')
+ $('demo').replaceChildren()
+ if(location.protocol==='file:'||!data.localOnly){
+  const file=location.protocol==='file:',link=el('a',file?'Открыть пробный кабинет':'Открыть демо ↗')
+  link.href=file?'../outputs/Пара%20—%20пробный%20кабинет.html':'https://para-tutor-demo.vercel.app/about'
+  $('demo').append(link,' · ')
+ }
+ $('filters').replaceChildren()
+ for(const [k,l] of Object.entries(labels)){
+ if(!count(k)&&k!==filter)continue
+ const b=el('button',l+' · '+count(k));b.setAttribute('aria-pressed',filter===k);b.onclick=()=>{filter=k;draw()};$('filters').append(b)}
+ const opened=Array.from(document.querySelectorAll('#rows details[open]'),e=>e.id)
+ $('rows').replaceChildren()
+ for(const a of all){
+ if(filter!=='all'&&filter!==a.state)continue
+ const part=a.i<15?'Функции и проверки':a.i<21?'До работы с реальными семьями':'По решению владельца'
+ if($('rows').lastElementChild?.dataset.group!==part)$('rows').append(el('h2',part))
+ const d=el('details',''),s=el('summary',''),body=el('div','','body')
+ d.dataset.group=part;d.id='item'+a.i;d.open=opened.includes(d.id)
+ s.append(el('span',a.name),el('em',labels[a.state],a.state))
+ const text='Проект «Пара» (tutor-crm). '+(a.state==='fail'?'Разбери сбой проверки «'+a.name+'». ':'')+a.prompt+' Обнови отчёт по результатам.'
+ const prompt=el('blockquote',text),copy=el('button','Скопировать промт','copy')
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(text);copy.textContent='Скопировано'}catch{const sel=getSelection();sel.selectAllChildren(prompt);copy.textContent='Выделено · нажмите ⌘C'}}
+ body.append(el('p',a.desc),el('pre',a.proof),el('strong','Промт для продолжения'),prompt,copy)
+ d.append(s,body);$('rows').append(d)
+ }}
+const live=location.hostname==='127.0.0.1'
+async function sync(){if(!live)return location.reload()
+ try{const r=await fetch('/status',{cache:'no-store'});if(!r.ok)throw Error();const next=await r.json();const changed=JSON.stringify({...next,at:0})!==JSON.stringify({...data,at:0});data=next;if(changed||Date.now()-lastDraw>60000){draw();lastDraw=Date.now()}$('mode').textContent='Синхронизация · '+date(data.at)}catch{$('mode').textContent='Нет связи. Показан последний снимок.'}}
+let lastDraw=Date.now()
+$('refresh').onclick=sync
+draw()
+if(live){sync();setInterval(sync,30000)}else $('mode').textContent='Снимок. Для автоматической сверки откройте «Прогресс Пары.command».'
+</script></html>

@@ -1,0 +1,2778 @@
+{
+  "browser": "159.0.8154.112",
+  "failures": [],
+  "pages": {
+    "mint-desktop": {
+      "title": "Пара · Сегодня · Мята",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 107,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-desktop-week": {
+      "title": "Пара · Расписание · Мята",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 89,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-desktop-requests": {
+      "title": "Пара · Заявки · Мята",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 38,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-desktop-students": {
+      "title": "Пара · Ученики · Мята",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 62,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-desktop-ledger": {
+      "title": "Пара · Табель · Мята",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 186,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-desktop-student": {
+      "title": "Пара · Мои занятия · Мята",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 82,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-desktop-family": {
+      "title": "Пара · Кабинет родителя · Мята",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 29,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-desktop": {
+      "title": "Пара · Сегодня · Ритм",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 101,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "tempo-desktop-week": {
+      "title": "Пара · Расписание · Ритм",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 89,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-desktop-requests": {
+      "title": "Пара · Заявки · Ритм",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 38,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-desktop-students": {
+      "title": "Пара · Ученики · Ритм",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 62,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-desktop-ledger": {
+      "title": "Пара · Табель · Ритм",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 186,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-desktop-student": {
+      "title": "Пара · Мои занятия · Ритм",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 82,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-desktop-family": {
+      "title": "Пара · Кабинет родителя · Ритм",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 29,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-desktop": {
+      "title": "Пара · Сегодня · Вечер",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 99,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "dusk-desktop-week": {
+      "title": "Пара · Расписание · Вечер",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 87,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-desktop-requests": {
+      "title": "Пара · Заявки · Вечер",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 36,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-desktop-students": {
+      "title": "Пара · Ученики · Вечер",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 60,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-desktop-ledger": {
+      "title": "Пара · Табель · Вечер",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 184,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-desktop-student": {
+      "title": "Пара · Мои занятия · Вечер",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 80,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-desktop-family": {
+      "title": "Пара · Кабинет родителя · Вечер",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 27,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "glass-desktop": {
+      "title": "Пара · Сегодня · Стекло",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 89,
+        "excluded": 16,
+        "items": []
+      }
+    },
+    "glass-desktop-week": {
+      "title": "Пара · Расписание · Стекло",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 73,
+        "excluded": 14,
+        "items": []
+      }
+    },
+    "glass-desktop-requests": {
+      "title": "Пара · Заявки · Стекло",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 23,
+        "excluded": 13,
+        "items": []
+      }
+    },
+    "glass-desktop-students": {
+      "title": "Пара · Ученики · Стекло",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 47,
+        "excluded": 13,
+        "items": []
+      }
+    },
+    "glass-desktop-ledger": {
+      "title": "Пара · Табель · Стекло",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 170,
+        "excluded": 14,
+        "items": []
+      }
+    },
+    "glass-desktop-student": {
+      "title": "Пара · Мои занятия · Стекло",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 69,
+        "excluded": 11,
+        "items": []
+      }
+    },
+    "glass-desktop-family": {
+      "title": "Пара · Кабинет родителя · Стекло",
+      "width": 1440,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 21,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "mint-phone": {
+      "title": "Пара · Сегодня · Мята",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 97,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-phone-week": {
+      "title": "Пара · Расписание · Мята",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-phone-requests": {
+      "title": "Пара · Заявки · Мята",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 32,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-phone-students": {
+      "title": "Пара · Ученики · Мята",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 64,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-phone-ledger": {
+      "title": "Пара · Табель · Мята",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 172,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-phone-student": {
+      "title": "Пара · Мои занятия · Мята",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 77,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-phone-family": {
+      "title": "Пара · Кабинет родителя · Мята",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 24,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-phone": {
+      "title": "Пара · Сегодня · Ритм",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 91,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "tempo-phone-week": {
+      "title": "Пара · Расписание · Ритм",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-phone-requests": {
+      "title": "Пара · Заявки · Ритм",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 32,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-phone-students": {
+      "title": "Пара · Ученики · Ритм",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 64,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-phone-ledger": {
+      "title": "Пара · Табель · Ритм",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 172,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-phone-student": {
+      "title": "Пара · Мои занятия · Ритм",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 77,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-phone-family": {
+      "title": "Пара · Кабинет родителя · Ритм",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 24,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-phone": {
+      "title": "Пара · Сегодня · Вечер",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 91,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "dusk-phone-week": {
+      "title": "Пара · Расписание · Вечер",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-phone-requests": {
+      "title": "Пара · Заявки · Вечер",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 32,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-phone-students": {
+      "title": "Пара · Ученики · Вечер",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 64,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-phone-ledger": {
+      "title": "Пара · Табель · Вечер",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 172,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-phone-student": {
+      "title": "Пара · Мои занятия · Вечер",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 77,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-phone-family": {
+      "title": "Пара · Кабинет родителя · Вечер",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 24,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "glass-phone": {
+      "title": "Пара · Сегодня · Стекло",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 87,
+        "excluded": 10,
+        "items": []
+      }
+    },
+    "glass-phone-week": {
+      "title": "Пара · Расписание · Стекло",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 75,
+        "excluded": 8,
+        "items": []
+      }
+    },
+    "glass-phone-requests": {
+      "title": "Пара · Заявки · Стекло",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 25,
+        "excluded": 7,
+        "items": []
+      }
+    },
+    "glass-phone-students": {
+      "title": "Пара · Ученики · Стекло",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 57,
+        "excluded": 7,
+        "items": []
+      }
+    },
+    "glass-phone-ledger": {
+      "title": "Пара · Табель · Стекло",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 164,
+        "excluded": 8,
+        "items": []
+      }
+    },
+    "glass-phone-student": {
+      "title": "Пара · Мои занятия · Стекло",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 67,
+        "excluded": 10,
+        "items": []
+      }
+    },
+    "glass-phone-family": {
+      "title": "Пара · Кабинет родителя · Стекло",
+      "width": 390,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 19,
+        "excluded": 5,
+        "items": []
+      }
+    },
+    "mint-small": {
+      "title": "Пара · Сегодня · Мята",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 97,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-small-week": {
+      "title": "Пара · Расписание · Мята",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-small-requests": {
+      "title": "Пара · Заявки · Мята",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 32,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-small-students": {
+      "title": "Пара · Ученики · Мята",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 64,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-small-ledger": {
+      "title": "Пара · Табель · Мята",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 172,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-small-student": {
+      "title": "Пара · Мои занятия · Мята",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 77,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-small-family": {
+      "title": "Пара · Кабинет родителя · Мята",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 24,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-small": {
+      "title": "Пара · Сегодня · Ритм",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 91,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "tempo-small-week": {
+      "title": "Пара · Расписание · Ритм",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-small-requests": {
+      "title": "Пара · Заявки · Ритм",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 32,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-small-students": {
+      "title": "Пара · Ученики · Ритм",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 64,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-small-ledger": {
+      "title": "Пара · Табель · Ритм",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 172,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-small-student": {
+      "title": "Пара · Мои занятия · Ритм",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 77,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-small-family": {
+      "title": "Пара · Кабинет родителя · Ритм",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 24,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-small": {
+      "title": "Пара · Сегодня · Вечер",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 91,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "dusk-small-week": {
+      "title": "Пара · Расписание · Вечер",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-small-requests": {
+      "title": "Пара · Заявки · Вечер",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 32,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-small-students": {
+      "title": "Пара · Ученики · Вечер",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 64,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-small-ledger": {
+      "title": "Пара · Табель · Вечер",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 172,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-small-student": {
+      "title": "Пара · Мои занятия · Вечер",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 77,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-small-family": {
+      "title": "Пара · Кабинет родителя · Вечер",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 24,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "glass-small": {
+      "title": "Пара · Сегодня · Стекло",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 87,
+        "excluded": 10,
+        "items": []
+      }
+    },
+    "glass-small-week": {
+      "title": "Пара · Расписание · Стекло",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 75,
+        "excluded": 8,
+        "items": []
+      }
+    },
+    "glass-small-requests": {
+      "title": "Пара · Заявки · Стекло",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 25,
+        "excluded": 7,
+        "items": []
+      }
+    },
+    "glass-small-students": {
+      "title": "Пара · Ученики · Стекло",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 57,
+        "excluded": 7,
+        "items": []
+      }
+    },
+    "glass-small-ledger": {
+      "title": "Пара · Табель · Стекло",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 164,
+        "excluded": 8,
+        "items": []
+      }
+    },
+    "glass-small-student": {
+      "title": "Пара · Мои занятия · Стекло",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 67,
+        "excluded": 10,
+        "items": []
+      }
+    },
+    "glass-small-family": {
+      "title": "Пара · Кабинет родителя · Стекло",
+      "width": 320,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 19,
+        "excluded": 5,
+        "items": []
+      }
+    },
+    "mint-android": {
+      "title": "Пара · Сегодня · Мята",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 97,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-android-week": {
+      "title": "Пара · Расписание · Мята",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-android-requests": {
+      "title": "Пара · Заявки · Мята",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 32,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-android-students": {
+      "title": "Пара · Ученики · Мята",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 64,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-android-ledger": {
+      "title": "Пара · Табель · Мята",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 172,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-android-student": {
+      "title": "Пара · Мои занятия · Мята",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 77,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-android-family": {
+      "title": "Пара · Кабинет родителя · Мята",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 24,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-android": {
+      "title": "Пара · Сегодня · Ритм",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 91,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "tempo-android-week": {
+      "title": "Пара · Расписание · Ритм",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-android-requests": {
+      "title": "Пара · Заявки · Ритм",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 32,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-android-students": {
+      "title": "Пара · Ученики · Ритм",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 64,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-android-ledger": {
+      "title": "Пара · Табель · Ритм",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 172,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-android-student": {
+      "title": "Пара · Мои занятия · Ритм",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 77,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-android-family": {
+      "title": "Пара · Кабинет родителя · Ритм",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 24,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-android": {
+      "title": "Пара · Сегодня · Вечер",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 91,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "dusk-android-week": {
+      "title": "Пара · Расписание · Вечер",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-android-requests": {
+      "title": "Пара · Заявки · Вечер",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 32,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-android-students": {
+      "title": "Пара · Ученики · Вечер",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 64,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-android-ledger": {
+      "title": "Пара · Табель · Вечер",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 172,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-android-student": {
+      "title": "Пара · Мои занятия · Вечер",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 77,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-android-family": {
+      "title": "Пара · Кабинет родителя · Вечер",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 24,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "glass-android": {
+      "title": "Пара · Сегодня · Стекло",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 87,
+        "excluded": 10,
+        "items": []
+      }
+    },
+    "glass-android-week": {
+      "title": "Пара · Расписание · Стекло",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 75,
+        "excluded": 8,
+        "items": []
+      }
+    },
+    "glass-android-requests": {
+      "title": "Пара · Заявки · Стекло",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 25,
+        "excluded": 7,
+        "items": []
+      }
+    },
+    "glass-android-students": {
+      "title": "Пара · Ученики · Стекло",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 57,
+        "excluded": 7,
+        "items": []
+      }
+    },
+    "glass-android-ledger": {
+      "title": "Пара · Табель · Стекло",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 164,
+        "excluded": 8,
+        "items": []
+      }
+    },
+    "glass-android-student": {
+      "title": "Пара · Мои занятия · Стекло",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 67,
+        "excluded": 10,
+        "items": []
+      }
+    },
+    "glass-android-family": {
+      "title": "Пара · Кабинет родителя · Стекло",
+      "width": 360,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 19,
+        "excluded": 5,
+        "items": []
+      }
+    },
+    "mint-plus": {
+      "title": "Пара · Сегодня · Мята",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 97,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-plus-week": {
+      "title": "Пара · Расписание · Мята",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-plus-requests": {
+      "title": "Пара · Заявки · Мята",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 32,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-plus-students": {
+      "title": "Пара · Ученики · Мята",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 64,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-plus-ledger": {
+      "title": "Пара · Табель · Мята",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 172,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-plus-student": {
+      "title": "Пара · Мои занятия · Мята",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 77,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-plus-family": {
+      "title": "Пара · Кабинет родителя · Мята",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 24,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-plus": {
+      "title": "Пара · Сегодня · Ритм",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 91,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "tempo-plus-week": {
+      "title": "Пара · Расписание · Ритм",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-plus-requests": {
+      "title": "Пара · Заявки · Ритм",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 32,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-plus-students": {
+      "title": "Пара · Ученики · Ритм",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 64,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-plus-ledger": {
+      "title": "Пара · Табель · Ритм",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 172,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-plus-student": {
+      "title": "Пара · Мои занятия · Ритм",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 77,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-plus-family": {
+      "title": "Пара · Кабинет родителя · Ритм",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 24,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-plus": {
+      "title": "Пара · Сегодня · Вечер",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 91,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "dusk-plus-week": {
+      "title": "Пара · Расписание · Вечер",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-plus-requests": {
+      "title": "Пара · Заявки · Вечер",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 32,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-plus-students": {
+      "title": "Пара · Ученики · Вечер",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 64,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-plus-ledger": {
+      "title": "Пара · Табель · Вечер",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 172,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-plus-student": {
+      "title": "Пара · Мои занятия · Вечер",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 77,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-plus-family": {
+      "title": "Пара · Кабинет родителя · Вечер",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 24,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "glass-plus": {
+      "title": "Пара · Сегодня · Стекло",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 87,
+        "excluded": 10,
+        "items": []
+      }
+    },
+    "glass-plus-week": {
+      "title": "Пара · Расписание · Стекло",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 75,
+        "excluded": 8,
+        "items": []
+      }
+    },
+    "glass-plus-requests": {
+      "title": "Пара · Заявки · Стекло",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 25,
+        "excluded": 7,
+        "items": []
+      }
+    },
+    "glass-plus-students": {
+      "title": "Пара · Ученики · Стекло",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 57,
+        "excluded": 7,
+        "items": []
+      }
+    },
+    "glass-plus-ledger": {
+      "title": "Пара · Табель · Стекло",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 164,
+        "excluded": 8,
+        "items": []
+      }
+    },
+    "glass-plus-student": {
+      "title": "Пара · Мои занятия · Стекло",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 67,
+        "excluded": 10,
+        "items": []
+      }
+    },
+    "glass-plus-family": {
+      "title": "Пара · Кабинет родителя · Стекло",
+      "width": 430,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 19,
+        "excluded": 5,
+        "items": []
+      }
+    },
+    "mint-landscape": {
+      "title": "Пара · Сегодня · Мята",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 103,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-landscape-week": {
+      "title": "Пара · Расписание · Мята",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 85,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-landscape-requests": {
+      "title": "Пара · Заявки · Мята",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 34,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-landscape-students": {
+      "title": "Пара · Ученики · Мята",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 58,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-landscape-ledger": {
+      "title": "Пара · Табель · Мята",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 174,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-landscape-student": {
+      "title": "Пара · Мои занятия · Мята",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 78,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-landscape-family": {
+      "title": "Пара · Кабинет родителя · Мята",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 25,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-landscape": {
+      "title": "Пара · Сегодня · Ритм",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 96,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "tempo-landscape-week": {
+      "title": "Пара · Расписание · Ритм",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 84,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-landscape-requests": {
+      "title": "Пара · Заявки · Ритм",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 33,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-landscape-students": {
+      "title": "Пара · Ученики · Ритм",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 57,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-landscape-ledger": {
+      "title": "Пара · Табель · Ритм",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 173,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-landscape-student": {
+      "title": "Пара · Мои занятия · Ритм",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 78,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-landscape-family": {
+      "title": "Пара · Кабинет родителя · Ритм",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 25,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-landscape": {
+      "title": "Пара · Сегодня · Вечер",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 97,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "dusk-landscape-week": {
+      "title": "Пара · Расписание · Вечер",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 85,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-landscape-requests": {
+      "title": "Пара · Заявки · Вечер",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 34,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-landscape-students": {
+      "title": "Пара · Ученики · Вечер",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 58,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-landscape-ledger": {
+      "title": "Пара · Табель · Вечер",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 174,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-landscape-student": {
+      "title": "Пара · Мои занятия · Вечер",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 78,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-landscape-family": {
+      "title": "Пара · Кабинет родителя · Вечер",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 25,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "glass-landscape": {
+      "title": "Пара · Сегодня · Стекло",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 14,
+        "items": []
+      }
+    },
+    "glass-landscape-week": {
+      "title": "Пара · Расписание · Стекло",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 71,
+        "excluded": 12,
+        "items": []
+      }
+    },
+    "glass-landscape-requests": {
+      "title": "Пара · Заявки · Стекло",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 21,
+        "excluded": 11,
+        "items": []
+      }
+    },
+    "glass-landscape-students": {
+      "title": "Пара · Ученики · Стекло",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 45,
+        "excluded": 11,
+        "items": []
+      }
+    },
+    "glass-landscape-ledger": {
+      "title": "Пара · Табель · Стекло",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 160,
+        "excluded": 12,
+        "items": []
+      }
+    },
+    "glass-landscape-student": {
+      "title": "Пара · Мои занятия · Стекло",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 67,
+        "excluded": 11,
+        "items": []
+      }
+    },
+    "glass-landscape-family": {
+      "title": "Пара · Кабинет родителя · Стекло",
+      "width": 844,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 19,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "mint-tablet": {
+      "title": "Пара · Сегодня · Мята",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 99,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-tablet-week": {
+      "title": "Пара · Расписание · Мята",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 85,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-tablet-requests": {
+      "title": "Пара · Заявки · Мята",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 34,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-tablet-students": {
+      "title": "Пара · Ученики · Мята",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 66,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-tablet-ledger": {
+      "title": "Пара · Табель · Мята",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 174,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-tablet-student": {
+      "title": "Пара · Мои занятия · Мята",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 78,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-tablet-family": {
+      "title": "Пара · Кабинет родителя · Мята",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 25,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-tablet": {
+      "title": "Пара · Сегодня · Ритм",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 96,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "tempo-tablet-week": {
+      "title": "Пара · Расписание · Ритм",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 84,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-tablet-requests": {
+      "title": "Пара · Заявки · Ритм",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 33,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-tablet-students": {
+      "title": "Пара · Ученики · Ритм",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 57,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-tablet-ledger": {
+      "title": "Пара · Табель · Ритм",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 173,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-tablet-student": {
+      "title": "Пара · Мои занятия · Ритм",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 78,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-tablet-family": {
+      "title": "Пара · Кабинет родителя · Ритм",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 25,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-tablet": {
+      "title": "Пара · Сегодня · Вечер",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 93,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "dusk-tablet-week": {
+      "title": "Пара · Расписание · Вечер",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 85,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-tablet-requests": {
+      "title": "Пара · Заявки · Вечер",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 34,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-tablet-students": {
+      "title": "Пара · Ученики · Вечер",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 66,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-tablet-ledger": {
+      "title": "Пара · Табель · Вечер",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 174,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-tablet-student": {
+      "title": "Пара · Мои занятия · Вечер",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 78,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-tablet-family": {
+      "title": "Пара · Кабинет родителя · Вечер",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 25,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "glass-tablet": {
+      "title": "Пара · Сегодня · Стекло",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 14,
+        "items": []
+      }
+    },
+    "glass-tablet-week": {
+      "title": "Пара · Расписание · Стекло",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 71,
+        "excluded": 12,
+        "items": []
+      }
+    },
+    "glass-tablet-requests": {
+      "title": "Пара · Заявки · Стекло",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 21,
+        "excluded": 11,
+        "items": []
+      }
+    },
+    "glass-tablet-students": {
+      "title": "Пара · Ученики · Стекло",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 45,
+        "excluded": 11,
+        "items": []
+      }
+    },
+    "glass-tablet-ledger": {
+      "title": "Пара · Табель · Стекло",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 160,
+        "excluded": 12,
+        "items": []
+      }
+    },
+    "glass-tablet-student": {
+      "title": "Пара · Мои занятия · Стекло",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 67,
+        "excluded": 11,
+        "items": []
+      }
+    },
+    "glass-tablet-family": {
+      "title": "Пара · Кабинет родителя · Стекло",
+      "width": 768,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 19,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "mint-laptop": {
+      "title": "Пара · Сегодня · Мята",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 99,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-laptop-week": {
+      "title": "Пара · Расписание · Мята",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 85,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-laptop-requests": {
+      "title": "Пара · Заявки · Мята",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 34,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-laptop-students": {
+      "title": "Пара · Ученики · Мята",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 58,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-laptop-ledger": {
+      "title": "Пара · Табель · Мята",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 182,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-laptop-student": {
+      "title": "Пара · Мои занятия · Мята",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 78,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-laptop-family": {
+      "title": "Пара · Кабинет родителя · Мята",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 25,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-laptop": {
+      "title": "Пара · Сегодня · Ритм",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 92,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "tempo-laptop-week": {
+      "title": "Пара · Расписание · Ритм",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 84,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-laptop-requests": {
+      "title": "Пара · Заявки · Ритм",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 33,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-laptop-students": {
+      "title": "Пара · Ученики · Ритм",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 57,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-laptop-ledger": {
+      "title": "Пара · Табель · Ритм",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 181,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-laptop-student": {
+      "title": "Пара · Мои занятия · Ритм",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 78,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-laptop-family": {
+      "title": "Пара · Кабинет родителя · Ритм",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 25,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-laptop": {
+      "title": "Пара · Сегодня · Вечер",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 93,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "dusk-laptop-week": {
+      "title": "Пара · Расписание · Вечер",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 85,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-laptop-requests": {
+      "title": "Пара · Заявки · Вечер",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 34,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-laptop-students": {
+      "title": "Пара · Ученики · Вечер",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 58,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-laptop-ledger": {
+      "title": "Пара · Табель · Вечер",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 182,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-laptop-student": {
+      "title": "Пара · Мои занятия · Вечер",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 78,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-laptop-family": {
+      "title": "Пара · Кабинет родителя · Вечер",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 25,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "glass-laptop": {
+      "title": "Пара · Сегодня · Стекло",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 83,
+        "excluded": 15,
+        "items": []
+      }
+    },
+    "glass-laptop-week": {
+      "title": "Пара · Расписание · Стекло",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 71,
+        "excluded": 13,
+        "items": []
+      }
+    },
+    "glass-laptop-requests": {
+      "title": "Пара · Заявки · Стекло",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 21,
+        "excluded": 12,
+        "items": []
+      }
+    },
+    "glass-laptop-students": {
+      "title": "Пара · Ученики · Стекло",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 45,
+        "excluded": 12,
+        "items": []
+      }
+    },
+    "glass-laptop-ledger": {
+      "title": "Пара · Табель · Стекло",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 168,
+        "excluded": 13,
+        "items": []
+      }
+    },
+    "glass-laptop-student": {
+      "title": "Пара · Мои занятия · Стекло",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 67,
+        "excluded": 11,
+        "items": []
+      }
+    },
+    "glass-laptop-family": {
+      "title": "Пара · Кабинет родителя · Стекло",
+      "width": 1024,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 19,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "mint-wide": {
+      "title": "Пара · Сегодня · Мята",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 107,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-wide-week": {
+      "title": "Пара · Расписание · Мята",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 89,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-wide-requests": {
+      "title": "Пара · Заявки · Мята",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 38,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-wide-students": {
+      "title": "Пара · Ученики · Мята",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 62,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-wide-ledger": {
+      "title": "Пара · Табель · Мята",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 186,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-wide-student": {
+      "title": "Пара · Мои занятия · Мята",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 82,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "mint-wide-family": {
+      "title": "Пара · Кабинет родителя · Мята",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 29,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-wide": {
+      "title": "Пара · Сегодня · Ритм",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 101,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "tempo-wide-week": {
+      "title": "Пара · Расписание · Ритм",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 89,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-wide-requests": {
+      "title": "Пара · Заявки · Ритм",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 38,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-wide-students": {
+      "title": "Пара · Ученики · Ритм",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 62,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-wide-ledger": {
+      "title": "Пара · Табель · Ритм",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 186,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-wide-student": {
+      "title": "Пара · Мои занятия · Ритм",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 82,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "tempo-wide-family": {
+      "title": "Пара · Кабинет родителя · Ритм",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 29,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-wide": {
+      "title": "Пара · Сегодня · Вечер",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 99,
+        "excluded": 6,
+        "items": []
+      }
+    },
+    "dusk-wide-week": {
+      "title": "Пара · Расписание · Вечер",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 87,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-wide-requests": {
+      "title": "Пара · Заявки · Вечер",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 36,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-wide-students": {
+      "title": "Пара · Ученики · Вечер",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 60,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-wide-ledger": {
+      "title": "Пара · Табель · Вечер",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 184,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-wide-student": {
+      "title": "Пара · Мои занятия · Вечер",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 80,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "dusk-wide-family": {
+      "title": "Пара · Кабинет родителя · Вечер",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 27,
+        "excluded": 0,
+        "items": []
+      }
+    },
+    "glass-wide": {
+      "title": "Пара · Сегодня · Стекло",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 89,
+        "excluded": 16,
+        "items": []
+      }
+    },
+    "glass-wide-week": {
+      "title": "Пара · Расписание · Стекло",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 73,
+        "excluded": 14,
+        "items": []
+      }
+    },
+    "glass-wide-requests": {
+      "title": "Пара · Заявки · Стекло",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 23,
+        "excluded": 13,
+        "items": []
+      }
+    },
+    "glass-wide-students": {
+      "title": "Пара · Ученики · Стекло",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 47,
+        "excluded": 13,
+        "items": []
+      }
+    },
+    "glass-wide-ledger": {
+      "title": "Пара · Табель · Стекло",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 170,
+        "excluded": 14,
+        "items": []
+      }
+    },
+    "glass-wide-student": {
+      "title": "Пара · Мои занятия · Стекло",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 69,
+        "excluded": 11,
+        "items": []
+      }
+    },
+    "glass-wide-family": {
+      "title": "Пара · Кабинет родителя · Стекло",
+      "width": 1920,
+      "bad": [],
+      "short": [],
+      "contrast": {
+        "checked": 21,
+        "excluded": 6,
+        "items": []
+      }
+    }
+  }
+}

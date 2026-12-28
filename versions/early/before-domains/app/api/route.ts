@@ -1,0 +1,338 @@
+import { NextRequest, NextResponse } from "next/server";
+import { createClient } from "@supabase/supabase-js";
+import {
+  tx,
+  DB,
+  ok,
+  demo,
+  sim,
+  env,
+  same,
+  str,
+  digest,
+  Problem,
+} from "../../lib/db";
+import { apply, execute, invite, Input } from "../../lib/actions";
+import { slots, person, lessons } from "../../lib/schedule";
+import { bot, connect, miniId, update } from "../../lib/bot";
+import { deliver, telegram } from "../../lib/notices";
+export const dynamic = "force-dynamic";
+const headers = { "Cache-Control": "private, no-store" };
+const res = (r: unknown, status = 200) =>
+  NextResponse.json(r ?? {}, { status, headers });
+async function snapshot(d: DB, id: string) {
+  const me = await person(d, id),
+    t = me.role === "teacher",
+    side = t ? "teacher" : "student";
+  const cards = await d.rows(
+    `select r.teacher,r.student,r.homework,${t ? "r.notes,r.price,p.contact,p.chat is not null linked," : ""} p.name, t.info->>'subject' subject from roster r join people t on t.id=r.teacher join people p on p.id=r.${t ? "student" : "teacher"} where r.${side}=$1 order by p.name`,
+    [id],
+  );
+  const teachers = t ? [me] : [];
+  if (!t)
+    for (const card of cards) teachers.push(await person(d, card.teacher));
+  const free = [];
+  for (const p of teachers)
+    if (t || p.info.publish) free.push(...(await slots(d, p)));
+  return {
+    demo,
+    sim,
+    now: d.now.toISO(),
+    zone: me.zone,
+    me,
+    cards,
+    teachers: teachers.map((p) => ({
+      id: p.id,
+      name: p.name,
+      slug: p.slug,
+      zone: p.zone,
+      info: { ...p.info, place: undefined },
+    })),
+    slots: free,
+    lessons: await lessons(d, id, t),
+    payments: await d.rows(
+      "select id,teacher,student,amount,paid::text from payments where " +
+        side +
+        "=$1 order by paid desc",
+      [id],
+    ),
+    messages: sim
+      ? await d.rows(
+          "select id,kind,body,buttons,due,delivery,lesson from notices where recipient=$1 and delivery='mock' order by due desc,ctid desc limit 60",
+          [id],
+        )
+      : [],
+    changes: t
+      ? await d.rows("select * from changes where actor=$1 order by at desc", [
+          id,
+        ])
+      : [],
+  };
+}
+async function booking(d: DB, x: Input) {
+  const q = await d.one(
+    "select id from people where slug=$1 and role='teacher' and (info->>'publish')::boolean",
+    [x.slug],
+  );
+  ok(q, "Страница недоступна", 404);
+  const t = await person(d, q.id);
+  return {
+    demo,
+    sim,
+    now: d.now.toISO(),
+    teacher: {
+      id: t.id,
+      name: t.name,
+      slug: t.slug,
+      zone: t.zone,
+      info: { ...t.info, place: undefined },
+    },
+    slots: (await slots(d, t)).filter(
+      (s) => Date.parse(s.start) > +d.now + 1800000,
+    ),
+  };
+}
+async function status(d: DB, x: Input) {
+  const direct = await d.who(str(x.token), "status");
+  const token = direct || (await d.who(str(x.token), "receipt"));
+  ok(token, "Срок ссылки истёк. Свяжитесь с преподавателем.", 410);
+  const l = await d.one(
+    `select l.id,l.teacher,l.subject,l.status,l.begins,l.expires,l.reply,l.proposal,l.proposer,l.version,l.reason,l.minutes,l.rate,t.slug,t.name,t.zone,l.student=$2 own
+ from lessons l join people t on t.id=l.teacher where l.id=$1`,
+    [token.lesson, token.person],
+  );
+  if (x.action === "status")
+    return {
+      ...l,
+      now: d.now.toISO(),
+      canBind: !!direct,
+      linked: (await person(d, token.person)).linked,
+    };
+  ok(l.own, "Для ответа войдите в свой кабинет");
+  if (x.action === "statusBind") {
+    ok(direct);
+    return invite(d, token.person);
+  }
+  ok(["yes", "cancel", "move", "keep"].includes(x.cmd));
+  return execute(d, await person(d, token.person), {
+    action: x.cmd,
+    id: l.id,
+    version: x.version,
+  });
+}
+async function call(d: DB, x: Input, session: string, ip: string) {
+  const id = (await d.who(session))?.person;
+  if (x.action === "state") {
+    await deliver(d);
+    return id ? snapshot(d, id) : { demo, sim, me: null };
+  }
+  if (x.action === "public") {
+    const student = id ? await person(d, id) : undefined;
+    return {
+      ...(await booking(d, x)),
+      viewer:
+        student?.role === "student"
+          ? { name: student.name, contact: student.contact }
+          : null,
+    };
+  }
+  if (x.action === "logout") {
+    await d.rows("delete from tokens where digest=$1", [digest(session)]);
+    return {};
+  }
+  const guest = x.action === "apply" && !!x.guest;
+  const external =
+    guest || ["status", "statusBind", "statusReply"].includes(x.action);
+  if (!external) ok(id, "Войдите заново", 401);
+  const scope = external ? "external:" + digest(x.token || ip) : id;
+  const key = scope + ":" + x.action + ":" + str(x.key, 80);
+  const old = await d.one("select result from processed where key=$1", [key]);
+  if (old) return old.result;
+  let result: any = {};
+  if (guest) {
+    await d.throttle("guest:" + ip, 12);
+    const student = id ? await person(d, id) : undefined;
+    result = await apply(
+      d,
+      x,
+      student?.role === "student" ? student : undefined,
+    );
+  } else if (external) {
+    result = await status(d, x);
+  } else {
+    const me = await person(d, id);
+    if (x.action === "bind") {
+      if (x.student) {
+        ok(
+          me.role === "teacher" &&
+            (await d.one(
+              "select 1 from roster where teacher=$1 and student=$2",
+              [id, x.student],
+            )),
+        );
+        // Only a new, unregistered pupil may receive a teacher-generated sign-in link.
+        ok(
+          !(await d.one(
+            "select 1 from auth.users where id=$1 union all select 1 from roster where student=$1 and teacher<>$2",
+            [x.student, id],
+          )),
+          "У ученика есть аккаунт. Подключение доступно в его кабинете.",
+          409,
+        );
+      }
+      result = await invite(d, x.student || id);
+    } else if (x.action === "bot") {
+      ok(sim && me.linked);
+      const allowed = [
+        "menu",
+        "next",
+        "book",
+        "progress",
+        "today",
+        "requests",
+        "marks",
+      ];
+      if (!allowed.includes(x.command))
+        ok(
+          await d.one(
+            "select 1 from notices where recipient=$1 and delivery='mock' and buttons @> $2::jsonb",
+            [id, JSON.stringify([{ key: x.command }])],
+          ),
+        );
+      await bot(d, me, str(x.command));
+    } else if (x.action === "copy") {
+      const row = await d.one(
+        "select body from notices n join lessons l on l.id=n.lesson where l.teacher=$1 and l.id=$2 and kind in ('invite','move') order by n.version desc limit 1",
+        [id, x.id],
+      );
+      ok(row);
+      const tok = await d.token(
+        "receipt",
+        (await d.one("select student from lessons where id=$1", [x.id]))
+          .student,
+        x.id,
+        4320,
+      );
+      result = { text: row.body + " " + env.SITE_URL + "/status#" + tok };
+    } else result = await execute(d, me, x);
+  }
+  if (!["status", "preview", "copy", "bind", "statusBind"].includes(x.action))
+    await d.rows("insert into processed(key,result)values($1,$2)", [
+      key,
+      result,
+    ]);
+  await deliver(d);
+  return result;
+}
+async function worker(req: NextRequest) {
+  ok(
+    same(
+      req.headers.get("authorization"),
+      env.CRON_SECRET ? "Bearer " + env.CRON_SECRET : undefined,
+    ),
+  );
+  let count = 0;
+  for (let i = 0; i < 30; i++) {
+    const n = await tx((d) => deliver(d, true));
+    if (n === 0) break;
+    count += n;
+  }
+  return res({ count });
+}
+export async function GET(req: NextRequest) {
+  try {
+    return await worker(req);
+  } catch {
+    return res({ error: "Недоступно" }, 403);
+  }
+}
+export async function POST(req: NextRequest) {
+  try {
+    const ip = (env.VERCEL ? req.headers.get("x-real-ip") : null) || "local";
+    ok(
+      !demo ||
+        /^(127\.0\.0\.1|localhost):\d+$/.test(req.headers.get("host") || ""),
+    );
+    ok(req.headers.get("content-type")?.startsWith("application/json"));
+    const raw = await req.text();
+    ok(raw.length < 64000, "Слишком большой запрос", 413);
+    const x: Input = JSON.parse(raw);
+    if (req.nextUrl.searchParams.has("telegram")) {
+      ok(
+        !sim &&
+          env.BOT_TOKEN &&
+          same(
+            req.headers.get("x-telegram-bot-api-secret-token"),
+            env.WEBHOOK_SECRET,
+          ),
+      );
+      await tx((d) => update(d, x));
+      if (x.callback_query)
+        await telegram("answerCallbackQuery", {
+          callback_query_id: x.callback_query.id,
+        }).catch(() => {});
+      await tx((d) => deliver(d, true));
+      return res({ ok: true });
+    }
+    if (x.action === "tick") return await worker(req);
+    const origin = req.headers.get("origin");
+    ok(!origin || origin === env.SITE_URL);
+    const session = req.cookies.get("urok")?.value || "";
+    if (["login", "mini", "connect"].includes(x.action)) {
+      await tx((d) => d.throttle("login" + ip, demo ? 300 : 20));
+      let uid = "";
+      if (x.action === "login") {
+        const client = createClient(env.SUPABASE_URL!, env.SUPABASE_ANON_KEY!, {
+          auth: { persistSession: false, autoRefreshToken: false },
+        });
+        const { data, error } = await client.auth.signInWithPassword({
+          email: str(x.email),
+          password: str(x.password, 160),
+        });
+        ok(!error && data.user, "Проверьте почту и пароль.", 401);
+        uid = data.user.id;
+      }
+      const tok = await tx(async (d) => {
+        if (x.action === "mini") {
+          ok(!sim);
+          const p = await d.one("select id from people where chat=$1", [
+            miniId(str(x.initData, 5000)),
+          ]);
+          ok(p, "Сначала привяжите Telegram в настройках.");
+          uid = p.id;
+        }
+        if (x.action === "connect") {
+          ok(sim);
+          uid = await connect(d, str(x.code));
+          await deliver(d);
+        }
+        await person(d, uid);
+        return d.token("session", uid, null, 720);
+      });
+      const r = res({ ok: true });
+      r.cookies.set("urok", tok, {
+        httpOnly: true,
+        secure: !demo,
+        sameSite: "lax",
+        path: "/",
+        maxAge: 43200,
+      });
+      return r;
+    }
+    const result = await tx((d) => call(d, x, session, ip));
+    const r = res(result);
+    if (x.action === "logout") r.cookies.delete("urok");
+    return r;
+  } catch (e: any) {
+    if (e instanceof Problem) return res({ error: e.message }, e.code);
+    console.error(
+      "CRM",
+      e.code || e.name,
+      demo ? e.stack?.split("\n").slice(1, 4).join("\n") : "",
+    );
+    return res(
+      { error: "Проверьте данные и соединение. Попробуйте ещё раз." },
+      500,
+    );
+  }
+}

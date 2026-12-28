@@ -1,0 +1,46 @@
+00:00.401  blend            | Read blend: "/content/emotions.blend"
+POSE offline {'planted': 0.0, 'wrist': 0.0, 'grip': 0.0, 'end_error': 0.0, 'head_step_rad': 0.07604, 'head_travel_rad': 0.37776}
+POSE curious {'planted': 0.0, 'wrist': 0.11917, 'grip': 0.0, 'end_error': 0.0, 'head_step_rad': 0.07238, 'head_travel_rad': 0.24974}
+POSE happy {'planted': 0.0, 'wrist': 0.10494, 'grip': 0.0, 'end_error': 0.0, 'head_step_rad': 0.07032, 'head_travel_rad': 0.26092}
+00:00.674  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+CYCLES OPTIX ['Tesla T4']
+00:02.338  render           | Saved: '/content/preview/offline-01.png'
+FRAME offline 1
+00:03.238  render           | Saved: '/content/preview/offline-13.png'
+FRAME offline 13
+00:04.131  render           | Saved: '/content/preview/offline-24.png'
+FRAME offline 24
+00:05.041  render           | Saved: '/content/preview/offline-31.png'
+FRAME offline 31
+00:05.997  render           | Saved: '/content/preview/offline-40.png'
+FRAME offline 40
+00:07.402  render           | Saved: '/content/preview/offline-56.png'
+FRAME offline 56
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+00:09.749  render           | Saved: '/content/preview/curious-01.png'
+FRAME curious 1
+00:11.214  render           | Saved: '/content/preview/curious-11.png'
+FRAME curious 11
+00:12.588  render           | Saved: '/content/preview/curious-24.png'
+FRAME curious 24
+00:13.531  render           | Saved: '/content/preview/curious-32.png'
+FRAME curious 32
+00:14.473  render           | Saved: '/content/preview/curious-41.png'
+FRAME curious 41
+00:15.540  render           | Saved: '/content/preview/curious-56.png'
+FRAME curious 56
+00:17.230  render           | Saved: '/content/preview/happy-01.png'
+FRAME happy 1
+00:18.128  render           | Saved: '/content/preview/happy-07.png'
+FRAME happy 7
+00:19.001  render           | Saved: '/content/preview/happy-14.png'
+FRAME happy 14
+00:19.892  render           | Saved: '/content/preview/happy-21.png'
+FRAME happy 21
+00:20.782  render           | Saved: '/content/preview/happy-28.png'
+FRAME happy 28
+00:21.675  render           | Saved: '/content/preview/happy-56.png'
+FRAME happy 56
+PARA RENDER COMPLETE preview
+
+Blender quit

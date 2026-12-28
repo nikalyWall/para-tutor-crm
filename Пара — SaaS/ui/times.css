@@ -1,0 +1,57 @@
+.times {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+  font-size: 14px;
+  text-align: left;
+}
+.times :is(fieldset, legend) {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+}
+.times label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+.times select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  color: inherit;
+  background: var(--sheet, #202024);
+  border-radius: 10px;
+  border: 1px solid var(--line-t, #ffffff24);
+  padding: 12px;
+  font-size: 16px;
+}
+.times legend {
+  margin-bottom: 8px;
+  color: inherit;
+}
+.times .time-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+  gap: 6px;
+}
+.times .time-grid.formats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.times .time-grid button {
+  font-size: 14px;
+  line-height: 1.3;
+  min-height: 44px;
+  padding: 6px 4px;
+  border: 1px solid var(--line-t, #ffffff24);
+  border-radius: 10px;
+  font-variant-numeric: tabular-nums;
+  background: var(--sheet, #202024);
+  color: inherit;
+}
+.times .time-grid button:is([aria-pressed="true"], :hover) {
+  background: var(--highlight, #b4d5fc);
+  color: var(--inverse, #101218);
+}

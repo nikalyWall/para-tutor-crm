@@ -1,0 +1,128 @@
+import { Pool, PoolClient } from "pg";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { DateTime } from "luxon";
+export const env = process.env;
+export const demo =
+  env.LOCAL_DEMO === "1" &&
+  !env.VERCEL &&
+  /^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(env.SITE_URL || "") &&
+  /^postgres(ql)?:\/\/[^/]*@(127\.0\.0\.1|localhost):/.test(
+    env.DATABASE_URL || "",
+  );
+export const sim = demo && !env.BOT_TOKEN;
+const schema = demo && env.CRM_TEST === "1" ? "crm_test" : "public";
+const g = globalThis as typeof globalThis & { tutorPool?: Pool };
+export const pool = (g.tutorPool ??= new Pool({
+  connectionString: env.DATABASE_URL,
+  max: 4,
+  connectionTimeoutMillis: 7000,
+  idleTimeoutMillis: 5000,
+}));
+export class Problem extends Error {
+  constructor(
+    message: string,
+    public code = 400,
+  ) {
+    super(message);
+  }
+}
+export function ok(
+  test: unknown,
+  msg = "Действие недоступно для этого профиля",
+  code = 403,
+): asserts test {
+  if (!test) throw new Problem(msg, code);
+}
+export const digest = (s: string) =>
+  createHash("sha256").update(s).digest("hex");
+export function same(a?: string | null, b?: string) {
+  return (
+    !!a &&
+    !!b &&
+    timingSafeEqual(Buffer.from(digest(a)), Buffer.from(digest(b)))
+  );
+}
+export function str(v: unknown, max = 120, optional = false) {
+  ok(
+    typeof v === "string" && (optional || v.trim()) && v.length <= max,
+    "Проверьте текст поля, максимум " + max + " символов",
+    400,
+  );
+  return v.trim();
+}
+export function num(v: unknown, a: number, b: number) {
+  const n = Number(v);
+  ok(
+    Number.isInteger(n) && n >= a && n <= b,
+    "Введите целое число от " + a + " до " + b,
+    400,
+  );
+  return n;
+}
+export class DB {
+  now: DateTime = DateTime.utc();
+  constructor(public conn: PoolClient) {}
+  async rows(q: string, params: unknown[] = []) {
+    return (await this.conn.query(q, params)).rows;
+  }
+  async one(q: string, params: unknown[] = []) {
+    return (await this.rows(q, params))[0];
+  }
+  async token(
+    purpose: string,
+    person: string | null,
+    lesson: string | null,
+    minutes: number,
+  ) {
+    const raw = randomBytes(24).toString("base64url");
+    await this.rows(
+      "insert into tokens values($1,$2,$3,$4,now()+$5*interval '1 minute')",
+      [digest(raw), purpose, person, lesson, minutes],
+    );
+    return raw;
+  }
+  async who(raw: string, purpose = "session") {
+    return this.one(
+      "select * from tokens where digest=$1 and purpose=$2 and until_ts>now()",
+      [digest(raw), purpose],
+    );
+  }
+  async throttle(key: string, max: number) {
+    const r = await this.one(
+      "insert into limits(key) values($1) on conflict(key) do update set hits=limits.hits+1 returning hits",
+      [digest(key + ":" + Math.floor(Date.now() / 600000))],
+    );
+    ok(r.hits <= max, "Много попыток. Попробуйте через 10 минут.", 429);
+  }
+}
+export async function tx<T>(fn: (d: DB) => Promise<T>) {
+  const c = await pool.connect(),
+    d = new DB(c);
+  try {
+    await c.query("begin");
+    await c.query("set local search_path = " + schema + ",extensions");
+    await c.query("select pg_advisory_xact_lock($1)", [
+      schema === "public" ? 47421 : 47422,
+    ]);
+    if (demo) {
+      const clock = await d.one("select stamp from demo_clock where id=1");
+      if (clock?.stamp)
+        d.now = DateTime.fromJSDate(clock.stamp, { zone: "utc" });
+    }
+    await d.rows(
+      "update lessons set status='expired',version=version+1 where status='request' and expires<=$1",
+      [d.now.toISO()],
+    );
+    const r = await fn(d);
+    await c.query("commit");
+    return r;
+  } catch (e: any) {
+    await c.query("rollback");
+    if (e.code === "23P01")
+      throw new Problem("Это время уже занято. Выберите другой интервал.", 409);
+    if (e.code === "22P02") throw new Problem("Проверьте идентификатор записи");
+    throw e;
+  } finally {
+    c.release();
+  }
+}

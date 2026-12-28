@@ -1,0 +1,11 @@
+{
+  "tests": [
+    "December and January in a single week",
+    "no invented openings, no expired times and no overlaps",
+    "reserved slots affect availability without changing lesson totals",
+    "days off override old offers, teacher isolation",
+    "client locale, daylight saving gap, both occurrences of a repeated hour",
+    "week bucket follows the calendar date where the teacher lives",
+    "Russian inflections"
+  ]
+}

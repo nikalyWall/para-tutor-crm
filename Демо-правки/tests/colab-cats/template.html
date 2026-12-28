@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Как двигается котёнок в «Паре» · Проверка CRM</title>
+  <style>
+    $fonts
+    * { box-sizing: border-box }
+    :root { --ink: #123f36; --soft: #48665e; --green: #115849; --line: #cddcd2; --paper: #fffcf5 }
+    body { margin: 0; color: var(--ink); background: #f7f5ed; font: 16px/1.53 Manrope, system-ui, sans-serif }
+    main { width: min(1110px, 91%); margin: 0 auto; padding-block: 28px 56px }
+    header, .logo, nav, .facts, .dialog-head { display: flex; align-items: center }
+    header, .dialog-head { justify-content: space-between; gap: 12px }
+    header { border-bottom: 1px solid var(--line); padding-bottom: 18px; font-size: 14px; color: var(--soft) }
+    .logo { font-size: 25px; letter-spacing: -.05em; font-weight: 780; gap: 10px; color: var(--ink) }
+    .logo img { width: 31px; height: 31px }
+    h1, h2, p, figure, dl, dd { margin: 0 }
+    h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; text-wrap: balance; line-height: 1.07; letter-spacing: -.045em }
+    h1 { margin: 36px 0 16px; font-size: clamp(38px, 5.2vw, 66px) }
+    h2 { font-size: clamp(29px, 3.4vw, 40px); margin: 0 0 16px }
+    p { max-width: 77ch; color: var(--soft); text-wrap: pretty }
+    .intro { font-size: clamp(16px,1.7vw,19px); max-width: 71ch }
+    .facts { align-items: start; gap: 28px; margin: 26px 0 30px }
+    .facts div { display: flex; flex-direction: column-reverse; gap: 3px }
+    dt { color: var(--soft); font-size: 14px }
+    dd { font-weight: 700; font-size: 27px; letter-spacing: -.045em; line-height: 1.16; font-variant-numeric: tabular-nums }
+    .gallery { padding: clamp(16px,3vw,32px); background: #dfede5; border-radius: 26px }
+    button { font: inherit; color: inherit; cursor: pointer; border: 0 }
+    nav { flex-wrap: wrap; gap: 7px }
+    nav button, .close { padding: 10px 16px; min-height: 44px; border-radius: 30px; background: var(--paper); font-size: 15px; font-weight: 620 }
+    nav button[aria-pressed="true"], .close { background: var(--green); color: white }
+    button:focus-visible { outline: 3px solid #884916; outline-offset: 3px }
+    nav button:hover, .close:hover { box-shadow: inset 0 0 0 2px #397a60 }
+    .panel p { color: #204e43; margin-top: 21px; max-width: none }
+    .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.69fr); align-items: start; gap: clamp(14px,2.1vw,28px); margin: 18px 0 }
+    img { display: block; width: 100%; height: auto }
+    .zoom { display: block; width: 100%; padding: 0; border-radius: 15px; overflow: hidden; box-shadow: 0 0 0 1px #15463620, 0 6px 18px #364d3910; cursor: zoom-in }
+    .zoom:hover { box-shadow: 0 0 0 2px #42886c }
+    figcaption, .hint, footer { font-size: 14px; color: var(--soft) }
+    figcaption { margin: 0 0 8px; font-weight: 600 }
+    .twocol { margin: 40px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px,4vw,52px) }
+    .sample { padding: 20px; display: flex; gap: 10px; text-align: center; border-radius: 18px; background: white; margin-bottom: 15px }
+    .sample figure { flex: 1; min-width: 0 }
+    .sample img { margin: 0 auto; width: min(100%, 140px) }
+    .sample figcaption { margin: 7px 0 0; font-variant-numeric: tabular-nums }
+    .twocol .zoom { margin-bottom: 15px }
+    .results { border-top: 1px solid var(--line); padding-top: 30px }
+    table { text-align: left; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; border-collapse: collapse }
+    th, td { padding: 10px 9px; border-bottom: 1px solid var(--line) }
+    th { font-weight: 660 }
+    thead th { background: #e6ede5; color: #37594d }
+    th:first-child { white-space: nowrap }
+    .results p + p { margin-top: 14px }
+    footer { border-top: 1px solid var(--line); padding-top: 20px }
+    dialog { background: var(--paper); color: var(--ink); border: 0; width: fit-content; max-width: 96vw; max-height: 96dvh; padding: 12px; border-radius: 18px; overflow: auto }
+    dialog::backdrop { background: #062620cc }
+    .dialog-head { font-size: 14px; margin-bottom: 10px }
+    .pan { max-width: 90vw; max-height: 74dvh; overflow: auto; overscroll-behavior: contain }
+    dialog img { width: auto; max-width: 90vw; max-height: 78dvh; border-radius: 8px; margin: auto; cursor: zoom-in }
+    dialog img.full { max-width: none; max-height: none; cursor: zoom-out }
+    @media (max-width: 760px) {
+      main { max-width: 565px; padding-block: 15px 32px }
+      header { font-size: 12px; padding-bottom: 12px }
+      h1 { margin-top: 25px }
+      .gallery { margin-inline: -5px; border-radius: 18px }
+      .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 21px 0 }
+      dt { font-size: 12px }
+      dd { font-size: 23px }
+      nav { gap: 6px }
+      nav button { font-size: 13px; padding: 8px 11px }
+      .pair, .twocol { display: flex; flex-direction: column; gap: 22px }
+      .twocol { margin: 28px 0 }
+      .pair figure { width: 100% }
+      .pair figure:first-child { max-width: 278px; align-self: center }
+      .results { padding-top: 21px }
+      table { font-size: clamp(11px,3.3vw,14px) }
+      th, td { padding: 10px 3px }
+      .sample { padding: 12px 7px; gap: 4px }
+      figcaption, .hint, footer { font-size: 13px }
+    }
+    @media print {
+      body { background: white }
+      nav, .hint { display: none }
+      .twocol, .gallery { break-inside: avoid }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header><span class="logo">$mark Пара</span><span>Проверка CRM · 28 декабря 2026</span></header>
+    <h1>Котёнок на телефоне и ПК</h1>
+    <p class="intro">В Chrome котёнок двигается и при повторном поиске. На повёрнутом телефоне пауза видна сразу. Если анимация недоступна, подсказку сопровождает статичная картинка.</p>
+    <dl class="facts">
+      <div><dt>размеров экрана</dt><dd>7</dd></div>
+      <div><dt>сценариев пройдено</dt><dd>$checks из $checks</dd></div>
+      <div><dt>серий снимков проверено</dt><dd>$series из $series</dd></div>
+    </dl>
+    <section class="gallery" aria-label="Снимки интерфейса">
+      <nav aria-label="Состояние кабинета">$controls</nav>
+      <div aria-live="polite">$panels</div>
+      <p class="hint">Нажмите на снимок, чтобы рассмотреть его крупнее. Все изображения сделаны в браузере в Colab.</p>
+    </section>
+    <section class="twocol" aria-label="Что изменилось">
+      <div>
+        <h2>Повторный поиск</h2>
+        <div class="sample">$samples</div>
+        <p>Раньше при втором пустом поиске Chrome показывал последний кадр. Теперь CRM дожидается готовности картинки и запускает движение с начала. Над текстом показаны три момента одного повтора.</p>
+      </div>
+      <div>
+        <h2>Телефон на боку</h2>
+        <button type="button" class="zoom">$landscape</button>
+        <p>На экране 844 × 390 вся фигура и кнопка паузы видны без прокрутки. Во всех $rotation проверках с разными размерами окна кнопка оставалась доступной для касания.</p>
+      </div>
+    </section>
+    <section class="twocol results" aria-label="Как проверяли">
+      <div>
+        <h2>Результаты по экранам</h2>
+        <table>
+          <thead><tr><th>Размер</th><th>Ввод</th><th>Сценарии</th><th>Серии</th></tr></thead>
+          <tbody>$rows</tbody>
+        </table>
+      </div>
+      <div>
+        <h2>Что проверяли</h2>
+        <p>На каждом экране проверили поиск, потерю и возврат связи, офлайн-страницу, ввод в форме, паузу при входе и пробный день. На телефоне и ноутбуке добавили кабинет ученика и отсутствие файла в кэше.</p>
+        <p>По $captures снимкам области котёнка проверили движение и остановку. В $still сериях со сниженным движением, паузой или запасной картинкой котёнок оставался неподвижным.</p>
+        <p>Отдельно проверили $network переподключений, в том числе 12 кратких возвратов сигнала. Автоматический повтор ждёт 350 мс, а ручной доступен сразу.</p>
+      </div>
+    </section>
+    <footer>Chrome $chrome в Google Colab · Сравнение кадров на $gpu. Проверены интерфейс CRM с учебными ответами сервера, кэш PWA и автономный HTML. Размеры экранов, касания и мышь эмулировались. Физические телефоны, Safari, реальная база и публичный сайт в эту проверку не входили.</footer>
+  </main>
+  <dialog aria-labelledby="picture-title">
+    <div class="dialog-head"><span id="picture-title"></span><button type="button" class="close" autofocus>Закрыть</button></div>
+    <div class="pan"><img alt=""></div>
+  </dialog>
+  <script>
+    const panels = document.querySelectorAll(".panel");
+    const choices = document.querySelectorAll("[aria-controls]");
+    for (const choice of choices) {
+      choice.addEventListener("click", () => {
+        for (const item of choices) item.setAttribute("aria-pressed", String(item === choice));
+        for (const panel of panels) panel.hidden = panel.id !== choice.getAttribute("aria-controls");
+      });
+    }
+    const modal = document.querySelector("dialog");
+    const full = modal.querySelector("img");
+    for (const zoom of document.querySelectorAll(".zoom")) {
+      const shot = zoom.querySelector("img");
+      zoom.setAttribute("aria-label", "Увеличить снимок. " + shot.alt);
+      zoom.addEventListener("click", () => {
+        full.classList.remove("full");
+        full.src = shot.src;
+        full.alt = shot.alt;
+        modal.querySelector("span").textContent = shot.alt;
+        modal.showModal();
+      });
+    }
+    full.addEventListener("click", () => full.classList.toggle("full"));
+    modal.querySelector(".close").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", event => {
+      if (event.target === modal) modal.close();
+    });
+  </script>
+</body>
+<!-- Manrope
+$license
+-->
+</html>

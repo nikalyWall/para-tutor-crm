@@ -1,0 +1,43 @@
+{
+  "name": "urok",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack -H 127.0.0.1 -p 8765",
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1 -p 8765",
+    "seed": "tsx scripts/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/test.mjs",
+    "e2e": "node scripts/test.mjs --browser",
+    "worker": "node scripts/worker.mjs",
+    "screens": "tsx tests/screens.ts",
+    "test:cloud": "tsx tests/cloud.ts",
+    "test:navigation": "tsx tests/navigation.ts",
+    "services": "sh scripts/services.sh",
+    "setup": "node scripts/env.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@supabase/supabase-js": "^2.121.0",
+    "lucide-react": "^1.96.0",
+    "luxon": "^3.7.2",
+    "next": "^16.5.3",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^24.19.5",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "supabase": "^3.8.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

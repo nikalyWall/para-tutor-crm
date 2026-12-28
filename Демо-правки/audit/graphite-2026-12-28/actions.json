@@ -1,0 +1,794 @@
+{
+  "checks": {
+    "browser": "159.0.8154.112",
+    "cases": [
+      {
+        "key": "mint-phone",
+        "steps": [
+          "favorite and isolated storage",
+          "cat motion preference",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 8,
+            "excluded": 8,
+            "items": []
+          },
+          "finder": {
+            "checked": 1,
+            "excluded": 14,
+            "items": []
+          },
+          "student-work": {
+            "checked": 80,
+            "excluded": 0,
+            "items": []
+          },
+          "family-work": {
+            "checked": 42,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 44,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "tempo-phone",
+        "steps": [
+          "favorite and isolated storage",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 16,
+            "excluded": 0,
+            "items": []
+          },
+          "finder": {
+            "checked": 1,
+            "excluded": 14,
+            "items": []
+          },
+          "student-work": {
+            "checked": 80,
+            "excluded": 0,
+            "items": []
+          },
+          "family-work": {
+            "checked": 42,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 44,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "dusk-phone",
+        "steps": [
+          "favorite and isolated storage",
+          "cat motion preference",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 8,
+            "excluded": 8,
+            "items": []
+          },
+          "finder": {
+            "checked": 11,
+            "excluded": 4,
+            "items": []
+          },
+          "student-work": {
+            "checked": 80,
+            "excluded": 0,
+            "items": []
+          },
+          "family-work": {
+            "checked": 42,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 44,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "glass-phone",
+        "steps": [
+          "favorite and isolated storage",
+          "cat motion preference",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 8,
+            "excluded": 8,
+            "items": []
+          },
+          "finder": {
+            "checked": 1,
+            "excluded": 14,
+            "items": []
+          },
+          "student-work": {
+            "checked": 75,
+            "excluded": 5,
+            "items": []
+          },
+          "family-work": {
+            "checked": 42,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 44,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "mint-desktop",
+        "steps": [
+          "favorite and isolated storage",
+          "cat motion preference",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 8,
+            "excluded": 8,
+            "items": []
+          },
+          "finder": {
+            "checked": 15,
+            "excluded": 0,
+            "items": []
+          },
+          "student-work": {
+            "checked": 85,
+            "excluded": 0,
+            "items": []
+          },
+          "family-work": {
+            "checked": 47,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 50,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "tempo-desktop",
+        "steps": [
+          "favorite and isolated storage",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 8,
+            "excluded": 8,
+            "items": []
+          },
+          "finder": {
+            "checked": 1,
+            "excluded": 14,
+            "items": []
+          },
+          "student-work": {
+            "checked": 85,
+            "excluded": 0,
+            "items": []
+          },
+          "family-work": {
+            "checked": 47,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 50,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "dusk-desktop",
+        "steps": [
+          "favorite and isolated storage",
+          "cat motion preference",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 8,
+            "excluded": 8,
+            "items": []
+          },
+          "finder": {
+            "checked": 15,
+            "excluded": 0,
+            "items": []
+          },
+          "student-work": {
+            "checked": 83,
+            "excluded": 0,
+            "items": []
+          },
+          "family-work": {
+            "checked": 45,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 48,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "glass-desktop",
+        "steps": [
+          "favorite and isolated storage",
+          "cat motion preference",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 8,
+            "excluded": 8,
+            "items": []
+          },
+          "finder": {
+            "checked": 1,
+            "excluded": 14,
+            "items": []
+          },
+          "student-work": {
+            "checked": 78,
+            "excluded": 5,
+            "items": []
+          },
+          "family-work": {
+            "checked": 45,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 48,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "mint-small",
+        "steps": [
+          "favorite and isolated storage",
+          "cat motion preference",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 16,
+            "excluded": 0,
+            "items": []
+          },
+          "finder": {
+            "checked": 1,
+            "excluded": 14,
+            "items": []
+          },
+          "student-work": {
+            "checked": 80,
+            "excluded": 0,
+            "items": []
+          },
+          "family-work": {
+            "checked": 42,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 44,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "tempo-small",
+        "steps": [
+          "favorite and isolated storage",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 16,
+            "excluded": 0,
+            "items": []
+          },
+          "finder": {
+            "checked": 1,
+            "excluded": 14,
+            "items": []
+          },
+          "student-work": {
+            "checked": 80,
+            "excluded": 0,
+            "items": []
+          },
+          "family-work": {
+            "checked": 42,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 44,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "dusk-small",
+        "steps": [
+          "favorite and isolated storage",
+          "cat motion preference",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 16,
+            "excluded": 0,
+            "items": []
+          },
+          "finder": {
+            "checked": 11,
+            "excluded": 4,
+            "items": []
+          },
+          "student-work": {
+            "checked": 80,
+            "excluded": 0,
+            "items": []
+          },
+          "family-work": {
+            "checked": 42,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 44,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "glass-small",
+        "steps": [
+          "favorite and isolated storage",
+          "cat motion preference",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 8,
+            "excluded": 8,
+            "items": []
+          },
+          "finder": {
+            "checked": 1,
+            "excluded": 14,
+            "items": []
+          },
+          "student-work": {
+            "checked": 75,
+            "excluded": 5,
+            "items": []
+          },
+          "family-work": {
+            "checked": 42,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 44,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "mint-landscape",
+        "steps": [
+          "favorite and isolated storage",
+          "cat motion preference",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 16,
+            "excluded": 0,
+            "items": []
+          },
+          "finder": {
+            "checked": 1,
+            "excluded": 14,
+            "items": []
+          },
+          "student-work": {
+            "checked": 81,
+            "excluded": 0,
+            "items": []
+          },
+          "family-work": {
+            "checked": 43,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 46,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "tempo-landscape",
+        "steps": [
+          "favorite and isolated storage",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 8,
+            "excluded": 8,
+            "items": []
+          },
+          "finder": {
+            "checked": 1,
+            "excluded": 14,
+            "items": []
+          },
+          "student-work": {
+            "checked": 81,
+            "excluded": 0,
+            "items": []
+          },
+          "family-work": {
+            "checked": 43,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 45,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "dusk-landscape",
+        "steps": [
+          "favorite and isolated storage",
+          "cat motion preference",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 16,
+            "excluded": 0,
+            "items": []
+          },
+          "finder": {
+            "checked": 11,
+            "excluded": 4,
+            "items": []
+          },
+          "student-work": {
+            "checked": 81,
+            "excluded": 0,
+            "items": []
+          },
+          "family-work": {
+            "checked": 43,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 46,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      },
+      {
+        "key": "glass-landscape",
+        "steps": [
+          "favorite and isolated storage",
+          "cat motion preference",
+          "mark, switch style, undo",
+          "weekly navigation and exact time",
+          "finder, keyboard, homework",
+          "role permissions and teacher notes",
+          "directory, sorting, preset, partial payment, clear search",
+          "separate balances and two CSV downloads",
+          "invalid dates, empty result, reload, undo",
+          "accept request, verify student and parent",
+          "clear favorite"
+        ],
+        "screens": {
+          "slot": {
+            "checked": 8,
+            "excluded": 8,
+            "items": []
+          },
+          "finder": {
+            "checked": 1,
+            "excluded": 14,
+            "items": []
+          },
+          "student-work": {
+            "checked": 76,
+            "excluded": 5,
+            "items": []
+          },
+          "family-work": {
+            "checked": 43,
+            "excluded": 0,
+            "items": []
+          },
+          "payment": {
+            "checked": 10,
+            "excluded": 5,
+            "items": []
+          },
+          "invalid-dates": {
+            "checked": 44,
+            "excluded": 0,
+            "items": []
+          }
+        },
+        "errors": []
+      }
+    ],
+    "fails": []
+  },
+  "files": {
+    "Пара — четыре стиля.html": "86cfdbda13d987e1595033de08476034f2b99ff0a32fcb84c9100059ddeed7bf",
+    "Пара — пробный кабинет.html": "0ba0fed911667932228385838047985135ffa8a5becdd2ef3ad706ef25826acc",
+    "Пара — сравнение стилей.html": "ee8f0b334ed45b60a800ad4b25d1ccbf5ccc1c91f7d45590248f7936a468ebda"
+  },
+  "browser": "chrome-headless-shell"
+}

@@ -1,0 +1,381 @@
+html:not([data-kit]) .entrance {
+  background: #f4e8d5;
+  --accent: #216450;
+  --tone: #245f4e;
+  --ink: #193f35;
+  --muted: #596760;
+}
+.entrance .login:has(.kitten) {
+  overflow: hidden;
+  background: #fffcf5;
+  box-shadow:
+    0 20px 58px #68472717,
+    0 2px 6px #6649210b;
+}
+.cover:has(.kitten) {
+  background:
+    radial-gradient(ellipse at 60% 83%, #dcf5dc, transparent 58%), #b5e3cd;
+  color: #164b3c;
+  gap: 20px;
+}
+.entrance .login .cover :is(.brand, .cover-title span) {
+  color: inherit;
+}
+.entrance .login .book-mark {
+  background: currentColor;
+}
+.cover-title span {
+  position: relative;
+}
+.cover-title span:after {
+  content: "";
+  position: absolute;
+  inset: 96% -3% auto 0;
+  height: 12%;
+  border-top: 5px solid #388564;
+  border-radius: 60%;
+  transform: rotate(-3deg);
+}
+.cover .kitten {
+  width: 91%;
+  height: auto;
+}
+.role-start .account-list {
+  gap: 14px;
+}
+.role-start .account-list a.account {
+  --tile: #ffdfcf;
+  --edge: #ecc5b1;
+  --wash: #fff2e9;
+  background: var(--wash);
+  border-color: var(--edge);
+  box-shadow: 0 3px var(--edge);
+}
+.role-start .account-list a.account:nth-child(2) {
+  --tile: #ffe59d;
+  --edge: #ecd699;
+  --wash: #fff7dc;
+}
+.role-start .account-list a.account:nth-child(3) {
+  --tile: #bde8cf;
+  --edge: #add6bd;
+  --wash: #e5f6eb;
+}
+.role-start .account .role-icon {
+  width: clamp(44px, 13vw, 56px);
+  height: clamp(44px, 13vw, 56px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tile);
+  border-radius: 15px;
+}
+.role-start .role-icon img {
+  flex: none;
+  width: 136%;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+.role-start .account-list a.account > svg {
+  margin-left: auto;
+  background: #ffffffbf;
+  border-radius: 50%;
+  padding: 6px;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: var(--ink);
+}
+.role-start .account-list a.account:is(:hover, :focus-visible) {
+  background: var(--wash);
+  border-color: var(--tone);
+}
+.entrance :focus-visible {
+  outline: 3px solid #266953;
+  outline-offset: 4px;
+}
+.entrance .primary {
+  border-radius: 14px;
+  box-shadow: 0 3px #154331;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .role-start .account-list a.account,
+  .entrance .primary {
+    transition:
+      transform 0.16s,
+      box-shadow 0.16s,
+      border-color 0.16s;
+  }
+  .role-start .account-list a.account:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px var(--edge);
+  }
+  .role-start .account-list a.account:active,
+  .entrance .primary:active {
+    transform: translateY(2px);
+    box-shadow: none;
+  }
+}
+@media (max-width: 770px) {
+  .cover .kitten {
+    width: 57%;
+    max-height: 150px;
+  }
+  .entrance .login .cover {
+    gap: 0;
+    padding: 10px 12px 10px 22px;
+  }
+  .role-start .login .pad {
+    gap: 17px;
+  }
+}
+@media (max-width: 380px) {
+  .role-start.entrance {
+    padding: 10px;
+  }
+  .role-start .account-list a.account {
+    gap: 9px;
+    padding: 10px;
+  }
+  .role-start .account-list a.account > svg {
+    width: 24px;
+    height: 24px;
+    padding: 4px;
+  }
+  .entrance .login .cover .brand {
+    font-size: 23px;
+  }
+}
+.cover .kitten {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.75;
+  margin: auto auto 0;
+}
+.cover .kitten img {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  inset: 0;
+  max-height: none;
+  margin: 0;
+}
+.kitten::before {
+  content: "";
+  position: absolute;
+  bottom: 2%;
+  left: 23%;
+  width: 59%;
+  height: 13%;
+  background: radial-gradient(ellipse, #36684f55, transparent 71%);
+}
+.kitten .trail {
+  position: absolute;
+  bottom: 4%;
+  height: 9%;
+  inset-inline: 6%;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 22%,
+    #000 80%,
+    transparent
+  );
+  background:
+    radial-gradient(ellipse 7% 9% at 20% 65%, #639e8066 98%, transparent),
+    radial-gradient(ellipse 3% 7% at 70% 20%, #639e8077 98%, transparent);
+  background-size: 27% 100%;
+  animation: ground 1s linear infinite paused;
+}
+.kitten[data-walking="true"] .trail {
+  animation-play-state: running;
+}
+@keyframes ground {
+  to {
+    background-position: -36.9863% 0;
+  }
+}
+.cover .kitten-toggle {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 36px;
+  height: 36px;
+  min-height: 0;
+  border-radius: 50%;
+  border: 0;
+  background: #ffffff75;
+  color: #21523e;
+  padding: 0;
+}
+.cover .kitten-toggle:hover {
+  background: #fffcf5;
+}
+@media (max-width: 770px) {
+  .cover .kitten {
+    margin: 0;
+    aspect-ratio: 1.47;
+  }
+  .cover .kitten-toggle {
+    right: -6px;
+    bottom: -4px;
+    width: 28px;
+    height: 28px;
+  }
+}
+.kitten .school-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (max-width: 770px) {
+  .kitten .school-sky {
+    transform: translateY(-8%);
+  }
+}
+.role-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.role-start .role-heading h1 {
+  margin: 0;
+}
+.where-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 22px;
+  background: #d9f1e4;
+  color: #185541;
+  font-weight: 750;
+  font-size: 14px;
+  min-height: 44px;
+  padding: 8px 13px;
+}
+@media (hover: hover) {
+  .where-link:hover {
+    background: #bce6ce;
+  }
+}
+@media (max-width: 390px) {
+  .where-link {
+    font-size: 12px;
+    padding: 6px 9px;
+    gap: 4px;
+  }
+  .role-start .role-heading h1 {
+    font-size: 29px;
+  }
+}
+.family-flower {
+  float: right;
+  width: clamp(86px, 27%, 154px);
+  height: auto;
+  margin: -8px -12px 4px 6px;
+}
+.family-next {
+  display: flow-root;
+  overflow-wrap: anywhere;
+}
+.pagehead .section-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.section-heading img {
+  object-fit: contain;
+  flex: none;
+  margin-left: -9px;
+}
+.chalk:before,
+.hero:after,
+.family-flower,
+.course-art,
+.try-art,
+.guest-subject img {
+  filter: drop-shadow(0 7px 6px #082f2621);
+}
+html:not([data-kit]) .entrance.role-start {
+  background-image:
+    radial-gradient(ellipse at 18% 0%, #fff5dc, transparent 52%),
+    radial-gradient(ellipse at 98% 90%, #efdaba, transparent 48%);
+}
+.role-start .login .cover:has(.kitten) {
+  background-image:
+    radial-gradient(ellipse at 60% 83%, #dcf5dc, transparent 58%),
+    radial-gradient(#2c73591a 1px, transparent 1.4px);
+  background-size:
+    auto,
+    18px 18px;
+}
+.guest-idea {
+  background-image: radial-gradient(
+    ellipse at 5% 90%,
+    #276858,
+    transparent 54%
+  );
+}
+.guest-idea h2:after {
+  content: "";
+  display: block;
+  width: 130px;
+  max-width: 65%;
+  height: 13px;
+  border-top: 4px solid #ffd581;
+  border-radius: 50%;
+  transform: rotate(-4deg);
+  margin-top: 14px;
+}
+@media (max-width: 760px) {
+  .section-heading img {
+    width: 56px;
+    height: 40px;
+  }
+  .pagehead .section-heading {
+    gap: 2px;
+  }
+  .family-flower {
+    margin: 0 -10px 2px 2px;
+  }
+}
+@media (max-width: 390px) {
+  .section-heading img {
+    display: none;
+  }
+  .family-flower {
+    width: 70px;
+  }
+}
+
+/* The original illustrations are also the reduced-motion fallback. */
+@media (prefers-reduced-motion: no-preference) {
+  img[src="/bell.webp"] {
+    content: url("/bell-live.webp");
+  }
+  img[src="/bloom.webp"] {
+    content: url("/bloom-live.webp");
+  }
+  img[src="/pencils.webp"] {
+    content: url("/pencils-live.webp");
+  }
+  .chalk:before {
+    background-image: url("/bell-live.webp");
+  }
+  .hero:after {
+    background-image: url("/pencils-live.webp");
+  }
+  .role-start:has(.kitten[data-walking="false"]) .role-icon img,
+  .guest:has(.kitten[data-walking="false"]) .guest-subject img {
+    content: normal;
+  }
+}

@@ -1,0 +1,147 @@
+@scope (.p-pricing) {
+  :scope {
+    max-width: 1312px;
+    padding: 96px 32px 108px;
+    margin: auto;
+    color: #f6f6f8;
+    scroll-margin-top: 12px;
+  }
+  :scope .p-price-title {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  :scope .p-price-title p {
+    margin: 16px auto 0;
+    font-size: 18px;
+  }
+  :scope .p-prices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    text-align: left;
+  }
+  :scope article {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    background: #131315;
+    border: 1px solid #ffffff17;
+    border-radius: 20px;
+    padding: clamp(20px, 2.1vw, 32px);
+  }
+  :scope article[data-current="true"] {
+    border-color: #9accff;
+  }
+  :scope h3 {
+    font-family: inherit;
+    font-weight: 500;
+    font-size: 26px;
+    letter-spacing: -0.032em;
+    line-height: 1.2;
+    margin: 0 0 8px;
+  }
+  :scope .p-prices p {
+    font-size: 15px;
+    color: #bcbcc4;
+    line-height: 1.45;
+    margin: 0;
+    text-wrap: pretty;
+  }
+  :scope .p-rate {
+    font-size: clamp(30px, 3vw, 44px);
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  :scope .p-rate span {
+    font-size: 15px;
+    color: #bcbcc4;
+    letter-spacing: 0;
+  }
+  :scope ul {
+    list-style: none;
+    margin: 0;
+    padding: 24px 0 8px;
+    border-top: 1px solid #ffffff18;
+    display: grid;
+    gap: 12px;
+  }
+  :scope li {
+    display: flex;
+    align-items: start;
+    gap: 10px;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  :scope li svg {
+    color: #a9cdfd;
+    width: 17px;
+    height: 17px;
+    margin-top: 2px;
+    flex: none;
+  }
+  :scope .p-choose {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    background: #f3f4f7;
+    border-radius: 30px;
+    color: #141416;
+    padding: 12px 16px;
+    min-height: 48px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  :scope .p-choose:disabled {
+    opacity: 1;
+    background: #2a2a2e;
+    color: #d9dce3;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    :scope .p-choose:not(:disabled):hover {
+      opacity: 0.9;
+    }
+    :scope article {
+      transition: border-color 160ms ease;
+    }
+    :scope
+      article:not([data-current="true"]):has(.p-choose:not(:disabled):hover) {
+      border-color: #a9d1ff75;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :scope .p-choose {
+      transition:
+        opacity 160ms ease,
+        transform 160ms var(--ease, cubic-bezier(0.23, 1, 0.32, 1));
+    }
+    :scope .p-choose:active:not(:disabled) {
+      transform: scale(0.975);
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    :scope .p-choose svg {
+      transition: transform 160ms var(--ease, cubic-bezier(0.23, 1, 0.32, 1));
+    }
+    :scope .p-choose:hover svg {
+      transform: translate(2px, -2px);
+    }
+  }
+  @media (max-width: 900px) {
+    :scope .p-prices {
+      grid-template-columns: 1fr;
+    }
+    :scope {
+      padding: 80px 20px;
+      max-width: 600px;
+    }
+    :scope .p-price-title {
+      margin-bottom: 28px;
+    }
+    :scope article {
+      gap: 20px;
+    }
+  }
+}

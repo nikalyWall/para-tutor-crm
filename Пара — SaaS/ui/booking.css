@@ -1,0 +1,77 @@
+.teacher-page .booking {
+  max-width: 100%;
+  min-width: 0;
+  width: min(100%, 560px);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.teacher-page .booking:not([data-open="false"]) {
+  padding: clamp(16px, 3cqi, 32px);
+  background: var(--wash);
+  border-radius: 20px;
+}
+.teacher-page .booking > .t-primary {
+  margin: 0;
+}
+.teacher-page .booking > .t-primary[aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.teacher-page .booking form {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  text-align: left;
+}
+.teacher-page .booking :is(h3, p) {
+  margin: 0;
+  font-size: 16px;
+  color: inherit;
+  overflow-wrap: anywhere;
+}
+.teacher-page .booking h3 svg {
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.teacher-page .booking > p {
+  margin: 12px auto;
+}
+.teacher-page .booking form > label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  min-width: 0;
+}
+.teacher-page .booking :is(input:not([type="checkbox"]), textarea) {
+  min-width: 0;
+  width: 100%;
+  font-size: 16px;
+  color: inherit;
+  background: var(--sheet);
+  border: 1px solid var(--line-t);
+  border-radius: 10px;
+  padding: 12px;
+  resize: vertical;
+}
+.teacher-page .booking form > .b-agree {
+  display: flex;
+  gap: 10px;
+  align-items: start;
+  cursor: pointer;
+}
+.teacher-page .booking input[type="checkbox"] {
+  margin: 2px 0 0;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--highlight);
+}
+.teacher-page .booking form p {
+  font-size: 14px;
+}
+.teacher-page .booking [role="alert"] {
+  background: #fbd8cf;
+  color: #762819;
+  font-size: 14px;
+  padding: 10px;
+  border-radius: 10px;
+}

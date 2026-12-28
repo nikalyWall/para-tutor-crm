@@ -1,0 +1,235 @@
+.studio {
+  width: min(1140px, 92%);
+  margin: 0 auto;
+  padding: 0 12px 80px;
+  color: var(--ink);
+}
+.studio-top {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+.studio-top .brand {
+  color: var(--ink);
+}
+.studio-title {
+  margin: 40px 0 14px;
+  flex-wrap: wrap;
+}
+.studio-title h1 {
+  font-size: clamp(38px, 4vw, 60px);
+}
+.studio-title button {
+  color: var(--accent);
+  background: var(--soft);
+  border: none;
+}
+.studio-intro {
+  font-size: 16px;
+  max-width: 67ch;
+  line-height: 1.55;
+  margin-bottom: 32px;
+}
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(340px, 1fr);
+  gap: clamp(28px, 6vw, 90px);
+  align-items: start;
+}
+.kit-editor,
+.kit-preview,
+.kit-details[open],
+.kit-preview-body {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+.kit-editor {
+  padding: 26px;
+  background: white;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+}
+.kit-editor h2:nth-of-type(2) {
+  border-top: 1px solid var(--line);
+  padding-top: 22px;
+}
+.kit-details[open] > *:not(summary) {
+  margin-top: 12px;
+}
+.kit-details summary {
+  font-size: 14px;
+}
+.kit-editor .primary {
+  min-height: 52px;
+  font-size: 16px;
+}
+.kit-editor input,
+.kit-editor select,
+.kit-editor textarea {
+  font-size: 16px;
+}
+.kit-preview {
+  position: sticky;
+  top: 24px;
+  max-width: 510px;
+}
+.kit-tabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3px;
+}
+.kit-tabs button {
+  font-size: 13px;
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 7px;
+  min-height: 40px;
+}
+.kit-tabs [aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--accent);
+}
+.kit-sheet {
+  box-shadow: 0 16px 36px #172a2112;
+  border-radius: 22px;
+  background: #fff;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.kit-art {
+  background: var(--board);
+  color: white;
+  position: relative;
+  min-height: 226px;
+  padding: 24px;
+  display: grid;
+  gap: 35px;
+  align-content: space-between;
+}
+.kit-art img {
+  position: absolute;
+  width: 44%;
+  bottom: 4%;
+  right: 2%;
+  max-height: 132px;
+}
+.kit-art .brand {
+  color: white;
+}
+.kit-art .book-mark {
+  background: var(--chalk);
+}
+.kit-art small {
+  color: var(--chalk);
+}
+.kit-head {
+  max-width: 58%;
+}
+.kit-head h2 {
+  font-size: clamp(26px, 3vw, 39px);
+  margin-top: 5px;
+  line-height: 1.04;
+}
+.kit-preview-body {
+  padding: 24px;
+}
+.kit-preview-body p {
+  font-size: 14px;
+}
+.kit-note {
+  padding: 14px;
+  background: var(--soft);
+  border-radius: 10px;
+  font-size: 14px;
+}
+.kit-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  align-items: start;
+}
+.kit-links .panel {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kit-links .kit-copy:first-of-type button {
+  background: var(--accent);
+  color: white;
+}
+.kit-destination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  flex-wrap: wrap;
+}
+.kit-destination .link {
+  min-height: 36px;
+}
+@media (max-width: 850px) {
+  .studio-grid,
+  .kit-links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio {
+    max-width: 600px;
+    padding: 0 0 44px;
+  }
+  .kit-preview {
+    position: static;
+    max-width: none;
+    order: -1;
+    gap: 8px;
+  }
+  .kit-art {
+    min-height: 125px;
+    gap: 20px;
+    padding: 17px;
+  }
+  .kit-art .brand {
+    font-size: 21px;
+  }
+  .kit-head h2 {
+    font-size: 27px;
+  }
+  .kit-art img {
+    width: 38%;
+    max-height: 97px;
+  }
+  .kit-preview-body {
+    padding: 15px 17px;
+    gap: 12px;
+  }
+  .kit-preview-body p,
+  .kit-preview-body .kit-note {
+    display: none;
+  }
+  .kit-tabs button {
+    font-size: 12px;
+    padding: 5px 3px;
+  }
+  .kit-editor {
+    padding: 18px;
+    gap: 14px;
+  }
+  .studio-top {
+    padding: 17px 0;
+  }
+  .studio-title {
+    margin-top: 22px;
+  }
+  .studio-title h1 {
+    font-size: 32px;
+  }
+  .studio-intro {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .kit-editor .primary {
+    font-size: 14px;
+  }
+}

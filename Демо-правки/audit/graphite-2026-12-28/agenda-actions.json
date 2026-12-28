@@ -1,0 +1,129 @@
+{
+  "browser": "159.0.8154.112",
+  "runs": [
+    {
+      "key": "plan-glass-small",
+      "steps": [
+        "calendar loads with seven days and one reservation",
+        "date switching, previous/next, today, lesson card",
+        "slot selection, local time in a different device timezone",
+        "recheck, conflict, 90 minutes, clear overlaps, undo",
+        "date jump, no invented slots, manual date, return"
+      ],
+      "screens": {
+        "week": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 137,
+          "excluded": 0,
+          "items": []
+        },
+        "open": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 79,
+          "excluded": 0,
+          "items": []
+        },
+        "create": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 16,
+          "excluded": 0,
+          "items": []
+        },
+        "date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 83,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "plan-glass-phone",
+      "steps": [
+        "calendar loads with seven days and one reservation",
+        "date switching, previous/next, today, lesson card",
+        "slot selection, local time in a different device timezone",
+        "recheck, conflict, 90 minutes, clear overlaps, undo",
+        "date jump, no invented slots, manual date, return"
+      ],
+      "screens": {
+        "week": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 137,
+          "excluded": 0,
+          "items": []
+        },
+        "open": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 79,
+          "excluded": 0,
+          "items": []
+        },
+        "create": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 16,
+          "excluded": 0,
+          "items": []
+        },
+        "date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 83,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "plan-glass-desktop",
+      "steps": [
+        "calendar loads with seven days and one reservation",
+        "date switching, previous/next, today, lesson card",
+        "slot selection, local time in a different device timezone",
+        "recheck, conflict, 90 minutes, clear overlaps, undo",
+        "date jump, no invented slots, manual date, return"
+      ],
+      "screens": {
+        "week": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 154,
+          "excluded": 0,
+          "items": []
+        },
+        "open": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 84,
+          "excluded": 0,
+          "items": []
+        },
+        "create": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 16,
+          "excluded": 0,
+          "items": []
+        },
+        "date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 88,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    }
+  ],
+  "fails": []
+}

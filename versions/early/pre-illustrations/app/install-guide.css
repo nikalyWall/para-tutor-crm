@@ -1,0 +1,208 @@
+/* The in-app guide uses the same icon that Safari saves on the Home Screen. */
+.install-sheet {
+  position: fixed;
+  inset: auto 0 0;
+  margin: 0 auto;
+  width: min(100%, 458px);
+  max-width: 100%;
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px - env(safe-area-inset-top, 0px));
+  border-radius: 28px 28px 0 0;
+  background: #fffef9;
+  box-shadow: 0 -8px 36px #0e312818;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.install-sheet::backdrop {
+  background: #09292366;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+dialog.install-sheet[open] {
+  animation: guide-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes guide-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.install-body {
+  position: relative;
+  padding: 20px 24px calc(20px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+}
+.install-sheet .close-guide {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 44px;
+  min-height: 44px;
+  color: #32574e;
+  border-radius: 50%;
+}
+.close-guide svg {
+  width: 22px;
+  height: 22px;
+}
+.install-art {
+  position: relative;
+  margin: 0 auto 8px;
+  display: grid;
+  place-items: center;
+  width: 224px;
+  height: 90px;
+}
+.install-art svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  stroke-width: inherit;
+}
+.install-art img {
+  width: 72px;
+  height: 72px;
+  position: relative;
+  border-radius: 17px;
+  box-shadow: 0 4px 8px #18342b1f;
+}
+.install-sheet h2 {
+  outline: none;
+  font-size: clamp(29px, 8.5vw, 36px);
+  line-height: 1.13;
+}
+.install-sheet p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.install-sheet #install-description {
+  margin: 8px auto 20px;
+  max-width: 38ch;
+  text-wrap: pretty;
+}
+.install-steps {
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+  list-style: none;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.install-steps li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  align-items: center;
+  gap: 14px;
+}
+.install-steps li > span {
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  height: 44px;
+  color: var(--accent);
+  background: #e5f2e9;
+}
+.install-steps svg {
+  width: 23px;
+  height: 23px;
+  stroke-width: 1.8;
+}
+.install-steps small {
+  font-size: 13px;
+  margin-top: 3px;
+}
+.install-steps b {
+  font-weight: 680;
+}
+.install-body details {
+  margin: 8px 0 12px;
+}
+.install-body summary {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+.install-body summary::-webkit-details-marker {
+  display: none;
+}
+.install-body details[open] svg {
+  transform: rotate(180deg);
+}
+.install-body details p {
+  text-align: left;
+  padding: 4px 0 8px;
+}
+.guide-done {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 13px;
+  font-size: 16px;
+}
+.safari-note {
+  padding: 14px;
+  margin-bottom: 20px;
+  background: #fcf0ca;
+  border-radius: 16px;
+  display: grid;
+  gap: 8px;
+  text-align: left;
+}
+.safari-note b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.safari-note button {
+  border: 0;
+  color: var(--accent);
+}
+@media (max-height: 700px), (max-width: 355px) {
+  .install-body {
+    padding: 12px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+  .install-art {
+    width: 170px;
+    height: 68px;
+  }
+  .install-art img {
+    width: 54px;
+    height: 54px;
+    border-radius: 13px;
+  }
+  .install-steps {
+    font-size: 14px;
+    gap: 12px;
+  }
+  .install-steps li {
+    gap: 12px;
+  }
+  .install-sheet #install-description {
+    margin-bottom: 16px;
+  }
+  .install-body details {
+    margin: 4px 0 8px;
+  }
+}
+@media (orientation: landscape) and (max-height: 490px) {
+  .install-art {
+    display: none;
+  }
+  .install-body {
+    padding-top: 18px;
+  }
+  .install-sheet h2 {
+    font-size: 26px;
+  }
+}

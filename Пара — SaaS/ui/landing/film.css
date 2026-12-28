@@ -1,0 +1,78 @@
+@scope (.para-landing .para-film) {
+  :scope {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    padding: 0;
+    width: min(1120px, 96vw, calc((96dvh - 56px) * 16 / 9));
+    max-width: 100vw;
+    max-height: 96dvh;
+    overflow: auto;
+    border: 1px solid var(--edge);
+    background: #111114;
+    color: var(--fg);
+    border-radius: 16px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :scope[open] {
+      transition:
+        transform 240ms var(--ease),
+        opacity 240ms var(--ease);
+      @starting-style {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+    }
+    :scope[open]::backdrop {
+      transition: opacity 240ms var(--ease);
+      @starting-style {
+        opacity: 0;
+      }
+    }
+  }
+  :scope::backdrop {
+    background: #000c;
+    backdrop-filter: blur(12px);
+  }
+  :scope > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px 4px 20px;
+    gap: 12px;
+  }
+  :scope #para-film-title {
+    font-size: 16px;
+    font-family: inherit;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: normal;
+    margin: 0;
+  }
+  :scope button {
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 12px;
+  }
+  :scope button:hover {
+    background: var(--edge);
+  }
+  :scope button:focus-visible {
+    outline-offset: -2px;
+  }
+  :scope video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  :scope p {
+    padding: 16px 20px;
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    :scope::backdrop {
+      background: #050506;
+      backdrop-filter: none;
+    }
+  }
+}
