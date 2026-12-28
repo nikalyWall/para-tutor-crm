@@ -1,0 +1,510 @@
+{
+  "browser": "159.0.8154.112",
+  "runs": [
+    {
+      "device": "desktop",
+      "screens": {
+        "today": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 102,
+          "excluded": 3,
+          "items": []
+        },
+        "search": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 29,
+          "excluded": 0,
+          "items": []
+        },
+        "create": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 16,
+          "excluded": 0,
+          "items": []
+        },
+        "week": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 154,
+          "excluded": 0,
+          "items": []
+        },
+        "requests": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 36,
+          "excluded": 0,
+          "items": []
+        },
+        "students": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 60,
+          "excluded": 0,
+          "items": []
+        },
+        "ledger": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 184,
+          "excluded": 0,
+          "items": []
+        },
+        "student": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 78,
+          "excluded": 5,
+          "items": []
+        },
+        "book": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 28,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 45,
+          "excluded": 0,
+          "items": []
+        },
+        "waiting": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 46,
+          "excluded": 0,
+          "items": []
+        },
+        "return": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 102,
+          "excluded": 3,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "device": "phone",
+      "screens": {
+        "today": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 94,
+          "excluded": 3,
+          "items": []
+        },
+        "search": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 29,
+          "excluded": 0,
+          "items": []
+        },
+        "create": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 16,
+          "excluded": 0,
+          "items": []
+        },
+        "week": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 137,
+          "excluded": 0,
+          "items": []
+        },
+        "requests": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 32,
+          "excluded": 0,
+          "items": []
+        },
+        "students": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 64,
+          "excluded": 0,
+          "items": []
+        },
+        "ledger": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 172,
+          "excluded": 0,
+          "items": []
+        },
+        "student": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 75,
+          "excluded": 5,
+          "items": []
+        },
+        "book": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 28,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        },
+        "waiting": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "return": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 94,
+          "excluded": 3,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "device": "small",
+      "screens": {
+        "today": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 94,
+          "excluded": 3,
+          "items": []
+        },
+        "search": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 29,
+          "excluded": 0,
+          "items": []
+        },
+        "create": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 16,
+          "excluded": 0,
+          "items": []
+        },
+        "week": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 137,
+          "excluded": 0,
+          "items": []
+        },
+        "requests": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 32,
+          "excluded": 0,
+          "items": []
+        },
+        "students": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 64,
+          "excluded": 0,
+          "items": []
+        },
+        "ledger": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 172,
+          "excluded": 0,
+          "items": []
+        },
+        "student": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 75,
+          "excluded": 5,
+          "items": []
+        },
+        "book": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 28,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        },
+        "waiting": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "return": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 94,
+          "excluded": 3,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "device": "tablet",
+      "screens": {
+        "today": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 94,
+          "excluded": 3,
+          "items": []
+        },
+        "search": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 29,
+          "excluded": 0,
+          "items": []
+        },
+        "create": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 16,
+          "excluded": 0,
+          "items": []
+        },
+        "week": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 137,
+          "excluded": 0,
+          "items": []
+        },
+        "requests": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 32,
+          "excluded": 0,
+          "items": []
+        },
+        "students": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 56,
+          "excluded": 0,
+          "items": []
+        },
+        "ledger": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 172,
+          "excluded": 0,
+          "items": []
+        },
+        "student": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 76,
+          "excluded": 5,
+          "items": []
+        },
+        "book": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 28,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "waiting": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 44,
+          "excluded": 0,
+          "items": []
+        },
+        "return": {
+          "bg": "rgb(2, 2, 3)",
+          "scheme": "dark",
+          "meta": "#020203",
+          "overflow": 0,
+          "bright": [],
+          "checked": 94,
+          "excluded": 3,
+          "items": []
+        }
+      },
+      "errors": []
+    }
+  ],
+  "fails": []
+}

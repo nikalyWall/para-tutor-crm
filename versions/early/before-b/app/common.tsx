@@ -1,0 +1,550 @@
+"use client";
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useRef,
+  ReactNode,
+  FormEvent,
+} from "react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Clock3,
+  X,
+  Check,
+  ArrowUpRight,
+  Send,
+} from "lucide-react";
+import { State, local, Slot, Person, money, labels } from "../lib/shared";
+export type Data = Record<string, any>;
+type Run = (action: string, data?: Data, note?: string) => Promise<any>;
+export const App = createContext<{
+  s: State;
+  run: Run;
+  show: (type: string, id?: string) => void;
+  go: (page: string) => void;
+  page: string;
+  busy: boolean;
+  error: string;
+  toast: (msg: string) => void;
+}>(null!);
+export const useApp = () => useContext(App);
+export const uid = () => crypto.randomUUID();
+export function fields(e: FormEvent<HTMLFormElement>) {
+  e.preventDefault();
+  return Object.fromEntries(new FormData(e.currentTarget)) as Record<
+    string,
+    string
+  >;
+}
+export function Brand() {
+  return (
+    <a className="brand" href="/">
+      <img src="/brand.svg" alt="" width="37" height="37" />
+      Пара
+    </a>
+  );
+}
+export function Avatar({ name }: { name: string }) {
+  const initials = name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((q) => q[0])
+    .join("");
+  return (
+    <span
+      aria-hidden
+      className={"avatar shade" + ((name.charCodeAt(1) || 1) % 6)}
+    >
+      {initials}
+    </span>
+  );
+}
+export function Field({
+  label,
+  name,
+  value,
+  type = "text",
+  required = true,
+  placeholder,
+  min,
+  max,
+}: {
+  label: string;
+  name: string;
+  value?: any;
+  type?: string;
+  required?: boolean;
+  placeholder?: string;
+  min?: any;
+  max?: any;
+}) {
+  return (
+    <label>
+      {label}
+      {type === "area" ? (
+        <textarea
+          name={name}
+          defaultValue={value}
+          required={required}
+          placeholder={placeholder}
+        />
+      ) : (
+        <input
+          name={name}
+          type={type}
+          required={required}
+          defaultValue={value}
+          min={min}
+          max={max}
+          placeholder={placeholder}
+        />
+      )}
+    </label>
+  );
+}
+export function Empty({ children }: { children: ReactNode }) {
+  return <div className="empty">{children}</div>;
+}
+export function Dialog({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  const { show, error } = useApp();
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const el = ref.current!;
+    el.showModal();
+    return () => el.close();
+  }, []);
+  return (
+    <dialog
+      ref={ref}
+      aria-label={title}
+      onCancel={() => show("")}
+      onClick={(e) => {
+        if (e.target === ref.current) show("");
+      }}
+    >
+      <div className="stack">
+        <div className="spread">
+          <h2>{title}</h2>
+          <button
+            className="round"
+            aria-label="Закрыть"
+            onClick={() => show("")}
+          >
+            <X />
+          </button>
+        </div>
+        {children}
+        {error && (
+          <div role="alert" className="error">
+            {error}
+          </div>
+        )}
+      </div>
+    </dialog>
+  );
+}
+export function Picker({
+  slots,
+  zone,
+  onPick,
+  value,
+}: {
+  slots: Slot[];
+  zone: string;
+  onPick: (s: string) => void;
+  value: string;
+}) {
+  const days = [
+    ...new Set(slots.map((x) => local(x.start, zone).toISODate()!)),
+  ];
+  const [day, setDay] = useState(""),
+    [page, setPage] = useState(0);
+  const current = days.includes(day) ? day : days[0];
+  if (!days.length)
+    return (
+      <Empty>Сейчас нет свободных мест. Проверьте расписание позже.</Empty>
+    );
+  const d = local(current, zone);
+  return (
+    <div className="picker stack">
+      <div className="spread">
+        <b className="cap">{d.toFormat("LLLL yyyy")}</b>
+        <div className="inline">
+          <button
+            aria-label="Раньше"
+            type="button"
+            className="round"
+            disabled={page === 0}
+            onClick={() => {
+              setPage(page - 1);
+              setDay(days[(page - 1) * 5]);
+              onPick("");
+            }}
+          >
+            <ChevronLeft />
+          </button>
+          <button
+            type="button"
+            className="round"
+            disabled={(page + 1) * 5 >= days.length}
+            aria-label="Позже"
+            onClick={() => {
+              setPage(page + 1);
+              setDay(days[(page + 1) * 5]);
+              onPick("");
+            }}
+          >
+            <ChevronRight />
+          </button>
+        </div>
+      </div>
+      <div className="days">
+        {days.slice(page * 5, page * 5 + 5).map((x) => (
+          <button
+            type="button"
+            key={x}
+            className={x === current ? "selected" : ""}
+            onClick={() => {
+              setDay(x);
+              onPick("");
+            }}
+          >
+            {local(x, zone).toFormat("ccc")}
+            <b>{local(x, zone).day}</b>
+          </button>
+        ))}
+      </div>
+      <small className="inline">
+        <Clock3 size={15} />
+        {d.toFormat("d MMMM")} ·{" "}
+        {zone === "Europe/Moscow" ? "Московское время" : zone}
+      </small>
+      <div className="times">
+        {slots
+          .filter((x) => local(x.start, zone).toISODate() === current)
+          .map((x) => (
+            <button
+              key={x.start}
+              type="button"
+              className={value === x.start ? "selected" : ""}
+              onClick={() => onPick(x.start)}
+            >
+              {local(x.start, zone).toFormat("HH:mm")}
+            </button>
+          ))}
+      </div>
+    </div>
+  );
+}
+export function Public({
+  data,
+  run,
+  busy,
+  error,
+}: {
+  data: {
+    teacher: Person;
+    slots: Slot[];
+    viewer?: { name: string; contact: string };
+  };
+  run: Run;
+  busy: boolean;
+  error: string;
+}) {
+  const t = data.teacher,
+    p = t.info,
+    [start, pick] = useState("");
+  const [key] = useState(uid);
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    const f = fields(e);
+    const r = await run("apply", {
+      ...f,
+      agree: !!f.agree,
+      guest: true,
+      key,
+      teacher: t.id,
+      start,
+      source: {
+        ...Object.fromEntries(new URLSearchParams(location.search)),
+        referrer: document.referrer ? new URL(document.referrer).hostname : "",
+      },
+    });
+    if (r) location.href = "/status#" + r.token;
+  }
+  return (
+    <div className="public">
+      <div className="spread pubhead">
+        <Brand />
+        <a className="link" href="/">
+          Войти в кабинет <ArrowUpRight size={17} />
+        </a>
+      </div>
+      <main className="pubgrid">
+        <section>
+          <div className="art">
+            <div className="profileName">
+              <Avatar name={t.name} />
+              <div>
+                <h2>{t.name}</h2>
+                <span>Преподаватель · опыт {p.experience}</span>
+              </div>
+            </div>
+            <h1>{p.subject}</h1>
+            <p>
+              {p.audience} · {p.format}
+            </p>
+          </div>
+          <div className="intro">
+            <h2>Пробное занятие</h2>
+            <p>{p.bio}</p>
+            <div className="inline">
+              <b>{money(Math.floor((p.price * p.minutes + 30) / 60))}</b>
+              <span>за {p.minutes} минут</span>
+            </div>
+          </div>
+        </section>
+        <form onSubmit={submit} className="panel stack">
+          <h2>Когда удобно заниматься?</h2>
+          <Picker
+            slots={data.slots}
+            zone={t.zone}
+            value={start}
+            onPick={pick}
+          />
+          {data.viewer ? (
+            <p>
+              Запись из кабинета · {data.viewer.name}, {data.viewer.contact}
+            </p>
+          ) : (
+            <div className="two">
+              <Field name="name" label="Ваше имя" placeholder="Максим" />
+              <Field
+                name="contact"
+                label="Как с вами связаться"
+                placeholder="Телефон, почта или @ник"
+              />
+            </div>
+          )}
+          <Field
+            name="goal"
+            label="Цель занятия · по желанию"
+            placeholder="Например, подготовка к ОГЭ"
+            required={false}
+          />
+          <label className="check">
+            <input name="agree" type="checkbox" required />
+            Согласен на обработку данных для записи
+          </label>
+          <details>
+            <summary>Как используются данные</summary>
+            <p>
+              Имя и контакт нужны преподавателю для ответа и организации
+              занятия. Если вы хотите удалить заявку, обратитесь к
+              преподавателю. В демо используйте только вымышленные данные.
+            </p>
+          </details>
+          {error && (
+            <div className="error" role="alert">
+              {error}
+            </div>
+          )}
+          <button disabled={!start || busy} className="primary">
+            Записаться на пробный урок
+          </button>
+        </form>
+      </main>
+    </div>
+  );
+}
+export function Status({
+  s,
+  run,
+  token,
+}: {
+  s: Data;
+  run: Run;
+  token: string;
+}) {
+  const [link, set] = useState("");
+  const fmt = (v: string) => local(v, s.zone).toFormat("d MMMM, HH:mm");
+  return (
+    <div className="centered">
+      <div className="panel stack">
+        <Brand />
+        <div className="icon">
+          <Check />
+        </div>
+        <h2>
+          {s.status === "request"
+            ? "Заявка отправлена, ждём ответа преподавателя"
+            : s.status === "planned"
+              ? "Занятие назначено"
+              : labels[s.status]}
+        </h2>
+        <p>
+          {s.name} · {s.subject}
+          <br />
+          <b>
+            {fmt(s.begins)} · {s.zone}
+          </b>
+        </p>
+        {s.status === "request" && <span>Резерв до {fmt(s.expires)}</span>}
+        {s.reason && <p>{s.reason}</p>}
+        {s.proposal && s.own && s.proposer === s.teacher && (
+          <>
+            <b>Новое время — {fmt(s.proposal)}</b>
+            <button
+              className="primary"
+              onClick={() =>
+                run("statusReply", { token, version: s.version, cmd: "move" })
+              }
+            >
+              Согласовать перенос
+            </button>
+            <button
+              onClick={() =>
+                run("statusReply", { token, version: s.version, cmd: "keep" })
+              }
+            >
+              Оставить как было
+            </button>
+          </>
+        )}
+        {s.own && s.status === "planned" && s.reply === "waiting" && (
+          <div className="inline">
+            {["yes", "cancel"].map((cmd) => (
+              <button
+                key={cmd}
+                className={cmd === "yes" ? "primary" : ""}
+                onClick={() =>
+                  run("statusReply", { token, version: s.version, cmd })
+                }
+              >
+                {cmd === "yes" ? "Подтвердить" : "Отказаться"}
+              </button>
+            ))}
+          </div>
+        )}
+        {s.reply === "yes" && s.status === "planned" && (
+          <b>Участие подтверждено</b>
+        )}
+        {s.own &&
+          s.canBind &&
+          !s.linked &&
+          (link ? (
+            <a className="primary btn" href={link}>
+              Открыть бота
+            </a>
+          ) : (
+            <button
+              className="soft"
+              onClick={async () => {
+                const r = await run("statusBind", { token });
+                if (r) set(r.link);
+              }}
+            >
+              <Send />
+              Получать ответ в Telegram
+            </button>
+          ))}
+        <button
+          onClick={() =>
+            navigator.clipboard.writeText(location.href).then(() => {
+              document.getElementById("copy")!.textContent =
+                "Ссылка скопирована";
+            })
+          }
+          id="copy"
+        >
+          Скопировать ссылку на статус
+        </button>
+        <small>
+          Ссылка личная, действует 72 часа. Сохраните её, чтобы вернуться.
+        </small>
+        <a href={"/t/" + s.slug} className="link">
+          Выбрать другой слот
+        </a>
+        <button onClick={() => location.reload()}>Обновить статус</button>
+      </div>
+    </div>
+  );
+}
+export function Login({
+  run,
+  demo,
+  busy,
+  error,
+}: {
+  run: Run;
+  demo: boolean;
+  busy: boolean;
+  error: string;
+}) {
+  return (
+    <div className="centered">
+      <section className="login">
+        <div className="art">
+          <Brand />
+          <h1>Личный кабинет</h1>
+        </div>
+        <div className="stack pad">
+          {demo && (
+            <>
+              <b>Открыть демо</b>
+              {[
+                ["anna", "Анна Белова", "Преподаватель"],
+                ["max", "Максим Соколов", "Ученик"],
+                ["ilya", "Илья Миронов", "Преподаватель"],
+              ].map(([key, name, role]) => (
+                <button
+                  key={key}
+                  className="account"
+                  disabled={busy}
+                  onClick={() =>
+                    run("login", {
+                      email: key + "@urok.test",
+                      password: "Urok!2026demo",
+                    })
+                  }
+                >
+                  <Avatar name={name} />
+                  <div>
+                    {name}
+                    <small>{role}</small>
+                  </div>
+                  <ChevronRight />
+                </button>
+              ))}
+              <a
+                className="link"
+                href="/t/anna?utm_source=vk&utm_campaign=algebra"
+              >
+                Записаться на пробный урок <ArrowUpRight size={16} />
+              </a>
+            </>
+          )}
+          <details open={!demo}>
+            <summary>Вход по почте</summary>
+            <form className="stack" onSubmit={(e) => run("login", fields(e))}>
+              <Field label="Почта" type="email" name="email" />
+              <Field label="Пароль" type="password" name="password" />
+              <button className="primary" disabled={busy}>
+                Войти
+              </button>
+            </form>
+          </details>
+          {error && <div className="error">{error}</div>}
+        </div>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,3132 @@
+{
+  "chrome": "159.0.8154.112",
+  "devices": {
+    "compact": {
+      "width": 320,
+      "height": 568,
+      "dpr": 2,
+      "touch": true,
+      "checks": [
+        "search",
+        "network",
+        "pwa",
+        "draft",
+        "walk",
+        "practice"
+      ],
+      "traces": [
+        {
+          "id": "compact-curious",
+          "label": "curious",
+          "expected": "motion",
+          "box": {
+            "x": 96,
+            "y": 267.671875,
+            "w": 128,
+            "h": 102.390625,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              96,
+              267.671875,
+              96,
+              197.9375
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              320,
+              568
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-curious-live.webp",
+            "host": [
+              256,
+              269.578125
+            ]
+          },
+          "ms": [
+            14,
+            336,
+            682,
+            971,
+            1324,
+            1687,
+            2120,
+            2488,
+            2760,
+            3183,
+            3689
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "compact-curious-again",
+          "label": "curious-again",
+          "expected": "motion",
+          "box": {
+            "x": 96,
+            "y": 267.671875,
+            "w": 128,
+            "h": 102.390625,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              96,
+              267.671875,
+              96,
+              197.9375
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              320,
+              568
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-curious-live.webp",
+            "host": [
+              256,
+              269.578125
+            ]
+          },
+          "ms": [
+            17,
+            334,
+            671,
+            980,
+            1318,
+            1697,
+            2140,
+            2498,
+            2780,
+            3179,
+            3705
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "compact-offline",
+          "label": "offline",
+          "expected": "motion",
+          "box": {
+            "x": 20.6015625,
+            "y": 463.703125,
+            "w": 83.625,
+            "h": 66.890625,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              20.6015625,
+              463.703125,
+              215.7734375,
+              37.40625
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              320,
+              568
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-offline-live.webp",
+            "host": [
+              300.796875,
+              109.6875
+            ]
+          },
+          "ms": [
+            51,
+            365,
+            703,
+            1002,
+            1324,
+            1681,
+            2136,
+            2525,
+            2769,
+            3164,
+            3699
+          ],
+          "scroll": [
+            0,
+            545
+          ]
+        },
+        {
+          "id": "compact-restored",
+          "label": "restored",
+          "expected": "motion",
+          "box": {
+            "x": 53.5,
+            "y": 489.8125,
+            "w": 64,
+            "h": 51.1875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              53.5,
+              489.8125,
+              202.5,
+              27
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              320,
+              568
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-happy-live.webp",
+            "host": [
+              235,
+              73.1875
+            ]
+          },
+          "ms": [
+            21,
+            419,
+            856,
+            1301,
+            1676,
+            2164,
+            2671
+          ],
+          "scroll": [
+            0,
+            1214
+          ]
+        }
+      ],
+      "errors": [],
+      "missing": [],
+      "expectedConsole": [],
+      "cache": "para-static-v13",
+      "finishInitial": [
+        24,
+        250.890625,
+        88,
+        70.390625
+      ]
+    },
+    "android": {
+      "width": 360,
+      "height": 800,
+      "dpr": 3,
+      "touch": true,
+      "checks": [
+        "search",
+        "network",
+        "pwa",
+        "draft",
+        "walk",
+        "practice"
+      ],
+      "traces": [
+        {
+          "id": "android-curious",
+          "label": "curious",
+          "expected": "motion",
+          "box": {
+            "x": 112,
+            "y": 267.671875,
+            "w": 136,
+            "h": 108.796875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              112,
+              267.671875,
+              112,
+              423.53125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              360,
+              800
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-curious-live.webp",
+            "host": [
+              296,
+              275.984375
+            ]
+          },
+          "ms": [
+            18,
+            329,
+            668,
+            969,
+            1323,
+            1693,
+            2123,
+            2511,
+            2767,
+            3167,
+            3703
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "android-curious-again",
+          "label": "curious-again",
+          "expected": "motion",
+          "box": {
+            "x": 112,
+            "y": 267.671875,
+            "w": 136,
+            "h": 108.796875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              112,
+              267.671875,
+              112,
+              423.53125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              360,
+              800
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-curious-live.webp",
+            "host": [
+              296,
+              275.984375
+            ]
+          },
+          "ms": [
+            18,
+            336,
+            702,
+            978,
+            1333,
+            1686,
+            2132,
+            2485,
+            2784,
+            3168,
+            3701
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "android-offline",
+          "label": "offline",
+          "expected": "motion",
+          "box": {
+            "x": 21.8046875,
+            "y": 693.953125,
+            "w": 88,
+            "h": 70.390625,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              21.8046875,
+              693.953125,
+              250.1953125,
+              35.65625
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              360,
+              800
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-offline-live.webp",
+            "host": [
+              338.390625,
+              109.6875
+            ]
+          },
+          "ms": [
+            24,
+            350,
+            680,
+            1003,
+            1332,
+            1681,
+            2142,
+            2485,
+            2761,
+            3162,
+            3688
+          ],
+          "scroll": [
+            0,
+            301
+          ]
+        },
+        {
+          "id": "android-restored",
+          "label": "restored",
+          "expected": "motion",
+          "box": {
+            "x": 73.5,
+            "y": 721.8125,
+            "w": 64,
+            "h": 51.1875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              73.5,
+              721.8125,
+              222.5,
+              27
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              360,
+              800
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-happy-live.webp",
+            "host": [
+              235,
+              73.1875
+            ]
+          },
+          "ms": [
+            17,
+            402,
+            828,
+            1298,
+            1659,
+            2159,
+            2656
+          ],
+          "scroll": [
+            0,
+            951
+          ]
+        }
+      ],
+      "errors": [],
+      "missing": [],
+      "expectedConsole": [],
+      "cache": "para-static-v13",
+      "finishInitial": [
+        24,
+        248.65625,
+        93.59375,
+        74.875
+      ]
+    },
+    "phone": {
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "touch": true,
+      "checks": [
+        "search",
+        "network",
+        "pwa",
+        "draft",
+        "walk",
+        "practice",
+        "student",
+        "missing-file"
+      ],
+      "traces": [
+        {
+          "id": "phone-curious",
+          "label": "curious",
+          "expected": "motion",
+          "box": {
+            "x": 127,
+            "y": 267.671875,
+            "w": 136,
+            "h": 108.796875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              127,
+              267.671875,
+              127,
+              467.53125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-curious-live.webp",
+            "host": [
+              326,
+              275.984375
+            ]
+          },
+          "ms": [
+            16,
+            353,
+            727,
+            980,
+            1333,
+            1698,
+            2140,
+            2506,
+            2785,
+            3177,
+            3694
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "phone-curious-again",
+          "label": "curious-again",
+          "expected": "motion",
+          "box": {
+            "x": 127,
+            "y": 267.671875,
+            "w": 136,
+            "h": 108.796875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              127,
+              267.671875,
+              127,
+              467.53125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-curious-live.webp",
+            "host": [
+              326,
+              275.984375
+            ]
+          },
+          "ms": [
+            19,
+            354,
+            719,
+            1010,
+            1330,
+            1694,
+            2135,
+            2478,
+            2761,
+            3157,
+            3703
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "phone-curious-reduced",
+          "label": "curious-reduced",
+          "expected": "static",
+          "box": {
+            "x": 127,
+            "y": 267.671875,
+            "w": 136,
+            "h": 108.796875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              127,
+              267.671875,
+              127,
+              467.53125
+            ],
+            "natural": [
+              640,
+              512
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-curious.webp",
+            "host": [
+              326,
+              275.984375
+            ]
+          },
+          "ms": [
+            12,
+            467,
+            1035,
+            1491
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "phone-offline",
+          "label": "offline",
+          "expected": "motion",
+          "box": {
+            "x": 22.703125,
+            "y": 737.953125,
+            "w": 88,
+            "h": 70.390625,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              22.703125,
+              737.953125,
+              279.296875,
+              35.65625
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-offline-live.webp",
+            "host": [
+              366.59375,
+              109.6875
+            ]
+          },
+          "ms": [
+            11,
+            331,
+            699,
+            980,
+            1322,
+            1685,
+            2126,
+            2487,
+            2760,
+            3159,
+            3693
+          ],
+          "scroll": [
+            0,
+            202
+          ]
+        },
+        {
+          "id": "phone-restored",
+          "label": "restored",
+          "expected": "motion",
+          "box": {
+            "x": 88.5,
+            "y": 765.8125,
+            "w": 64,
+            "h": 51.1875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              88.5,
+              765.8125,
+              237.5,
+              27
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-happy-live.webp",
+            "host": [
+              235,
+              73.1875
+            ]
+          },
+          "ms": [
+            16,
+            402,
+            864,
+            1294,
+            1661,
+            2158,
+            2670
+          ],
+          "scroll": [
+            0,
+            832
+          ]
+        },
+        {
+          "id": "phone-offline-again",
+          "label": "offline-again",
+          "expected": "motion",
+          "box": {
+            "x": 22.703125,
+            "y": 737.953125,
+            "w": 88,
+            "h": 70.390625,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              22.703125,
+              737.953125,
+              279.296875,
+              35.65625
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-offline-live.webp",
+            "host": [
+              366.59375,
+              109.6875
+            ]
+          },
+          "ms": [
+            12,
+            338,
+            750,
+            978,
+            1327,
+            1687,
+            2118,
+            2488,
+            2758,
+            3158,
+            3688
+          ],
+          "scroll": [
+            0,
+            659
+          ]
+        },
+        {
+          "id": "phone-restored-again",
+          "label": "restored-again",
+          "expected": "motion",
+          "box": {
+            "x": 88.5,
+            "y": 765.8125,
+            "w": 64,
+            "h": 51.1875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              88.5,
+              765.8125,
+              237.5,
+              27
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-happy-live.webp",
+            "host": [
+              235,
+              73.1875
+            ]
+          },
+          "ms": [
+            9,
+            401,
+            828,
+            1290,
+            1657,
+            2156,
+            2656
+          ],
+          "scroll": [
+            0,
+            659
+          ]
+        },
+        {
+          "id": "phone-offline-reduced",
+          "label": "offline-reduced",
+          "expected": "static",
+          "box": {
+            "x": 22.703125,
+            "y": 737.953125,
+            "w": 88,
+            "h": 70.390625,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              22.703125,
+              737.953125,
+              279.296875,
+              35.65625
+            ],
+            "natural": [
+              640,
+              512
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-offline.webp",
+            "host": [
+              366.59375,
+              109.6875
+            ]
+          },
+          "ms": [
+            10,
+            466,
+            1027,
+            1487
+          ],
+          "scroll": [
+            0,
+            659
+          ]
+        },
+        {
+          "id": "phone-restored-reduced",
+          "label": "restored-reduced",
+          "expected": "static",
+          "box": {
+            "x": 88.5,
+            "y": 765.8125,
+            "w": 64,
+            "h": 51.1875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              88.5,
+              765.8125,
+              237.5,
+              27
+            ],
+            "natural": [
+              640,
+              512
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-happy.webp",
+            "host": [
+              235,
+              73.1875
+            ]
+          },
+          "ms": [
+            8,
+            466,
+            1040,
+            1487
+          ],
+          "scroll": [
+            0,
+            659
+          ]
+        },
+        {
+          "id": "phone-offline-page",
+          "label": "offline-page",
+          "expected": "motion",
+          "box": {
+            "x": 57,
+            "y": 190.359375,
+            "w": 276,
+            "h": 220.796875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              57,
+              190.359375,
+              57,
+              432.84375
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-offline-live.webp",
+            "host": [
+              356,
+              252.796875
+            ]
+          },
+          "ms": [
+            8,
+            327,
+            648,
+            967,
+            1316,
+            1679,
+            2118,
+            2476,
+            2756,
+            3156,
+            3687
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "phone-form-offline",
+          "label": "form-offline",
+          "expected": "motion",
+          "box": {
+            "x": 45,
+            "y": 148.265625,
+            "w": 88,
+            "h": 70.390625,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              45,
+              148.265625,
+              257,
+              625.34375
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-offline-live.webp",
+            "host": [
+              322,
+              128.53125
+            ]
+          },
+          "ms": [
+            10,
+            332,
+            710,
+            970,
+            1318,
+            1685,
+            2123,
+            2493,
+            2763,
+            3158,
+            3692
+          ],
+          "scroll": [
+            0,
+            497
+          ]
+        },
+        {
+          "id": "phone-form-restored",
+          "label": "form-restored",
+          "expected": "motion",
+          "box": {
+            "x": 45,
+            "y": 145.71875,
+            "w": 64,
+            "h": 51.1875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              45,
+              145.71875,
+              281,
+              647.09375
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-happy-live.webp",
+            "host": [
+              322,
+              73.1875
+            ]
+          },
+          "ms": [
+            17,
+            411,
+            893,
+            1289,
+            1662,
+            2165,
+            2665
+          ],
+          "scroll": [
+            0,
+            497
+          ]
+        },
+        {
+          "id": "phone-walk",
+          "label": "walk",
+          "expected": "motion",
+          "box": {
+            "x": 177.328125,
+            "y": 137.671875,
+            "w": 184.671875,
+            "h": 125.625,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              177.328125,
+              137.671875,
+              28,
+              580.703125
+            ],
+            "natural": [
+              616,
+              440
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/steps.webp",
+            "host": [
+              184.671875,
+              125.625
+            ]
+          },
+          "ms": [
+            30,
+            332,
+            688,
+            975,
+            1317,
+            1680,
+            2120,
+            2478,
+            2757,
+            3157,
+            3693
+          ],
+          "control": [
+            146,
+            85
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "phone-walk-paused",
+          "label": "walk-paused",
+          "expected": "static",
+          "box": {
+            "x": 177.328125,
+            "y": 137.671875,
+            "w": 184.671875,
+            "h": 125.625,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              177.328125,
+              137.671875,
+              28,
+              580.703125
+            ],
+            "natural": [
+              616,
+              440
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/kitten.webp",
+            "host": [
+              184.671875,
+              125.625
+            ]
+          },
+          "ms": [
+            16,
+            468,
+            1021,
+            1487
+          ],
+          "control": [
+            146,
+            85
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "phone-practice-search",
+          "label": "practice-search",
+          "expected": "motion",
+          "box": {
+            "x": 127,
+            "y": 356.46875,
+            "w": 136,
+            "h": 108.796875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              127,
+              356.46875,
+              127,
+              378.734375
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": true,
+            "path": "embedded",
+            "host": [
+              322,
+              275.984375
+            ]
+          },
+          "ms": [
+            50,
+            371,
+            691,
+            1020,
+            1359,
+            1720,
+            2161,
+            2523,
+            2835,
+            3195,
+            3775
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "phone-practice-search-again",
+          "label": "practice-search-again",
+          "expected": "motion",
+          "box": {
+            "x": 127,
+            "y": 356.46875,
+            "w": 136,
+            "h": 108.796875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              127,
+              356.46875,
+              127,
+              378.734375
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": true,
+            "path": "embedded",
+            "host": [
+              322,
+              275.984375
+            ]
+          },
+          "ms": [
+            73,
+            404,
+            838,
+            1057,
+            1399,
+            1770,
+            2269,
+            2585,
+            2853,
+            3242,
+            3838
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "phone-finished",
+          "label": "finished",
+          "expected": "motion",
+          "box": {
+            "x": 28,
+            "y": 238.796875,
+            "w": 101.390625,
+            "h": 81.109375,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              28,
+              238.796875,
+              260.609375,
+              524.09375
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": true,
+            "path": "embedded",
+            "host": [
+              358,
+              153.109375
+            ]
+          },
+          "ms": [
+            97,
+            396,
+            732,
+            1035,
+            1389,
+            1749,
+            2202,
+            2550,
+            2824,
+            3239,
+            3730
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "phone-fallback-form",
+          "label": "fallback-form",
+          "expected": "static",
+          "box": {
+            "x": 22.703125,
+            "y": 737.953125,
+            "w": 88,
+            "h": 70.390625,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              22.703125,
+              737.953125,
+              279.296875,
+              35.65625
+            ],
+            "natural": [
+              640,
+              512
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-offline.webp",
+            "host": [
+              366.59375,
+              109.6875
+            ]
+          },
+          "ms": [
+            9,
+            470,
+            1034,
+            1486
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "phone-fallback-page",
+          "label": "fallback-page",
+          "expected": "static",
+          "box": {
+            "x": 57,
+            "y": 190.359375,
+            "w": 276,
+            "h": 220.796875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              57,
+              190.359375,
+              57,
+              432.84375
+            ],
+            "natural": [
+              640,
+              512
+            ],
+            "viewport": [
+              390,
+              844
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-offline.webp",
+            "host": [
+              356,
+              252.796875
+            ]
+          },
+          "ms": [
+            8,
+            469,
+            1021,
+            1486
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      ],
+      "errors": [],
+      "missing": [
+        {
+          "path": "/cat-offline-live.webp",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "path": "/cat-offline-live.webp",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "expectedConsole": [
+        {
+          "path": "/cat-offline-live.webp",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "path": "/cat-offline-live.webp",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "cache": "para-static-v13",
+      "finishInitial": [
+        28,
+        238.796875,
+        101.390625,
+        81.109375
+      ]
+    },
+    "large": {
+      "width": 430,
+      "height": 932,
+      "dpr": 3,
+      "touch": true,
+      "checks": [
+        "search",
+        "network",
+        "pwa",
+        "draft",
+        "walk",
+        "practice"
+      ],
+      "traces": [
+        {
+          "id": "large-curious",
+          "label": "curious",
+          "expected": "motion",
+          "box": {
+            "x": 147,
+            "y": 267.671875,
+            "w": 136,
+            "h": 108.796875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              147,
+              267.671875,
+              147,
+              555.53125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              430,
+              932
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-curious-live.webp",
+            "host": [
+              366,
+              275.984375
+            ]
+          },
+          "ms": [
+            19,
+            326,
+            660,
+            974,
+            1319,
+            1679,
+            2122,
+            2479,
+            2761,
+            3159,
+            3688
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "large-curious-again",
+          "label": "curious-again",
+          "expected": "motion",
+          "box": {
+            "x": 147,
+            "y": 267.671875,
+            "w": 136,
+            "h": 108.796875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              147,
+              267.671875,
+              147,
+              555.53125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              430,
+              932
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-curious-live.webp",
+            "host": [
+              366,
+              275.984375
+            ]
+          },
+          "ms": [
+            17,
+            333,
+            666,
+            968,
+            1319,
+            1678,
+            2118,
+            2478,
+            2759,
+            3158,
+            3689
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "large-offline",
+          "label": "offline",
+          "expected": "motion",
+          "box": {
+            "x": 23.90625,
+            "y": 825.953125,
+            "w": 88,
+            "h": 70.390625,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              23.90625,
+              825.953125,
+              318.09375,
+              35.65625
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              430,
+              932
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-offline-live.webp",
+            "host": [
+              404.1875,
+              109.6875
+            ]
+          },
+          "ms": [
+            10,
+            329,
+            646,
+            966,
+            1316,
+            1679,
+            2125,
+            2479,
+            2756,
+            3156,
+            3687
+          ],
+          "scroll": [
+            0,
+            132
+          ]
+        },
+        {
+          "id": "large-restored",
+          "label": "restored",
+          "expected": "motion",
+          "box": {
+            "x": 108.5,
+            "y": 853.8125,
+            "w": 64,
+            "h": 51.1875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              108.5,
+              853.8125,
+              257.5,
+              27
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              430,
+              932
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-happy-live.webp",
+            "host": [
+              235,
+              73.1875
+            ]
+          },
+          "ms": [
+            12,
+            397,
+            829,
+            1286,
+            1655,
+            2156,
+            2658
+          ],
+          "scroll": [
+            0,
+            762
+          ]
+        }
+      ],
+      "errors": [],
+      "missing": [],
+      "expectedConsole": [],
+      "cache": "para-static-v13",
+      "finishInitial": [
+        28,
+        238.796875,
+        110,
+        88
+      ]
+    },
+    "landscape": {
+      "width": 844,
+      "height": 390,
+      "dpr": 2,
+      "touch": true,
+      "checks": [
+        "search",
+        "network",
+        "pwa",
+        "draft",
+        "walk",
+        "practice"
+      ],
+      "traces": [
+        {
+          "id": "landscape-curious",
+          "label": "curious",
+          "expected": "motion",
+          "box": {
+            "x": 347,
+            "y": 269.671875,
+            "w": 150,
+            "h": 120,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              347,
+              269.671875,
+              347,
+              0.328125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              844,
+              390
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-curious-live.webp",
+            "host": [
+              760,
+              251.1875
+            ]
+          },
+          "ms": [
+            10,
+            338,
+            672,
+            968,
+            1322,
+            1677,
+            2119,
+            2478,
+            2756,
+            3156,
+            3686
+          ],
+          "scroll": [
+            0,
+            26
+          ]
+        },
+        {
+          "id": "landscape-curious-again",
+          "label": "curious-again",
+          "expected": "motion",
+          "box": {
+            "x": 347,
+            "y": 111.671875,
+            "w": 150,
+            "h": 120,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              347,
+              111.671875,
+              347,
+              158.328125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              844,
+              390
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-curious-live.webp",
+            "host": [
+              760,
+              251.1875
+            ]
+          },
+          "ms": [
+            10,
+            327,
+            650,
+            968,
+            1319,
+            1686,
+            2118,
+            2477,
+            2759,
+            3157,
+            3689
+          ],
+          "scroll": [
+            0,
+            184
+          ]
+        },
+        {
+          "id": "landscape-offline",
+          "label": "offline",
+          "expected": "motion",
+          "box": {
+            "x": 171,
+            "y": 299,
+            "w": 80,
+            "h": 64,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              171,
+              299,
+              593,
+              27
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              844,
+              390
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-offline-live.webp",
+            "host": [
+              520,
+              86
+            ]
+          },
+          "ms": [
+            9,
+            334,
+            654,
+            969,
+            1316,
+            1677,
+            2117,
+            2476,
+            2757,
+            3159,
+            3690
+          ],
+          "scroll": [
+            0,
+            684
+          ]
+        },
+        {
+          "id": "landscape-restored",
+          "label": "restored",
+          "expected": "motion",
+          "box": {
+            "x": 306.5,
+            "y": 311.8125,
+            "w": 64,
+            "h": 51.1875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              306.5,
+              311.8125,
+              473.5,
+              27
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              844,
+              390
+            ],
+            "touch": 1,
+            "inline": false,
+            "path": "/cat-happy-live.webp",
+            "host": [
+              249,
+              73.1875
+            ]
+          },
+          "ms": [
+            12,
+            397,
+            832,
+            1289,
+            1664,
+            2161,
+            2659
+          ],
+          "scroll": [
+            0,
+            1146
+          ]
+        }
+      ],
+      "errors": [],
+      "missing": [],
+      "expectedConsole": [],
+      "cache": "para-static-v13",
+      "finishInitial": [
+        32,
+        283.71875,
+        120,
+        96
+      ]
+    },
+    "laptop": {
+      "width": 1366,
+      "height": 768,
+      "dpr": 1,
+      "touch": false,
+      "checks": [
+        "search",
+        "network",
+        "pwa",
+        "draft",
+        "walk",
+        "practice",
+        "student",
+        "missing-file"
+      ],
+      "traces": [
+        {
+          "id": "laptop-curious",
+          "label": "curious",
+          "expected": "motion",
+          "box": {
+            "x": 728,
+            "y": 256.671875,
+            "w": 150,
+            "h": 120,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              728,
+              256.671875,
+              488,
+              391.328125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-curious-live.webp",
+            "host": [
+              984,
+              251.1875
+            ]
+          },
+          "ms": [
+            11,
+            326,
+            668,
+            971,
+            1317,
+            1677,
+            2124,
+            2477,
+            2758,
+            3158,
+            3687
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "laptop-curious-again",
+          "label": "curious-again",
+          "expected": "motion",
+          "box": {
+            "x": 728,
+            "y": 256.671875,
+            "w": 150,
+            "h": 120,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              728,
+              256.671875,
+              488,
+              391.328125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-curious-live.webp",
+            "host": [
+              984,
+              251.1875
+            ]
+          },
+          "ms": [
+            10,
+            326,
+            668,
+            971,
+            1319,
+            1679,
+            2123,
+            2479,
+            2758,
+            3160,
+            3688
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "laptop-curious-reduced",
+          "label": "curious-reduced",
+          "expected": "static",
+          "box": {
+            "x": 728,
+            "y": 256.671875,
+            "w": 150,
+            "h": 120,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              728,
+              256.671875,
+              488,
+              391.328125
+            ],
+            "natural": [
+              640,
+              512
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-curious.webp",
+            "host": [
+              984,
+              251.1875
+            ]
+          },
+          "ms": [
+            15,
+            470,
+            1055,
+            1488
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "laptop-offline",
+          "label": "offline",
+          "expected": "motion",
+          "box": {
+            "x": 432,
+            "y": 677,
+            "w": 80,
+            "h": 64,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              432,
+              677,
+              854,
+              27
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-offline-live.webp",
+            "host": [
+              520,
+              86
+            ]
+          },
+          "ms": [
+            11,
+            337,
+            692,
+            969,
+            1320,
+            1678,
+            2116,
+            2476,
+            2756,
+            3157,
+            3687
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "laptop-restored",
+          "label": "restored",
+          "expected": "motion",
+          "box": {
+            "x": 567.5,
+            "y": 689.8125,
+            "w": 64,
+            "h": 51.1875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              567.5,
+              689.8125,
+              734.5,
+              27
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-happy-live.webp",
+            "host": [
+              249,
+              73.1875
+            ]
+          },
+          "ms": [
+            9,
+            398,
+            837,
+            1287,
+            1657,
+            2159,
+            2658
+          ],
+          "scroll": [
+            0,
+            375
+          ]
+        },
+        {
+          "id": "laptop-offline-again",
+          "label": "offline-again",
+          "expected": "motion",
+          "box": {
+            "x": 432,
+            "y": 677,
+            "w": 80,
+            "h": 64,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              432,
+              677,
+              854,
+              27
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-offline-live.webp",
+            "host": [
+              520,
+              86
+            ]
+          },
+          "ms": [
+            8,
+            326,
+            673,
+            966,
+            1317,
+            1676,
+            2116,
+            2478,
+            2756,
+            3156,
+            3687
+          ],
+          "scroll": [
+            0,
+            273
+          ]
+        },
+        {
+          "id": "laptop-restored-again",
+          "label": "restored-again",
+          "expected": "motion",
+          "box": {
+            "x": 567.5,
+            "y": 689.8125,
+            "w": 64,
+            "h": 51.1875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              567.5,
+              689.8125,
+              734.5,
+              27
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-happy-live.webp",
+            "host": [
+              249,
+              73.1875
+            ]
+          },
+          "ms": [
+            9,
+            396,
+            853,
+            1288,
+            1658,
+            2160,
+            2664
+          ],
+          "scroll": [
+            0,
+            273
+          ]
+        },
+        {
+          "id": "laptop-offline-reduced",
+          "label": "offline-reduced",
+          "expected": "static",
+          "box": {
+            "x": 432,
+            "y": 677,
+            "w": 80,
+            "h": 64,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              432,
+              677,
+              854,
+              27
+            ],
+            "natural": [
+              640,
+              512
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-offline.webp",
+            "host": [
+              520,
+              86
+            ]
+          },
+          "ms": [
+            18,
+            467,
+            1071,
+            1488
+          ],
+          "scroll": [
+            0,
+            273
+          ]
+        },
+        {
+          "id": "laptop-restored-reduced",
+          "label": "restored-reduced",
+          "expected": "static",
+          "box": {
+            "x": 567.5,
+            "y": 689.8125,
+            "w": 64,
+            "h": 51.1875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              567.5,
+              689.8125,
+              734.5,
+              27
+            ],
+            "natural": [
+              640,
+              512
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-happy.webp",
+            "host": [
+              249,
+              73.1875
+            ]
+          },
+          "ms": [
+            10,
+            468,
+            1087,
+            1495
+          ],
+          "scroll": [
+            0,
+            273
+          ]
+        },
+        {
+          "id": "laptop-offline-page",
+          "label": "offline-page",
+          "expected": "motion",
+          "box": {
+            "x": 545,
+            "y": 151.90625,
+            "w": 276,
+            "h": 220.796875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              545,
+              151.90625,
+              545,
+              395.296875
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-offline-live.webp",
+            "host": [
+              398,
+              252.796875
+            ]
+          },
+          "ms": [
+            15,
+            333,
+            693,
+            968,
+            1318,
+            1678,
+            2117,
+            2478,
+            2756,
+            3157,
+            3686
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "laptop-form-offline",
+          "label": "form-offline",
+          "expected": "motion",
+          "box": {
+            "x": 463,
+            "y": 142.75,
+            "w": 80,
+            "h": 64,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              463,
+              142.75,
+              823,
+              561.25
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-offline-live.webp",
+            "host": [
+              458,
+              86
+            ]
+          },
+          "ms": [
+            11,
+            339,
+            732,
+            972,
+            1319,
+            1680,
+            2123,
+            2477,
+            2758,
+            3157,
+            3688
+          ],
+          "scroll": [
+            0,
+            200
+          ]
+        },
+        {
+          "id": "laptop-form-restored",
+          "label": "form-restored",
+          "expected": "motion",
+          "box": {
+            "x": 463,
+            "y": 149.15625,
+            "w": 64,
+            "h": 51.1875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              463,
+              149.15625,
+              839,
+              567.65625
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-happy-live.webp",
+            "host": [
+              458,
+              73.1875
+            ]
+          },
+          "ms": [
+            11,
+            399,
+            917,
+            1290,
+            1658,
+            2163,
+            2677
+          ],
+          "scroll": [
+            0,
+            200
+          ]
+        },
+        {
+          "id": "laptop-walk",
+          "label": "walk",
+          "expected": "motion",
+          "box": {
+            "x": 167.890625,
+            "y": 363.953125,
+            "w": 503.359375,
+            "h": 287.625,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              167.890625,
+              363.953125,
+              694.75,
+              116.421875
+            ],
+            "natural": [
+              616,
+              440
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/steps.webp",
+            "host": [
+              503.359375,
+              287.625
+            ]
+          },
+          "ms": [
+            29,
+            334,
+            728,
+            972,
+            1326,
+            1683,
+            2128,
+            2481,
+            2758,
+            3158,
+            3694
+          ],
+          "control": [
+            457,
+            241
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "laptop-walk-paused",
+          "label": "walk-paused",
+          "expected": "static",
+          "box": {
+            "x": 167.890625,
+            "y": 363.953125,
+            "w": 503.359375,
+            "h": 287.625,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              167.890625,
+              363.953125,
+              694.75,
+              116.421875
+            ],
+            "natural": [
+              616,
+              440
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/kitten.webp",
+            "host": [
+              503.359375,
+              287.625
+            ]
+          },
+          "ms": [
+            29,
+            467,
+            1049,
+            1488
+          ],
+          "control": [
+            457,
+            241
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "laptop-practice-search",
+          "label": "practice-search",
+          "expected": "motion",
+          "box": {
+            "x": 608,
+            "y": 420.671875,
+            "w": 150,
+            "h": 120,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              608,
+              420.671875,
+              608,
+              227.328125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": true,
+            "path": "embedded",
+            "host": [
+              1162,
+              251.1875
+            ]
+          },
+          "ms": [
+            50,
+            367,
+            719,
+            1011,
+            1395,
+            1722,
+            2165,
+            2518,
+            2798,
+            3232,
+            3727
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "laptop-practice-search-again",
+          "label": "practice-search-again",
+          "expected": "motion",
+          "box": {
+            "x": 608,
+            "y": 420.671875,
+            "w": 150,
+            "h": 120,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              608,
+              420.671875,
+              608,
+              227.328125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": true,
+            "path": "embedded",
+            "host": [
+              1162,
+              251.1875
+            ]
+          },
+          "ms": [
+            45,
+            369,
+            709,
+            1004,
+            1356,
+            1716,
+            2155,
+            2515,
+            2829,
+            3196,
+            3743
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "laptop-finished",
+          "label": "finished",
+          "expected": "motion",
+          "box": {
+            "x": 87,
+            "y": 283.71875,
+            "w": 120,
+            "h": 96,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              87,
+              283.71875,
+              1159,
+              388.28125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": true,
+            "path": "embedded",
+            "host": [
+              1216,
+              112
+            ]
+          },
+          "ms": [
+            104,
+            398,
+            799,
+            1105,
+            1382,
+            1740,
+            2193,
+            2545,
+            2870,
+            3218,
+            3747
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "laptop-fallback-form",
+          "label": "fallback-form",
+          "expected": "static",
+          "box": {
+            "x": 432,
+            "y": 677,
+            "w": 80,
+            "h": 64,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              432,
+              677,
+              854,
+              27
+            ],
+            "natural": [
+              640,
+              512
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-offline.webp",
+            "host": [
+              520,
+              86
+            ]
+          },
+          "ms": [
+            8,
+            466,
+            1050,
+            1486
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "laptop-fallback-page",
+          "label": "fallback-page",
+          "expected": "static",
+          "box": {
+            "x": 545,
+            "y": 151.90625,
+            "w": 276,
+            "h": 220.796875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              545,
+              151.90625,
+              545,
+              395.296875
+            ],
+            "natural": [
+              640,
+              512
+            ],
+            "viewport": [
+              1366,
+              768
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-offline.webp",
+            "host": [
+              398,
+              252.796875
+            ]
+          },
+          "ms": [
+            8,
+            467,
+            1034,
+            1487
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        }
+      ],
+      "errors": [],
+      "missing": [
+        {
+          "path": "/cat-offline-live.webp",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "path": "/cat-offline-live.webp",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "expectedConsole": [
+        {
+          "path": "/cat-offline-live.webp",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        },
+        {
+          "path": "/cat-offline-live.webp",
+          "message": "Failed to load resource: net::ERR_FAILED"
+        }
+      ],
+      "cache": "para-static-v13",
+      "finishInitial": [
+        87,
+        283.71875,
+        120,
+        96
+      ]
+    },
+    "desktop": {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "touch": false,
+      "checks": [
+        "search",
+        "network",
+        "pwa",
+        "draft",
+        "walk",
+        "practice"
+      ],
+      "traces": [
+        {
+          "id": "desktop-curious",
+          "label": "curious",
+          "expected": "motion",
+          "box": {
+            "x": 1005,
+            "y": 256.671875,
+            "w": 150,
+            "h": 120,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              1005,
+              256.671875,
+              765,
+              703.328125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1920,
+              1080
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-curious-live.webp",
+            "host": [
+              1368,
+              251.1875
+            ]
+          },
+          "ms": [
+            9,
+            328,
+            694,
+            966,
+            1316,
+            1677,
+            2116,
+            2479,
+            2764,
+            3159,
+            3686
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "desktop-curious-again",
+          "label": "curious-again",
+          "expected": "motion",
+          "box": {
+            "x": 1005,
+            "y": 256.671875,
+            "w": 150,
+            "h": 120,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              1005,
+              256.671875,
+              765,
+              703.328125
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1920,
+              1080
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-curious-live.webp",
+            "host": [
+              1368,
+              251.1875
+            ]
+          },
+          "ms": [
+            14,
+            329,
+            723,
+            967,
+            1317,
+            1687,
+            2117,
+            2480,
+            2758,
+            3158,
+            3692
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "desktop-offline",
+          "label": "offline",
+          "expected": "motion",
+          "box": {
+            "x": 709,
+            "y": 989,
+            "w": 80,
+            "h": 64,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              709,
+              989,
+              1131,
+              27
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1920,
+              1080
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-offline-live.webp",
+            "host": [
+              520,
+              86
+            ]
+          },
+          "ms": [
+            20,
+            333,
+            745,
+            968,
+            1318,
+            1683,
+            2117,
+            2484,
+            2756,
+            3156,
+            3687
+          ],
+          "scroll": [
+            0,
+            0
+          ]
+        },
+        {
+          "id": "desktop-restored",
+          "label": "restored",
+          "expected": "motion",
+          "box": {
+            "x": 844.5,
+            "y": 1001.8125,
+            "w": 64,
+            "h": 51.1875,
+            "over": 0,
+            "overlap": false,
+            "cut": false,
+            "margins": [
+              844.5,
+              1001.8125,
+              1011.5,
+              27
+            ],
+            "natural": [
+              320,
+              256
+            ],
+            "viewport": [
+              1920,
+              1080
+            ],
+            "touch": 0,
+            "inline": false,
+            "path": "/cat-happy-live.webp",
+            "host": [
+              249,
+              73.1875
+            ]
+          },
+          "ms": [
+            10,
+            397,
+            861,
+            1286,
+            1657,
+            2157,
+            2659
+          ],
+          "scroll": [
+            0,
+            70
+          ]
+        }
+      ],
+      "errors": [],
+      "missing": [],
+      "expectedConsole": [],
+      "cache": "para-static-v13",
+      "finishInitial": [
+        364,
+        283.71875,
+        120,
+        96
+      ]
+    }
+  },
+  "failures": []
+}

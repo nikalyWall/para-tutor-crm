@@ -1,0 +1,347 @@
+00:00.414  blend            | Read blend: "/content/emotions.blend"
+POSE offline {'planted': 0.0, 'wrist': 0.0, 'grip': 0.0, 'end_error': 0.0, 'head_step_rad': 0.07604, 'head_travel_rad': 0.37776}
+POSE curious {'planted': 0.0, 'wrist': 0.11917, 'grip': 0.0, 'end_error': 0.0, 'head_step_rad': 0.07238, 'head_travel_rad': 0.24974}
+POSE happy {'planted': 0.0, 'wrist': 0.10494, 'grip': 0.0, 'end_error': 0.0, 'head_step_rad': 0.07032, 'head_travel_rad': 0.26092}
+00:00.833  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Info: Saved as "emotions-motion.blend"
+CYCLES OPTIX ['Tesla T4']
+00:05.316  render           | Saved: '/content/final/offline-01.png'
+FRAME offline 1
+00:10.623  render           | Saved: '/content/final/offline-02.png'
+FRAME offline 2
+00:14.323  render           | Saved: '/content/final/offline-03.png'
+FRAME offline 3
+00:17.718  render           | Saved: '/content/final/offline-04.png'
+FRAME offline 4
+00:20.992  render           | Saved: '/content/final/offline-05.png'
+FRAME offline 5
+00:25.776  render           | Saved: '/content/final/offline-06.png'
+FRAME offline 6
+00:33.942  render           | Saved: '/content/final/offline-07.png'
+FRAME offline 7
+00:37.456  render           | Saved: '/content/final/offline-08.png'
+FRAME offline 8
+00:41.212  render           | Saved: '/content/final/offline-09.png'
+FRAME offline 9
+00:46.401  render           | Saved: '/content/final/offline-10.png'
+FRAME offline 10
+00:50.038  render           | Saved: '/content/final/offline-11.png'
+FRAME offline 11
+00:53.381  render           | Saved: '/content/final/offline-12.png'
+FRAME offline 12
+00:56.638  render           | Saved: '/content/final/offline-13.png'
+FRAME offline 13
+01:01.117  render           | Saved: '/content/final/offline-14.png'
+FRAME offline 14
+01:05.939  render           | Saved: '/content/final/offline-15.png'
+FRAME offline 15
+01:09.227  render           | Saved: '/content/final/offline-16.png'
+FRAME offline 16
+01:12.955  render           | Saved: '/content/final/offline-17.png'
+FRAME offline 17
+01:17.122  render           | Saved: '/content/final/offline-18.png'
+FRAME offline 18
+01:22.281  render           | Saved: '/content/final/offline-19.png'
+FRAME offline 19
+01:25.955  render           | Saved: '/content/final/offline-20.png'
+FRAME offline 20
+01:29.202  render           | Saved: '/content/final/offline-21.png'
+FRAME offline 21
+01:32.436  render           | Saved: '/content/final/offline-22.png'
+FRAME offline 22
+01:36.562  render           | Saved: '/content/final/offline-23.png'
+FRAME offline 23
+01:41.457  render           | Saved: '/content/final/offline-24.png'
+FRAME offline 24
+01:44.630  render           | Saved: '/content/final/offline-25.png'
+FRAME offline 25
+01:47.765  render           | Saved: '/content/final/offline-26.png'
+FRAME offline 26
+01:51.006  render           | Saved: '/content/final/offline-27.png'
+FRAME offline 27
+01:55.808  render           | Saved: '/content/final/offline-28.png'
+FRAME offline 28
+02:00.376  render           | Saved: '/content/final/offline-29.png'
+FRAME offline 29
+02:03.660  render           | Saved: '/content/final/offline-30.png'
+FRAME offline 30
+02:06.851  render           | Saved: '/content/final/offline-31.png'
+FRAME offline 31
+02:10.156  render           | Saved: '/content/final/offline-32.png'
+FRAME offline 32
+02:15.173  render           | Saved: '/content/final/offline-33.png'
+FRAME offline 33
+02:19.064  render           | Saved: '/content/final/offline-34.png'
+FRAME offline 34
+02:22.214  render           | Saved: '/content/final/offline-35.png'
+FRAME offline 35
+02:25.385  render           | Saved: '/content/final/offline-36.png'
+FRAME offline 36
+02:29.305  render           | Saved: '/content/final/offline-37.png'
+FRAME offline 37
+02:34.209  render           | Saved: '/content/final/offline-38.png'
+FRAME offline 38
+02:37.592  render           | Saved: '/content/final/offline-39.png'
+FRAME offline 39
+02:40.829  render           | Saved: '/content/final/offline-40.png'
+FRAME offline 40
+02:44.007  render           | Saved: '/content/final/offline-41.png'
+FRAME offline 41
+02:48.363  render           | Saved: '/content/final/offline-42.png'
+FRAME offline 42
+02:53.609  render           | Saved: '/content/final/offline-43.png'
+FRAME offline 43
+02:56.915  render           | Saved: '/content/final/offline-44.png'
+FRAME offline 44
+03:00.208  render           | Saved: '/content/final/offline-45.png'
+FRAME offline 45
+03:03.365  render           | Saved: '/content/final/offline-46.png'
+FRAME offline 46
+03:08.210  render           | Saved: '/content/final/offline-47.png'
+FRAME offline 47
+03:12.903  render           | Saved: '/content/final/offline-48.png'
+FRAME offline 48
+03:17.888  render           | Saved: '/content/final/offline-49.png'
+FRAME offline 49
+03:21.310  render           | Saved: '/content/final/offline-50.png'
+FRAME offline 50
+03:24.958  render           | Saved: '/content/final/offline-51.png'
+FRAME offline 51
+03:28.418  render           | Saved: '/content/final/offline-52.png'
+FRAME offline 52
+03:33.681  render           | Saved: '/content/final/offline-53.png'
+FRAME offline 53
+03:38.769  render           | Saved: '/content/final/offline-54.png'
+FRAME offline 54
+03:43.915  render           | Saved: '/content/final/offline-55.png'
+FRAME offline 55
+03:47.640  render           | Saved: '/content/final/offline-56.png'
+FRAME offline 56
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+03:51.706  render           | Saved: '/content/final/curious-01.png'
+FRAME curious 1
+03:56.142  render           | Saved: '/content/final/curious-02.png'
+FRAME curious 2
+04:01.123  render           | Saved: '/content/final/curious-03.png'
+FRAME curious 3
+04:06.407  render           | Saved: '/content/final/curious-04.png'
+FRAME curious 4
+04:09.868  render           | Saved: '/content/final/curious-05.png'
+FRAME curious 5
+04:13.210  render           | Saved: '/content/final/curious-06.png'
+FRAME curious 6
+04:16.517  render           | Saved: '/content/final/curious-07.png'
+FRAME curious 7
+04:21.383  render           | Saved: '/content/final/curious-08.png'
+FRAME curious 8
+04:26.334  render           | Saved: '/content/final/curious-09.png'
+FRAME curious 9
+04:31.458  render           | Saved: '/content/final/curious-10.png'
+FRAME curious 10
+04:34.737  render           | Saved: '/content/final/curious-11.png'
+FRAME curious 11
+04:38.128  render           | Saved: '/content/final/curious-12.png'
+FRAME curious 12
+04:41.418  render           | Saved: '/content/final/curious-13.png'
+FRAME curious 13
+04:46.477  render           | Saved: '/content/final/curious-14.png'
+FRAME curious 14
+04:51.334  render           | Saved: '/content/final/curious-15.png'
+FRAME curious 15
+04:55.981  render           | Saved: '/content/final/curious-16.png'
+FRAME curious 16
+04:59.298  render           | Saved: '/content/final/curious-17.png'
+FRAME curious 17
+05:02.549  render           | Saved: '/content/final/curious-18.png'
+FRAME curious 18
+05:06.044  render           | Saved: '/content/final/curious-19.png'
+FRAME curious 19
+05:11.195  render           | Saved: '/content/final/curious-20.png'
+FRAME curious 20
+05:16.222  render           | Saved: '/content/final/curious-21.png'
+FRAME curious 21
+05:20.953  render           | Saved: '/content/final/curious-22.png'
+FRAME curious 22
+05:24.266  render           | Saved: '/content/final/curious-23.png'
+FRAME curious 23
+05:27.703  render           | Saved: '/content/final/curious-24.png'
+FRAME curious 24
+05:31.323  render           | Saved: '/content/final/curious-25.png'
+FRAME curious 25
+05:36.337  render           | Saved: '/content/final/curious-26.png'
+FRAME curious 26
+05:41.457  render           | Saved: '/content/final/curious-27.png'
+FRAME curious 27
+05:45.771  render           | Saved: '/content/final/curious-28.png'
+FRAME curious 28
+05:49.056  render           | Saved: '/content/final/curious-29.png'
+FRAME curious 29
+05:52.430  render           | Saved: '/content/final/curious-30.png'
+FRAME curious 30
+05:56.390  render           | Saved: '/content/final/curious-31.png'
+FRAME curious 31
+06:01.397  render           | Saved: '/content/final/curious-32.png'
+FRAME curious 32
+06:06.527  render           | Saved: '/content/final/curious-33.png'
+FRAME curious 33
+06:10.583  render           | Saved: '/content/final/curious-34.png'
+FRAME curious 34
+06:15.099  render           | Saved: '/content/final/curious-35.png'
+FRAME curious 35
+06:19.994  render           | Saved: '/content/final/curious-36.png'
+FRAME curious 36
+06:24.852  render           | Saved: '/content/final/curious-37.png'
+FRAME curious 37
+06:30.392  render           | Saved: '/content/final/curious-38.png'
+FRAME curious 38
+06:34.191  render           | Saved: '/content/final/curious-39.png'
+FRAME curious 39
+06:37.673  render           | Saved: '/content/final/curious-40.png'
+FRAME curious 40
+06:43.023  render           | Saved: '/content/final/curious-41.png'
+FRAME curious 41
+06:49.027  render           | Saved: '/content/final/curious-42.png'
+FRAME curious 42
+06:54.844  render           | Saved: '/content/final/curious-43.png'
+FRAME curious 43
+06:58.234  render           | Saved: '/content/final/curious-44.png'
+FRAME curious 44
+07:01.886  render           | Saved: '/content/final/curious-45.png'
+FRAME curious 45
+07:05.153  render           | Saved: '/content/final/curious-46.png'
+FRAME curious 46
+07:11.119  render           | Saved: '/content/final/curious-47.png'
+FRAME curious 47
+07:16.764  render           | Saved: '/content/final/curious-48.png'
+FRAME curious 48
+07:20.679  render           | Saved: '/content/final/curious-49.png'
+FRAME curious 49
+07:24.126  render           | Saved: '/content/final/curious-50.png'
+FRAME curious 50
+07:27.326  render           | Saved: '/content/final/curious-51.png'
+FRAME curious 51
+07:32.187  render           | Saved: '/content/final/curious-52.png'
+FRAME curious 52
+07:37.561  render           | Saved: '/content/final/curious-53.png'
+FRAME curious 53
+07:42.859  render           | Saved: '/content/final/curious-54.png'
+FRAME curious 54
+07:46.152  render           | Saved: '/content/final/curious-55.png'
+FRAME curious 55
+07:49.670  render           | Saved: '/content/final/curious-56.png'
+FRAME curious 56
+07:53.919  render           | Saved: '/content/final/happy-01.png'
+FRAME happy 1
+07:59.710  render           | Saved: '/content/final/happy-02.png'
+FRAME happy 2
+08:05.367  render           | Saved: '/content/final/happy-03.png'
+FRAME happy 3
+08:08.989  render           | Saved: '/content/final/happy-04.png'
+FRAME happy 4
+08:12.585  render           | Saved: '/content/final/happy-05.png'
+FRAME happy 5
+08:15.750  render           | Saved: '/content/final/happy-06.png'
+FRAME happy 6
+08:20.715  render           | Saved: '/content/final/happy-07.png'
+FRAME happy 7
+08:26.366  render           | Saved: '/content/final/happy-08.png'
+FRAME happy 8
+08:31.379  render           | Saved: '/content/final/happy-09.png'
+FRAME happy 9
+08:34.714  render           | Saved: '/content/final/happy-10.png'
+FRAME happy 10
+08:37.993  render           | Saved: '/content/final/happy-11.png'
+FRAME happy 11
+08:41.429  render           | Saved: '/content/final/happy-12.png'
+FRAME happy 12
+08:47.117  render           | Saved: '/content/final/happy-13.png'
+FRAME happy 13
+08:52.091  render           | Saved: '/content/final/happy-14.png'
+FRAME happy 14
+08:56.454  render           | Saved: '/content/final/happy-15.png'
+FRAME happy 15
+09:00.098  render           | Saved: '/content/final/happy-16.png'
+FRAME happy 16
+09:03.381  render           | Saved: '/content/final/happy-17.png'
+FRAME happy 17
+09:08.151  render           | Saved: '/content/final/happy-18.png'
+FRAME happy 18
+09:13.183  render           | Saved: '/content/final/happy-19.png'
+FRAME happy 19
+09:18.536  render           | Saved: '/content/final/happy-20.png'
+FRAME happy 20
+09:22.047  render           | Saved: '/content/final/happy-21.png'
+FRAME happy 21
+09:25.250  render           | Saved: '/content/final/happy-22.png'
+FRAME happy 22
+09:28.796  render           | Saved: '/content/final/happy-23.png'
+FRAME happy 23
+09:33.886  render           | Saved: '/content/final/happy-24.png'
+FRAME happy 24
+09:39.314  render           | Saved: '/content/final/happy-25.png'
+FRAME happy 25
+09:43.956  render           | Saved: '/content/final/happy-26.png'
+FRAME happy 26
+09:47.174  render           | Saved: '/content/final/happy-27.png'
+FRAME happy 27
+09:50.660  render           | Saved: '/content/final/happy-28.png'
+FRAME happy 28
+09:54.591  render           | Saved: '/content/final/happy-29.png'
+FRAME happy 29
+10:00.008  render           | Saved: '/content/final/happy-30.png'
+FRAME happy 30
+10:05.655  render           | Saved: '/content/final/happy-31.png'
+FRAME happy 31
+10:09.266  render           | Saved: '/content/final/happy-32.png'
+FRAME happy 32
+10:12.398  render           | Saved: '/content/final/happy-33.png'
+FRAME happy 33
+10:15.539  render           | Saved: '/content/final/happy-34.png'
+FRAME happy 34
+10:20.492  render           | Saved: '/content/final/happy-35.png'
+FRAME happy 35
+10:25.866  render           | Saved: '/content/final/happy-36.png'
+FRAME happy 36
+10:30.915  render           | Saved: '/content/final/happy-37.png'
+FRAME happy 37
+10:34.057  render           | Saved: '/content/final/happy-38.png'
+FRAME happy 38
+10:37.396  render           | Saved: '/content/final/happy-39.png'
+FRAME happy 39
+10:41.148  render           | Saved: '/content/final/happy-40.png'
+FRAME happy 40
+10:46.580  render           | Saved: '/content/final/happy-41.png'
+FRAME happy 41
+10:51.795  render           | Saved: '/content/final/happy-42.png'
+FRAME happy 42
+10:55.640  render           | Saved: '/content/final/happy-43.png'
+FRAME happy 43
+10:59.233  render           | Saved: '/content/final/happy-44.png'
+FRAME happy 44
+11:02.417  render           | Saved: '/content/final/happy-45.png'
+FRAME happy 45
+11:07.367  render           | Saved: '/content/final/happy-46.png'
+FRAME happy 46
+11:12.412  render           | Saved: '/content/final/happy-47.png'
+FRAME happy 47
+11:17.749  render           | Saved: '/content/final/happy-48.png'
+FRAME happy 48
+11:21.354  render           | Saved: '/content/final/happy-49.png'
+FRAME happy 49
+11:24.561  render           | Saved: '/content/final/happy-50.png'
+FRAME happy 50
+11:28.444  render           | Saved: '/content/final/happy-51.png'
+FRAME happy 51
+11:33.971  render           | Saved: '/content/final/happy-52.png'
+FRAME happy 52
+11:38.836  render           | Saved: '/content/final/happy-53.png'
+FRAME happy 53
+11:43.348  render           | Saved: '/content/final/happy-54.png'
+FRAME happy 54
+11:46.597  render           | Saved: '/content/final/happy-55.png'
+FRAME happy 55
+11:50.027  render           | Saved: '/content/final/happy-56.png'
+FRAME happy 56
+PARA RENDER COMPLETE final
+
+Blender quit

@@ -1,0 +1,1321 @@
+{
+  "browser": "159.0.8154.112",
+  "runs": [
+    {
+      "key": "diary-mint-small",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 65,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 65,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-tempo-small",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 65,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 65,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-dusk-small",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 65,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 65,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-glass-small",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 60,
+          "excluded": 5,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 60,
+          "excluded": 5,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-web-small",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "parent shortcuts keep the original family context",
+        "month and status selection, request outside attendance, privacy",
+        "read-only parent refresh"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 50,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 40,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 35,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 36,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 36,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-mint-phone",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 65,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 65,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-tempo-phone",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 65,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 65,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-dusk-phone",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 65,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 65,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-glass-phone",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 60,
+          "excluded": 5,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 60,
+          "excluded": 5,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 42,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-web-phone",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "parent shortcuts keep the original family context",
+        "month and status selection, request outside attendance, privacy",
+        "read-only parent refresh"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 50,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 40,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 35,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 36,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 36,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-mint-tablet",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 66,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 66,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 44,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-tempo-tablet",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 66,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 66,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 44,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-dusk-tablet",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 66,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 66,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 44,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-glass-tablet",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 61,
+          "excluded": 5,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 61,
+          "excluded": 5,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 44,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-web-tablet",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "parent shortcuts keep the original family context",
+        "month and status selection, request outside attendance, privacy",
+        "read-only parent refresh"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 51,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 40,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 36,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 37,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 37,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-mint-desktop",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 70,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 70,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 47,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 48,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 47,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-tempo-desktop",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 70,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 70,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 47,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 48,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 47,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-dusk-desktop",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 68,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 68,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 45,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 46,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 45,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-glass-desktop",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 63,
+          "excluded": 5,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 63,
+          "excluded": 5,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 45,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 46,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 45,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-web-desktop",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "parent shortcuts keep the original family context",
+        "month and status selection, request outside attendance, privacy",
+        "read-only parent refresh"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 53,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 40,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 36,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 37,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 37,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-mint-landscape",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 66,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 66,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 44,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-tempo-landscape",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 66,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 66,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 44,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-dusk-landscape",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 66,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 66,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 44,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-glass-landscape",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "role change, invitation, confirmation and switching learner",
+        "month and status selection, request outside attendance, privacy",
+        "attendance follows teacher action and undo"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 61,
+          "excluded": 5,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 34,
+          "excluded": 0,
+          "items": []
+        },
+        "after-reply": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 61,
+          "excluded": 5,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 44,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 43,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    },
+    {
+      "key": "diary-web-landscape",
+      "steps": [
+        "history, unmarked status, day on second page, slot preview, reset",
+        "parent shortcuts keep the original family context",
+        "month and status selection, request outside attendance, privacy",
+        "read-only parent refresh"
+      ],
+      "screens": {
+        "past": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 47,
+          "excluded": 0,
+          "items": []
+        },
+        "choose-date": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 40,
+          "excluded": 0,
+          "items": []
+        },
+        "family": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 36,
+          "excluded": 0,
+          "items": []
+        },
+        "unmarked": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 37,
+          "excluded": 0,
+          "items": []
+        },
+        "final": {
+          "overflow": 0,
+          "bad": [],
+          "checked": 37,
+          "excluded": 0,
+          "items": []
+        }
+      },
+      "errors": []
+    }
+  ],
+  "fails": []
+}

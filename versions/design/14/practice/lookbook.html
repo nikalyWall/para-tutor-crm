@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f5f5ee">
+<title>Пара · Выбор оформления</title>
+<link rel="icon" href="{{MARK}}">
+<style>
+{{FONT}}
+:root{--ink:#163c34;--muted:#526a61;--brand:#0c5d4d;--paper:#f5f5ee;--line:#dce4da;font:500 100%/1.5 Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1640px;padding:0 clamp(16px,3.8vw,60px) 40px}
+button,a,select{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer;text-decoration:none}
+button,select,a.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;background:white;border:1px solid var(--line);border-radius:13px;font-size:.9rem;font-weight:650;padding:9px 16px}
+:focus-visible{outline:3px solid #a85819;outline-offset:3px}
+svg{width:19px;height:19px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.bar,.brand,.intro,.tools,.devices,.line,.viewer-tools,.viewer-title,footer{display:flex;align-items:center}
+.bar,.intro,.line,.viewer-tools,footer{justify-content:space-between}
+.bar{padding:1.5rem 0 1.15rem;border-bottom:1px solid var(--line)}
+.brand{gap:.65rem;font-size:1.8rem;letter-spacing:-.06em;font-weight:800}
+.brand img{width:1.19em;height:1.19em}
+.bar small,footer,p{color:var(--muted)}
+.bar small{font-size:.875rem}
+a.cta,button[aria-pressed=true]{color:white;background:var(--brand);border-color:transparent}
+.intro{align-items:flex-end;flex-wrap:wrap;gap:1.4rem;margin:2.1rem 0 1.7rem}
+h1,h2,p{margin:0}
+h1{font:500 clamp(2.4rem,4.2vw,4.5rem)/1.07 Georgia,serif;letter-spacing:-.048em}
+.intro p{font-size:clamp(.895rem,1.05vw,1.02rem);max-width:53ch;margin-top:12px}
+.tools,.devices{gap:.5rem;flex-wrap:wrap}
+.devices{background:#e5ebe3;border-radius:16px;padding:4px;gap:2px}
+.devices button{border:0}
+.devices button[aria-pressed=false]{background:transparent}
+.tools select{height:52px;padding-inline:16px 22px;max-width:100%}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,1.8vw,28px)}
+article{display:flex;flex-direction:column;background:#fffefa;min-width:0;border-radius:24px;padding:clamp(12px,1.3vw,20px);border:1px solid #e3e7df;box-shadow:0 6px 24px #26423505}
+.preview{display:block;width:100%;padding:0;overflow:hidden;border-radius:15px;position:relative;background:var(--paper);border:1px solid var(--line)}
+.preview img{display:block;width:100%;height:auto;object-fit:contain;aspect-ratio:8/5}
+.preview span{position:absolute;display:grid;place-items:center;bottom:12px;right:12px;width:42px;height:42px;border-radius:50%;background:#fff;box-shadow:0 2px 10px #303a4421;color:var(--ink)}
+.line{gap:12px;margin:17px 3px 4px;flex-wrap:wrap}
+h2{display:flex;align-items:center;gap:10px;font-size:1.39rem;font-weight:750;letter-spacing:-.04em}
+h2:before{content:"";width:20px;height:20px;border-radius:50%;background:var(--swatch);box-shadow:inset 0 0 0 1px #1e314a10}
+article[data-look=mint]{--swatch:linear-gradient(135deg,#a5ddba 52%,#195448 53%)}
+article[data-look=tempo]{--swatch:linear-gradient(135deg,#b6d2ff 52%,#2453d2 53%)}
+article[data-look=dusk]{--swatch:linear-gradient(135deg,#ffbd93 52%,#44345d 53%)}
+article[data-look=glass]{--swatch:linear-gradient(135deg,#3b3c40 52%,#050506 53%)}
+.line a{font-size:.87rem;font-weight:720;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 11px;color:var(--brand);background:#e5f1e8;border-radius:12px}
+article p{margin:2px 3px 5px;font-size:.9rem;line-height:1.5}
+[data-size=phone]#cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-size=phone] .preview img{aspect-ratio:390/844}
+[data-size=phone] .preview span{bottom:11%;width:35px;height:35px}
+[data-size=phone] .line{margin:12px 0 4px;gap:5px}
+[data-size=phone] .line a{font-size:.81rem;padding:0 8px}
+[data-size=phone] h2 {font-size:1.23rem;gap:7px}
+[data-size=phone] article p {margin-inline:0;font-size:.84rem}
+footer{flex-wrap:wrap;margin-top:2rem;padding-top:1.1rem;border-top:1px solid var(--line);gap:10px;font-size:.86rem}
+footer p{max-width:66ch}
+dialog{background:#fffefa;color:inherit;border:0;border-radius:18px;padding:14px;max-width:96vw;max-height:96dvh;overscroll-behavior:contain}
+dialog::backdrop{background:#0b211bbb}
+body:has(dialog[open]){overflow:hidden}
+.viewer-tools{gap:8px;padding:0 1px 12px;flex-wrap:wrap}
+.viewer-tools button{border:1px solid var(--line);background:transparent;padding:0;min-width:44px}
+.viewer-title{gap:10px;flex:1}
+.viewer-title b{min-width:10ch;overflow-wrap:anywhere;line-height:1.3}
+#large{display:block;max-height:calc(94dvh - 92px);max-width:calc(96vw - 28px);width:auto;height:auto;object-fit:contain;cursor:zoom-in;margin:auto;border-radius:9px}
+#large.full{max-height:none;max-width:none;cursor:zoom-out}
+#zoom{padding:0 12px;font-size:.85rem}
+#screen{overflow:auto;max-height:calc(94dvh - 94px);border-radius:9px}
+@media (hover:hover) {
+ button:hover:not([aria-pressed=true]),.line a:hover{background:#dcece3}
+ a.cta:hover,button[aria-pressed=true]:hover{background:#08483a}
+ .preview:hover span{background:var(--brand);color:white}
+}
+@media(max-width:1120px) {
+ [data-size=phone]#cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-size=phone] .preview{max-width:390px;margin-inline:auto}
+}
+@media(max-width:720px) {
+ body{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+ .bar{padding:1rem 0}
+ .brand{font-size:1.5rem}
+ .bar small{font-size:.75rem}
+ .intro{margin:1.5rem 0 1.15rem;gap:1rem}
+ h1{font-size:clamp(2rem,8vw,2.95rem)}
+ .tools,.devices{width:100%;display:grid;grid-template-columns:1fr}
+ .devices{grid-template-columns:1fr 1fr}
+ .devices button{padding:7px 4px;font-size:.82rem}
+ .tools select{width:100%;font-size:1rem;min-height:46px}
+ #cards{grid-template-columns:minmax(0,1fr)}
+ .line{margin-top:12px}
+ .viewer-tools{display:grid;grid-template-columns:auto auto 1fr auto}
+ .viewer-title{grid-column:1/-1}
+ .viewer-tools a.cta{padding:6px}
+ #large,#screen{max-height:calc(92dvh - 164px)}
+ .viewer-title button{margin-left:auto}
+}
+@media(max-width:580px){[data-size=phone]#cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:370px){.line h2{font-size:1.18rem;gap:5px}.line a{font-size:.8rem;padding:0 8px}.bar small{max-width:13ch;text-align:right}.line{gap:6px}#zoom{padding:0 5px;font-size:.78rem}}
+</style>
+</head>
+<body>
+<header class="bar"><span class="brand"><img src="{{MARK}}" width="34" height="34" alt="">Пара</span><small>Пробный кабинет репетитора</small></header>
+<main>
+ <div class="intro">
+  <div><h1>Четыре стиля «Пары»</h1><p>Сравните один и тот же экран. Нажмите на снимок, чтобы увеличить его, или откройте демо и попробуйте провести урок.</p></div>
+  <div class="tools">
+   <div class="devices" role="group" aria-label="Устройство">
+     <button type="button" aria-pressed="true" data-device="desktop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/></svg>Компьютер</button>
+     <button type="button" aria-pressed="false" data-device="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M11 19h2"/></svg>Телефон</button>
+   </div>
+   <select id="section" aria-label="Раздел кабинета"></select>
+  </div>
+ </div>
+ <div id="cards" data-size="desktop"></div>
+ <noscript>Для сравнения включите JavaScript или откройте файл «Пара — четыре стиля.html» в браузере.</noscript>
+</main>
+<footer><p>В демо нажмите на сердечко, чтобы запомнить свой выбор в этом браузере. Учебные данные и выбор стиля остаются на устройстве.</p><a class="cta" href="Пара — четыре стиля.html">Открыть кабинет</a></footer>
+<dialog id="viewer" aria-labelledby="headline">
+ <div class="viewer-tools">
+  <div class="viewer-title"><b id="headline"></b><button type="button" id="prev" aria-label="Предыдущий стиль"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" id="next" aria-label="Следующий стиль"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+  <button type="button" id="zoom" aria-pressed="false">100 %</button>
+  <a id="open" class="cta">Демо</a>
+  <button type="button" id="close" aria-label="Закрыть"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+ </div>
+ <div id="screen"><img id="large" alt=""></div>
+</dialog>
+<script type="application/json" id="data">{{GALLERY}}</script>
+<script>
+const {themes,screens,shots}=JSON.parse(document.getElementById('data').textContent);
+const el=id=>document.getElementById(id);
+const cards=el('cards'),section=el('section'),viewer=el('viewer'),large=el('large');
+const devices=Array.from(document.querySelectorAll('[data-device]'));
+const getImage=k=>shots[[k,cards.dataset.size,section.value].filter(Boolean).join('-')];
+const getUrl=k=>'Пара — четыре стиля.html?look='+k;
+let current=0;
+screens.forEach(([key,title])=>section.add(new Option(title,key)));
+function setZoom(value){
+ large.classList.toggle('full',value);el('zoom').setAttribute('aria-pressed',String(value));
+ el('zoom').textContent=value?'Уместить':'100 %';el('screen').scrollTo(0,0);
+}
+function display(index){
+ current=(index+themes.length)%themes.length;
+ const [key,title]=themes[current];
+ el('headline').textContent=title+' · '+section.selectedOptions[0].text;
+ large.src=getImage(key);large.alt=el('headline').textContent;
+ el('open').href=getUrl(key);
+ setZoom(false);
+}
+function render(){
+ cards.replaceChildren();
+ themes.forEach(([key,title,description],i)=>{
+   const article=document.createElement('article');
+   article.dataset.look=key;
+   article.innerHTML='<button class="preview" type="button"><img alt=""><span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5M7.5 10.5h6M10.5 7.5v6"/></svg></span></button><div class="line"><h2></h2><a>Открыть демо <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div><p></p>';
+   const local=s=>article.querySelector(s);
+   local('img').src=getImage(key);local('h2').textContent=title;
+   local('p').textContent=description;local('a').href=getUrl(key);
+   local('a').setAttribute('aria-label','Открыть демо · '+title);
+   local('button').setAttribute('aria-label','Увеличить · '+title+' · '+section.selectedOptions[0].text);
+   local('button').onclick=()=>{display(i);viewer.showModal();el('close').focus({preventScroll:true})};
+   cards.append(article);
+ });
+}
+function switchSize(size){
+ cards.dataset.size=size;devices.forEach(i=>i.setAttribute('aria-pressed',String(i.dataset.device===size)));render();
+}
+devices.forEach(i=>i.onclick=()=>switchSize(i.dataset.device));
+section.onchange=render;
+el('prev').onclick=()=>display(current-1);
+el('next').onclick=()=>display(current+1);
+el('zoom').onclick=large.onclick=()=>setZoom(!large.classList.contains('full'));
+el('close').onclick=()=>viewer.close();
+viewer.addEventListener('keydown',e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();display(current+(e.key==='ArrowRight'?1:-1))}
+});
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+switchSize(matchMedia('(max-width:680px)').matches?'phone':'desktop');
+</script>
+<!-- {{LICENSE}} -->
+</body></html>
