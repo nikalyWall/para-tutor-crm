@@ -365,3 +365,55 @@ header.mobile .inline:has(.desk-mobile) {gap:5px}
   .plan-day h2 {font-size:14px}
 }
 
+
+/* Shared attendance in practice and linked family accounts. */
+.attendance {container:attendance / inline-size;min-width:0}
+.att-head,.att-summary,.att-item,.att-request,.att-item strong,.diary-tabs {display:flex;align-items:center;gap:10px}
+.att-head,.att-summary,.att-item {justify-content:space-between}
+.att-head {flex-wrap:wrap}
+.att-head h2 {margin:0}
+.att-head select {width:auto;max-width:100%;min-height:44px;padding:8px 12px;font-size:15px}
+.att-totals {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.att-totals button {flex-direction:column;min-width:0;gap:5px;font-weight:630;line-height:1.35;font-size:13px;padding:13px 3px;text-align:center;color:var(--ink);background:var(--soft);border:1px solid transparent}
+.att-totals b {font-weight:730;font-size:26px;line-height:1.2}
+.attendance .att-totals .selected,.diary-tabs button.selected {background:var(--accent);color:var(--on-accent,#fff)}
+.att-summary {font-weight:700;font-size:15px;flex-wrap:wrap;gap:2px 6px}
+.att-summary .text {font-size:13px;padding:4px;min-height:44px;margin-block:-7px}
+.att-item {padding:15px 0;border-top:1px solid var(--line);font-size:14px;overflow-wrap:anywhere;line-height:1.55}
+.att-item:last-child {padding-bottom:0}
+.att-item strong {font-size:13px;font-weight:700;gap:5px;flex:none;color:var(--muted)}
+.att-item strong[data-status=done],.att-request>svg {color:var(--accent)}
+.att-item strong[data-status=absent] {color:#963e25}
+[data-look=dusk] .att-item strong[data-status=absent] {color:#ffb6b5}
+.att-item strong svg {width:16px;height:16px}
+.att-item small,.att-request small,.attendance>small,.att-requests>small {display:block;font-size:13px;line-height:1.55;color:var(--muted)}
+.att-none {padding:12px 0;color:var(--muted);font-size:14px}
+.att-future summary {display:list-item;cursor:pointer;font-weight:650;font-size:14px;min-height:44px;padding:11px 0;color:var(--accent)}
+.att-more {min-height:44px;width:100%}
+.att-request {overflow-wrap:anywhere}
+.att-request svg {flex:none}
+.assignment-body {white-space:pre-wrap;overflow-wrap:anywhere}
+.try-family>*,.try-family .panel,.family-summary>*,.att-requests,.att-history {min-width:0}
+.try-family .family-summary img {object-fit:contain;flex:none}
+.diary-tabs {flex-wrap:wrap;gap:6px;margin:12px 20px}
+.diary-tabs button,.diary-results button.text {min-height:44px;font-size:13px}
+.diary-tabs button {padding:7px 14px}
+.diary-tabs button:not(.selected) {background:transparent;color:var(--muted)}
+.diary .month b {line-height:1.35;text-align:center}
+.diary .month .round {flex:none}
+.diary .diary-results .att-more {width:calc(100% - 32px);margin:8px 16px 16px}
+@container attendance (max-width:440px) {
+  .att-head select {font-size:16px;width:100%}
+  .att-item {flex-direction:column;align-items:flex-start;gap:6px}
+  .att-totals button {font-size:12px}
+}
+@container attendance (max-width:315px) {
+  .att-totals {grid-template-columns:1fr;gap:4px}
+  .att-totals button {flex-direction:row;justify-content:space-between;padding:8px 14px;min-height:44px;font-size:14px}
+  .att-totals b {font-size:19px;order:1}
+}
+@media (max-width:600px){
+  .diary-tabs {gap:5px;margin:10px 12px}
+  .diary-tabs button {padding:6px 9px;flex:1}
+}
+

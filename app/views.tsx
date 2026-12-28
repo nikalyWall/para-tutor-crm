@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   ChevronRight,
   ChevronLeft,
@@ -28,6 +28,8 @@ import {
   lessonFormat,
   suggestedSlots,
 } from "../lib/shared";
+import { studentDiary } from "../lib/diary";
+import { dateRange } from "../lib/agenda";
 import { balanceTotals, studentDirectory } from "../lib/desk";
 import { Avatar, useApp, Empty, Badge } from "./common";
 import { bookingUrl, personalURL, jumpSection } from "../lib/navigation";
@@ -654,33 +656,40 @@ export function WeekChart({ lessons }: { lessons: Lesson[] }) {
 function StudentCalendar() {
   const { s, show } = useApp();
   const today = local(s.now, s.zone);
-  const [offset, setOffset] = useState(0),
-    [choice, choose] = useState("");
-  const first = today.startOf("week").plus({ weeks: offset });
-  const dates = Array.from({ length: 7 }, (_, i) => first.plus({ days: i }));
-  function shift(n: number) {
-    setOffset(n);
-    choose("week");
+  const [offset,setOffset]=useState(0);
+  const [choice,choose]=useState("");
+  const [kind,pick]=useState<"all"|"upcoming"|"history"|"invites">("all");
+  const [limit,more]=useState(8);
+  const first=today.startOf("week").plus({weeks:offset});
+  const dates=Array.from({length:7},(_,i)=>first.plus({days:i}));
+  function navigate(key:string,step=offset){
+    setOffset(step);choose(key);pick("all");more(8);
   }
-  const byDay = new Map<string, Lesson[]>();
-  for (const lesson of s.lessons) {
-    const key = local(lesson.begins, s.zone).toISODate()!;
-    const items = byDay.get(key) ?? [];
-    items.push(lesson);
-    byDay.set(key, items);
-  }
-  const matching = (date: typeof today) => byDay.get(date.toISODate()!) ?? [];
-  const rows = !choice
-    ? s.lessons
-    : choice === "week"
-      ? dates.flatMap(matching)
-      : matching(local(choice, s.zone));
+  const diary=useMemo(()=>studentDiary(s.lessons,s.me.id,s.now),[s.lessons,s.me.id,s.now]);
+  const byDay=useMemo(()=>{
+    const map=new Map<string,Lesson[]>();
+    const until=first.plus({weeks:1});
+    for(const lesson of diary.all){
+      const stamp=Date.parse(lesson.begins);
+      if(stamp<+first||stamp>=+until)continue;
+      const key=local(lesson.begins,s.zone).toISODate()!;
+      const entries=map.get(key)??[];
+      entries.push(lesson);map.set(key,entries);
+    }
+    for(const entries of map.values())entries.sort((a,b)=>Date.parse(a.begins)-Date.parse(b.begins));
+    return map;
+  },[diary,s.zone,first.toMillis()]);
+  const matching=(date:typeof today)=>byDay.get(date.toISODate()!)??[];
+  const rows=!choice?diary[kind]:choice==="week"?dates.flatMap(matching):byDay.get(choice)??[];
+  const filters=[["all","Все"],["upcoming","Впереди"],["history","История"],["invites","Нужен ответ"]] as const;
+  const dateChoice=choice&&choice!=="week"&&choice>=today.toISODate()! ? choice : "";
+  const availableDay=dateChoice&&s.slots.some(t=>Date.parse(t.start)>Date.parse(s.now)+1800000&&local(t.start,s.zone).toISODate()===dateChoice);
   return (
     <section className="panel list diary" id="diary">
       <div className="spread">
         <h2>
           {!choice
-            ? "Все занятия"
+            ? kind==="all" ? "Все занятия" : filters.find(([id])=>id===kind)?.[1]
             : choice === "week"
               ? "За неделю"
               : local(choice, s.zone).toFormat("d MMMM")}
@@ -688,10 +697,7 @@ function StudentCalendar() {
         {choice && (
           <button
             className="text"
-            onClick={() => {
-              choose("");
-              setOffset(0);
-            }}
+            onClick={()=>navigate("",0)}
           >
             Все занятия
           </button>
@@ -701,18 +707,17 @@ function StudentCalendar() {
         <button
           className="round"
           aria-label="Предыдущая неделя"
-          onClick={() => shift(offset - 1)}
+          onClick={()=>navigate("week",offset-1)}
         >
           <ChevronLeft />
         </button>
         <b>
-          {first.toFormat(first.month === dates[6].month ? "d" : "d MMMM")} –{" "}
-          {dates[6].toFormat("d MMMM yyyy")}
+          {dateRange(dates[0],dates[6])}
         </b>
         <button
           className="round"
           aria-label="Следующая неделя"
-          onClick={() => shift(offset + 1)}
+          onClick={()=>navigate("week",offset+1)}
         >
           <ChevronRight />
         </button>
@@ -727,7 +732,7 @@ function StudentCalendar() {
               aria-label={d.toFormat("cccc, d MMMM") + ", занятий " + count}
               aria-current={d.hasSame(today, "day") ? "date" : undefined}
               aria-pressed={choice === key}
-              onClick={() => choose(choice === key ? "week" : key)}
+              onClick={()=>navigate(choice===key?"week":key)}
             >
               {d.toFormat("ccc")}
               <b>{d.day}</b>
@@ -736,18 +741,21 @@ function StudentCalendar() {
           );
         })}
       </div>
-      <div aria-live="polite">
-        {rows.map((l) => (
-          <LessonRow l={l} key={l.id} date />
-        ))}
-        {!rows.length && (
-          <Empty>
-            Занятий пока нет.{" "}
-            <button className="text" onClick={() => show("book")}>
-              Выбрать время
-            </button>
-          </Empty>
-        )}
+      {!choice&&<div className="diary-tabs" role="group" aria-label="Какие занятия показать">
+        {filters.map(([id,title])=>id!=="invites"||diary.invites.length||kind==="invites"?
+          <button key={id} className={kind===id?"selected":""} aria-pressed={kind===id}
+            onClick={()=>{pick(id);more(8)}}>{title}{id==="invites"&&" · "+diary.invites.length}</button>:null)}
+      </div>}
+      <div className="diary-results">
+        <span className="para-sr" role="status">Занятий в списке · {rows.length}</span>
+        {rows.slice(0,limit).map(l=><LessonRow l={l} key={l.id} date/>)}
+        {rows.length>limit&&<button className="att-more" onClick={()=>more(limit+8)}>Показать ещё {Math.min(8,rows.length-limit)}</button>}
+        {!rows.length&&<Empty>
+          {kind==="invites"?"Все приглашения разобраны.":kind==="history"?"Здесь появятся прошедшие занятия.":"Занятий пока нет."}{" "}
+          {kind!=="history"&&kind!=="invites"&&<button className="text" onClick={()=>show("book",availableDay?dateChoice:"")}>
+            {availableDay?"Записаться на "+local(dateChoice,s.zone).toFormat("d MMMM"):dateChoice?"Выбрать другой день":"Выбрать время"}
+          </button>}
+        </Empty>}
       </div>
     </section>
   );
@@ -822,7 +830,7 @@ export function Student() {
                     <small>{c.name}</small>
                   </div>
                 </div>
-                <p>{c.homework || "Заданий пока нет"}</p>
+                <p className="assignment-body">{c.homework || "Заданий пока нет"}</p>
               </article>
             ))}
             {!s.cards.length && (

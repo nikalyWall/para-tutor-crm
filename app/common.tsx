@@ -276,11 +276,13 @@ export function MeetingField({
   );
 }
 export function Picker({
+  initialDay = "",
   slots,
   zone,
   onPick,
   value,
 }: {
+  initialDay?: string;
   slots: Slot[];
   zone: string;
   onPick: (s: string) => void;
@@ -289,9 +291,9 @@ export function Picker({
   const days = [
     ...new Set(slots.map((x) => local(x.start, zone).toISODate()!)),
   ];
-  const [day, setDay] = useState(""),
-    [page, setPage] = useState(0);
+  const [day, setDay] = useState(initialDay);
   const current = days.includes(day) ? day : days[0];
+  const page = Math.max(0,Math.floor(days.indexOf(current)/5));
   if (!days.length)
     return (
       <Empty>Сейчас нет свободных мест. Проверьте расписание позже.</Empty>
@@ -308,7 +310,6 @@ export function Picker({
             className="round"
             disabled={page === 0}
             onClick={() => {
-              setPage(page - 1);
               setDay(days[(page - 1) * 5]);
               onPick("");
             }}
@@ -321,7 +322,6 @@ export function Picker({
             disabled={(page + 1) * 5 >= days.length}
             aria-label="Позже"
             onClick={() => {
-              setPage(page + 1);
               setDay(days[(page + 1) * 5]);
               onPick("");
             }}

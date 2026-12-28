@@ -21,8 +21,9 @@ import {
   duration,
   type Branding,
   meetingName,
-  type Meeting,
 } from "../lib/shared";
+import { Attendance, FamilyRequests } from "./Attendance";
+import { familyDiary, type DiaryEntry as Entry } from "../lib/diary";
 import { sampleAccess, familyURL } from "../lib/navigation";
 
 type Message = {
@@ -39,18 +40,6 @@ type Conversation = {
   zone: string;
   child: string;
   tutor: string;
-};
-type Entry = {
-  meeting?: Meeting | null;
-  id: string;
-  status: string;
-  subject: string;
-  begins: string;
-  ends: string;
-  fact: number;
-  minutes: number;
-  reply: string;
-  proposal: string;
 };
 type FamilyData = Conversation &
   Omit<Branding, "homework"> & {
@@ -407,15 +396,6 @@ function TeacherThread({ student }: { student: string }) {
   );
 }
 
-function status(l: Entry, now: number) {
-  if (l.status === "done") return "Посещено";
-  if (l.status === "absent") return "Пропуск";
-  if (l.status === "cancel") return "Отменено";
-  if (l.status === "request") return "Заявка";
-  if (Date.parse(l.ends) <= now) return "Ждём отметку";
-  if (Date.parse(l.begins) <= now) return "По расписанию сейчас";
-  return "Запланировано";
-}
 export function Parent() {
   const thread = useThread();
   const { s, error, stamp, refresh } = thread;
@@ -442,15 +422,8 @@ export function Parent() {
       </main>
     );
   const now = Date.parse(s.now);
-  const next = s.lessons
-    .filter((l) => l.status === "planned" && Date.parse(l.ends) > now)
-    .reverse();
-  const history = s.lessons.filter(
-    (l) => l.status !== "request" && !next.includes(l),
-  );
-  const done = history.filter((l) => l.status === "done").length;
-  const missed = history.filter((l) => l.status === "absent").length;
-  const waiting = history.filter((l) => l.status === "planned").length;
+  const {next,history,requests}=familyDiary(s.lessons,s.now);
+  const done=history.filter(l=>l.status==="done").length;
   const fmt = (l: Entry) =>
     local(l.begins, s.zone).toFormat("d MMMM, HH:mm") +
     "–" +
@@ -552,40 +525,8 @@ export function Parent() {
               </small>
             )}
           </section>
-          <section className="panel stack attendance">
-            <h2>Посещаемость</h2>
-            <div className="family-counts">
-              <div>
-                <b>{done}</b>Посещено
-              </div>
-              <div>
-                <b>{missed}</b>Пропущено
-              </div>
-              <div>
-                <b>{waiting}</b>Без отметки
-              </div>
-            </div>
-            <small>
-              Пропуск учитывается только после отметки преподавателя. Отменённые
-              уроки не считаются пропусками.
-            </small>
-            {history.map((l) => (
-              <div key={l.id} className="family-row">
-                <div>
-                  <b>{fmt(l)}</b>
-                  <small>
-                    {l.subject}
-                    {l.meeting && " · " + meetingName(l.meeting)}
-                    {l.status === "done" ? " · " + duration(l.fact) : ""}
-                  </small>
-                </div>
-                <strong data-status={l.status}>{status(l, now)}</strong>
-              </div>
-            ))}
-            {!history.length && (
-              <p>Здесь появятся отметки после первого урока.</p>
-            )}
-          </section>
+          <FamilyRequests requests={requests} zone={s.zone} />
+          <Attendance history={history} zone={s.zone} />
           {next.length > 1 && (
             <section className="panel stack">
               <h2>Дальше по расписанию</h2>
@@ -610,7 +551,7 @@ export function Parent() {
           {s.homework !== undefined && (
             <section className="panel stack">
               <h2>Домашнее задание</h2>
-              <p>{s.homework || "Преподаватель пока не оставил задание."}</p>
+              <p className="assignment-body">{s.homework || "Преподаватель пока не оставил задание."}</p>
             </section>
           )}
         </div>

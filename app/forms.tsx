@@ -93,7 +93,9 @@ export function Modal({ type, id }: { type: string; id: string }) {
   const l = s.lessons.find((x) => x.id === id)!,
     c = s.cards.find((x) => x.student === id);
   const [teacher, setTeacher] = useState(
-    l?.teacher || s.cards[0]?.teacher || "",
+    () => l?.teacher || (type==="book"&&id
+      ? s.slots.find(a=>Date.parse(a.start)>Date.parse(s.now)+1800000 && local(a.start,s.zone).toISODate()===id)?.teacher
+      : "") || s.cards[0]?.teacher || "",
   );
   const now = local(s.now, s.zone),
     p = s.me.info;
@@ -401,6 +403,7 @@ export function Modal({ type, id }: { type: string; id: string }) {
           {["book", "propose"].includes(type) && (
             <Picker
               key={teacher}
+              initialDay={type==="book"?id:""}
               slots={targets}
               zone={s.zone}
               value={time}

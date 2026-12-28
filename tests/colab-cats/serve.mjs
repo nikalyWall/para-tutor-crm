@@ -18,6 +18,7 @@ const pages = {
   crm: "./app/[[...path]]/page",
   account: "./app/account/page",
   about: "./app/about/page",
+  parent: "./app/parent/page",
 };
 for (const [name, entry] of Object.entries(pages)) {
   await build({
@@ -60,6 +61,16 @@ const guest = {
   teacher: state.me,
   slots: state.slots,
   signedIn: false,
+};
+const pupil = studentView(state, "p0");
+// Family data deliberately contains neither places nor a full learner record.
+const family = {
+  lessons: pupil.lessons.map(({id,begins,ends,minutes,status,reply,fact,subject,proposal,meeting}) =>
+    ({id,begins,ends,minutes,status,reply,fact,subject,proposal,meeting})),
+  now: state.now, zone: state.zone, subject: state.me.info.subject,
+  brand: "Пара", theme: "sea", child: pupil.me.name, tutor: state.me.name,
+  messages: [], feedback: "", updated: null,
+  homework: "Повторить материал прошлого урока",
 };
 const cssFiles = [
   "styles",
@@ -115,6 +126,7 @@ const server = createServer(async (req, res) => {
       for await (const chunk of req) body += chunk;
       const { action, profile } = JSON.parse(body);
       const json = (data) => send("application/json", JSON.stringify(data));
+      if (action === "familyState") return json(family);
       if (action === "public") return json(guest);
       if (action === "state")
         return json(
@@ -138,7 +150,7 @@ const server = createServer(async (req, res) => {
     }
     if (!["GET", "HEAD"].includes(req.method))
       return send("text/plain", "", 405);
-    if (["/crm.js", "/account.js", "/about.js"].includes(path))
+    if (["/crm.js", "/account.js", "/about.js", "/parent.js"].includes(path))
       return send(types[".js"], readFileSync(dest + path));
     if (path === "/crm.css") return send("text/css", css);
     if (path === "/about.css")
@@ -149,7 +161,7 @@ const server = createServer(async (req, res) => {
     if (file.startsWith(base + sep) && types[extname(file)] && existsSync(file))
       return send(types[extname(file)], readFileSync(file));
     if (extname(file)) return send("text/plain", "", 404);
-    const entry = ["/account", "/about"].includes(path) ? path.slice(1) : "crm";
+    const entry = ["/account", "/about", "/parent"].includes(path) ? path.slice(1) : "crm";
     send(types[".html"], page(entry));
   } catch (e) {
     console.error(e.message);

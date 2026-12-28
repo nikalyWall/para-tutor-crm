@@ -22,6 +22,8 @@ import { Kitten } from "../app/kitten";
 import type { ComponentType } from "react";
 import type { StudioProps } from "./Studio";
 import { Finder } from "../app/Finder";
+import { Attendance, FamilyRequests } from "../app/Attendance";
+import { familyDiary } from "../lib/diary";
 import { Modal } from "../app/forms";
 import {
   Today,
@@ -221,62 +223,38 @@ function TrialCard({
 }
 type Handler = (action: string, data?: Data, note?: string) => Promise<any>;
 function Family({ s }: { s: State }) {
-  const c = s.cards[0],
-    done = s.lessons.filter((l) => l.status === "done"),
-    next = s.lessons.find((l) => l.status === "planned" && l.begins > s.now);
-  const last = done.at(-1);
-  return (
-    <section className="try-family">
-      <div className="panel stack">
+  const c=s.cards[0];
+  const {next,history,requests}=familyDiary(s.lessons,s.now);
+  const last=history.find(l=>l.status==="done");
+  const current=next[0];
+  const stamp=(date:string)=>local(date,s.zone).toFormat("ccc, d MMMM в HH:mm");
+  return <section className="try-family">
+    <div className="stack">
+      <section className="panel stack family-summary">
         <div className="spread">
           <h2>Как идут занятия</h2>
           <img src="/bloom.webp" width="70" height="70" alt="" />
         </div>
-        <p>
-          {last
-            ? "Последний урок прошёл " +
-              local(last.begins).toFormat("d MMMM") +
-              " и длился " +
-              duration(last.fact).replaceAll(" ", "\u00a0") +
-              "."
-            : "Здесь появится итог первого проведённого урока."}
-        </p>
+        <p>{last?"Последний урок прошёл "+local(last.begins,s.zone).toFormat("d MMMM")+" и длился "+duration(last.fact).replaceAll(" ","\u00a0")+".":"Здесь появится итог первого проведённого урока."}</p>
         <div className="hint">
-          <b>Следующая встреча</b>
-          <p>
-            {next
-              ? local(next.begins).toFormat("ccc, d MMMM в HH:mm") +
-                " · " +
-                next.subject +
-                " · " +
-                lessonFormat(next)
-              : "Пока не назначена"}
-          </p>
+          <b>{current&&Date.parse(current.begins)<=Date.parse(s.now)?"Урок идёт":"Следующая встреча"}</b>
+          <p>{current?stamp(current.begins)+" · "+current.subject+" · "+lessonFormat(current):"Пока не назначена"}</p>
+          {current?.proposal&&<p>Предложен перенос на {stamp(current.proposal)}. Время пока не изменилось.</p>}
         </div>
+        {next.length>1&&<details className="att-future">
+          <summary>Дальше по расписанию · {next.length-1}</summary>
+          {next.slice(1).map(l=><div key={l.id} className="att-item">
+            <div><b>{stamp(l.begins)}</b><small>{l.subject} · {lessonFormat(l)} · {duration(l.minutes)}</small></div>
+          </div>)}
+        </details>}
         <h3>Что потренировать дома</h3>
-        <p>{c.homework || "Репетитор пока не задал домашнюю работу."}</p>
-      </div>
-      <div className="panel stack">
-        <h2>Дневник</h2>
-        {done
-          .slice()
-          .reverse()
-          .map((l) => (
-            <div className="spread" key={l.id}>
-              <span>
-                {local(l.begins).toFormat("d MMMM")} · {lessonFormat(l)}
-              </span>
-              <b>{duration(l.fact)}</b>
-            </div>
-          ))}
-        {!done.length && <p>Проведённых занятий пока нет.</p>}
-        <small>
-          Родителю видны занятия и домашнее задание. Личные заметки репетитора
-          остаются в его кабинете.
-        </small>
-      </div>
-    </section>
-  );
+        <p className="assignment-body">{c.homework||"Репетитор пока не задал домашнюю работу."}</p>
+        <small>Личные заметки репетитора остаются в его кабинете.</small>
+      </section>
+      <FamilyRequests requests={requests} zone={s.zone}/>
+    </div>
+    <Attendance history={history} zone={s.zone}/>
+  </section>;
 }
 function Feedback({ passed }: { passed: number }) {
   const [score, setScore] = useState(""),
