@@ -321,14 +321,22 @@ function Feedback({ passed }: { passed: number }) {
   );
 }
 export function Practice({ Studio }: { Studio?: ComponentType<StudioProps> } = {}) {
-  const cache = Studio ? "para-looks-v1" : "para-practice-v1";
+  const landing = Studio && document.documentElement.dataset.landingRole;
+  const completedExample = landing && document.documentElement.dataset.lesson === "done";
+  const cache = landing ? (completedExample ? "para-landing-done-v1" : "para-landing-v1") : Studio ? "para-looks-v1" : "para-practice-v1";
   const [trial, put] = useState<RunState | null>(() => {
     const saved = enter(cache);
     if (saved || !Studio) return saved;
     const data = startDay(0,undefined,true);
-    return { data, record: { subject: 0, day: local(data.now).toISODate()!, events: [], showcase:true } };
+    const events: Session["events"] = completedExample
+      ? [{ action: "done", fields: { id: "lesson-0", version: 1, fact: 60 } }]
+      : [];
+    if (events.length) change(data, events[0]);
+    return { data, record: { subject: 0, day: local(data.now).toISODate()!, events, showcase:true } };
   }),
-    [mode, modeTo] = useState("today"),
+    [mode, modeTo] = useState<string>(
+      landing === "student" || landing === "family" ? landing : "today"
+    ),
     [finishSeen, setFinishSeen] = useState(false),
     [who, select] = useState("p0");
   const [modal, open] = useState({ type: "", id: "" }),
