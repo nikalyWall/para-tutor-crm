@@ -84,7 +84,7 @@ const checkCache = async () => {
   });
   assert.deepEqual(
     entries.map((c) => c.key),
-    ["para-static-v12"],
+    ["para-static-v13"],
   );
   const paths = entries[0].paths;
   assert(

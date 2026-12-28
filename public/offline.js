@@ -1,5 +1,7 @@
 const retry = document.querySelector("button");
+let resumeTimer;
 async function reconnect() {
+  clearTimeout(resumeTimer);
   if (retry.disabled) return;
   retry.disabled = true;
   const status = document.querySelector('[role="status"]');
@@ -22,7 +24,16 @@ async function reconnect() {
     clearTimeout(timeout);
   }
 }
-window.addEventListener("online", reconnect);
+// The page can receive "online" before its service worker can fetch the
+// original navigation. Let the connection settle before reloading via the
+// worker. A manual retry stays immediate, even during that short interval.
+window.addEventListener("online", () => {
+  clearTimeout(resumeTimer);
+  resumeTimer = setTimeout(() => {
+    if (navigator.onLine) reconnect();
+  }, 350);
+});
+window.addEventListener("offline", () => clearTimeout(resumeTimer));
 retry.addEventListener("click", reconnect);
 
 const cat = document.querySelector('img[data-mood="offline"]');

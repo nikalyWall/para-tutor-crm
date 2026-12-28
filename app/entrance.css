@@ -205,6 +205,23 @@ html:not([data-kit]) .entrance {
   color: #21523e;
   padding: 0;
 }
+/* Keep the walking cat and its pause button in the first landscape view. */
+@media (min-width: 771px) and (max-height: 540px) {
+  .entrance .login .cover:has(.kitten) {
+    justify-content: flex-start;
+    padding-block: 4dvh;
+    gap: 3dvh;
+  }
+  .entrance .login .cover-title {
+    font-size: clamp(32px, 10dvh, 48px);
+    margin-top: 0;
+  }
+  .entrance .login .cover .kitten {
+    flex: none;
+    width: min(91%, 80dvh);
+    margin: 0 auto;
+  }
+}
 @media (hover: hover) {
   .cover .kitten-toggle:hover {
     background: #fffcf5;

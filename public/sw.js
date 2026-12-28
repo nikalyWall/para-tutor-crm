@@ -1,4 +1,4 @@
-const name = "para-static-v12";
+const name = "para-static-v13";
 const animations = [
   "/cat-offline-live.webp",
   "/cat-happy-live.webp",
@@ -60,6 +60,7 @@ self.addEventListener("activate", (e) =>
         "para-static-v9",
         "para-static-v10",
         "para-static-v11",
+        "para-static-v12",
       ].map((v) => caches.delete(v)),
     ).then(() => self.clients.claim()),
   ),
