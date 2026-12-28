@@ -287,7 +287,7 @@ function StudioDay({look}:{look:Look}){
 export function Studio(props:StudioProps){
  const {page,show,go}=useApp();
  const t=props.teacher;
- const [look,setLook]=useState<Look>(()=>looks.find(([key])=>new URLSearchParams(location.search).get("look")===key)?.[0]||(document.documentElement.dataset.entry==="glass"?"glass":readFavorite())||"mint");
+ const [look,setLook]=useState<Look>(()=>looks.find(([key])=>new URLSearchParams(location.search).get("look")===key)?.[0]||looks.find(([key])=>key===document.documentElement.dataset.landingLook)?.[0]||(document.documentElement.dataset.entry==="glass"?"glass":readFavorite())||"mint");
  const teacher=page!=="student"&&page!=="family";
  const who=teacher?"today":page;
  useFinderShortcut(teacher,()=>show("finder"));
