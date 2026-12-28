@@ -5,8 +5,8 @@ const origin = (key: string) =>
   remote
     ? "https://para-tutor-" + key + ".vercel.app"
     : key === "demo"
-      ? "http://127.0.0.1:8765"
-      : "http://" + key + ".localhost:8765";
+      ? "http://127.0.0.1:8865"
+      : "http://" + key + ".localhost:8865";
 const ios = devices["iPhone 13"];
 const selector = ".install-sheet[open]";
 async function main() {

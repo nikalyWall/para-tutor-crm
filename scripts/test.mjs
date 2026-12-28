@@ -7,17 +7,17 @@ const e2e = process.argv.includes("--browser");
 const env = {
   ...process.env,
   CRM_TEST: "1",
-  SITE_URL: "http://127.0.0.1:8766",
+  SITE_URL: "http://127.0.0.1:8866",
 };
 if (
   env.LOCAL_DEMO !== "1" ||
   env.BOT_TOKEN ||
-  !env.DATABASE_URL?.includes("@127.0.0.1:54322/")
+  !env.DATABASE_URL?.includes("@127.0.0.1:55322/")
 )
   throw Error("Тесты только с локальной Supabase без BOT_TOKEN");
 const guard = createServer();
 await new Promise((ok, fail) =>
-  guard.on("error", fail).listen(8766, "127.0.0.1", ok),
+  guard.on("error", fail).listen(8866, "127.0.0.1", ok),
 );
 const opts = { stdio: "inherit", env };
 execFileSync("tsx", ["scripts/seed.ts", "--fresh-test"], opts);
@@ -33,7 +33,7 @@ else
         "-H",
         "127.0.0.1",
         "-p",
-        "8766",
+        "8866",
       ],
       opts,
     );

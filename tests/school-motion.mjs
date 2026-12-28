@@ -9,7 +9,7 @@ try {
   });
   const base = process.argv.includes("--cloud")
     ? "https://para-tutor-demo.vercel.app"
-    : "http://127.0.0.1:8765";
+    : "http://127.0.0.1:8865";
   await p.goto(base + "/about");
   await p.waitForSelector(".guest-art [data-walking=true]");
   for (const [role, id] of [

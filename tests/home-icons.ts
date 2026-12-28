@@ -6,8 +6,8 @@ const origin = (key: string) =>
   live
     ? "https://para-tutor-" + key + ".vercel.app"
     : key === "demo"
-      ? "http://127.0.0.1:8765"
-      : "http://" + key + ".localhost:8765";
+      ? "http://127.0.0.1:8865"
+      : "http://" + key + ".localhost:8865";
 async function main() {
   const b = await chromium.launch({ channel: "chrome" });
   try {

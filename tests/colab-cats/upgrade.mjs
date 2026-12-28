@@ -11,7 +11,7 @@ try {
   page.setDefaultTimeout(10000);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  const site = "http://site.localhost:8765";
+  const site = "http://site.localhost:8865";
   await page.goto(site + "/offline.html");
   await page.evaluate(async () => {
     const old = await caches.open("para-static-v12");

@@ -9,8 +9,8 @@ for (const port of process.argv.slice(2)) {
       detached: true,
       env: {
         ...process.env,
-        ...(port === "8766"
-          ? { SITE_URL: "http://127.0.0.1:8766", CRM_TEST: "1" }
+        ...(port === "8866"
+          ? { SITE_URL: "http://127.0.0.1:8866", CRM_TEST: "1" }
           : {}),
       },
       stdio: ["ignore", log, log],

@@ -45,7 +45,7 @@ async function main() {
     console.log(name + ": 20 widths, no overflow");
   }
   try {
-    await p.goto("http://127.0.0.1:8765/profiles?demo=1");
+    await p.goto("http://127.0.0.1:8865/profiles?demo=1");
     await p.locator(".account").first().waitFor();
     await resize(p, "login");
     await p.getByRole("button", { name: /Максим Соколов/ }).click();
@@ -82,7 +82,7 @@ async function main() {
       "Day filter, week paging, sections, bill disclosure, booking and Escape OK",
     );
     const teacher = await ctx.newPage();
-    await teacher.goto("http://127.0.0.1:8765/profiles?demo=1");
+    await teacher.goto("http://127.0.0.1:8865/profiles?demo=1");
     await teacher.getByRole("button", { name: /Анна Белова/ }).tap();
     await teacher.locator(".teacher-day").waitFor();
     await resize(teacher, "tutor");
@@ -94,14 +94,14 @@ async function main() {
     await bars.nth(1).locator(".tip").waitFor({ state: "hidden" });
     for (const url of ["/schedule", "/requests", "/ledger", "/"]) {
       await teacher.locator('.tutor-jump a[href="' + url + '"]').tap();
-      await teacher.waitForURL("http://teacher.localhost:8765" + url);
+      await teacher.waitForURL("http://teacher.localhost:8865" + url);
       await teacher
         .locator('.tutor-jump a[href="' + url + '"][aria-current="page"]')
         .waitFor();
     }
     console.log("Teacher chart and mobile tab bar OK");
     const site = await ctx.newPage();
-    await site.goto("http://site.localhost:8765/");
+    await site.goto("http://site.localhost:8865/");
     await site.locator(".days button").first().waitFor();
     await resize(site, "booking");
     await site.locator(".times button").first().click();

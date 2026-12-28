@@ -1,5 +1,5 @@
 // Rebuild the vertical walkthrough from the working page and its spoken cues.
-// Run on the project host with the current demo running on 8765 and FFMPEG set.
+// Run on the project host with the current demo running on 8865 and FFMPEG set.
 import { chromium, devices } from "playwright";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -16,7 +16,7 @@ try {
     reducedMotion: "reduce",
     locale: "ru-RU",
   });
-  await p.goto("http://127.0.0.1:8765/demo");
+  await p.goto("http://127.0.0.1:8865/demo");
   await p.locator(".try-example>div:not([inert]) .try-paper").waitFor();
   await p.locator(".try-listen").click();
   await p.waitForFunction(

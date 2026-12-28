@@ -34,13 +34,13 @@ export async function pilotSession(send: Send) {
   ok(
     ["postgres:", "postgresql:"].includes(local.protocol) &&
       local.hostname === "127.0.0.1" &&
-      local.port === "54322" &&
+      local.port === "55322" &&
       local.pathname === "/postgres" &&
       !local.search,
   );
   const pool = new Pool({
     host: "127.0.0.1",
-    port: 54322,
+    port: 55322,
     database: "postgres",
     user: decodeURIComponent(local.username),
     password: decodeURIComponent(local.password),

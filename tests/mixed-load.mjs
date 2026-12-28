@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { request } from "playwright";
-const hub = "http://127.0.0.1:8765",
-  teacher = "http://teacher.localhost:8765",
-  site = "http://site.localhost:8765";
+const hub = "http://127.0.0.1:8865",
+  teacher = "http://teacher.localhost:8865",
+  site = "http://site.localhost:8865";
 const times = [],
   sessions = [],
   errors = [];

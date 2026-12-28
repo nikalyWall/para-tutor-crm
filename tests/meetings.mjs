@@ -2,8 +2,8 @@ import { chromium, request } from "playwright";
 import { randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import assert from "node:assert/strict";
-const hub = "http://127.0.0.1:8765",
-  host = (role) => "http://" + role + ".localhost:8765";
+const hub = "http://127.0.0.1:8865",
+  host = (role) => "http://" + role + ".localhost:8865";
 const api = await request.newContext({ timeout: 15000 });
 const post = async (origin, action, params = {}) => {
   const response = await api.post(origin + "/api", {

@@ -6,8 +6,8 @@ const origin = (role: string) =>
   live
     ? "https://para-tutor-" + role + ".vercel.app"
     : role === "demo"
-      ? "http://127.0.0.1:8765"
-      : "http://" + role + ".localhost:8765";
+      ? "http://127.0.0.1:8865"
+      : "http://" + role + ".localhost:8865";
 const profiles = [
   {
     role: "student",

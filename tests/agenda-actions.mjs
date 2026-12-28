@@ -53,7 +53,7 @@ async function run(look,device){
   });
   try{
     await page.clock.setFixedTime(new Date("2026-12-28T07:20:00Z"));
-    await page.goto(web?"http://teacher.localhost:8765/schedule":url+"?look="+look);
+    await page.goto(web?"http://teacher.localhost:8865/schedule":url+"?look="+look);
     if(!web)await tab("Расписание");
     await el(".plan-event").first().waitFor();
     assert.equal(await el(".plan-strip button").count(),7);

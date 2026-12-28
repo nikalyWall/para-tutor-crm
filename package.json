@@ -3,9 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack -H 127.0.0.1 -p 8765",
+    "dev": "next dev --webpack -H 127.0.0.1 -p 8865",
     "build": "next build --webpack",
-    "start": "next start -H 127.0.0.1 -p 8765",
+    "start": "next start -H 127.0.0.1 -p 8865",
     "seed": "tsx scripts/seed.ts",
     "typecheck": "tsc --noEmit",
     "test": "node scripts/test.mjs",
