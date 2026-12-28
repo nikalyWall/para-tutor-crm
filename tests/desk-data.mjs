@@ -10,7 +10,7 @@ await build({
  stdin:{contents:'export * from "./lib/desk";export * from "./practice/session";export {cost,cents,local} from "./lib/shared";',resolveDir:process.cwd()},
  platform:"node",bundle:true,format:"cjs",outfile:out+"/desk-logic.cjs",
 });
-const {studentDirectory,searchLessons,balanceTotals,settledLessons,matchesSearch,asCsv,startDay,restore,change,recordAction,cost,cents,local}=createRequire(import.meta.url)(out+"/desk-logic.cjs");
+const {studentDirectory,searchLessons,lessonIndex,balanceTotals,settledLessons,matchesSearch,asCsv,startDay,restore,change,recordAction,cost,cents,local}=createRequire(import.meta.url)(out+"/desk-logic.cjs");
 const report=[];
 const test=(key,fn)=>{fn();report.push(key);console.log("OK",key)};
 const day=()=>startDay(0,"2026-12-28",true);
@@ -74,6 +74,42 @@ test("correct order across timezone offsets and calendar year",()=>{
  assert.equal(studentDirectory(s)[0].next.id,"one");
  assert.deepEqual(searchLessons(s,"макс").map(l=>l.id),["one","two","old"]);
  assert.equal(local(s.lessons[1].begins,s.zone).toISODate(),"2027-01-01");
+});
+test("search local days, time, Russian month and teacher-only status",()=>{
+ const s=day(),find=lessonIndex(s);
+ assert.equal(find("сегодня").results.length,4);
+ assert.equal(find("завтра").target,"2026-12-29");
+ assert.equal(find("послезавтра").target,"2026-12-30");
+ assert.equal(find("вчера").results.length,1);
+ for(const q of ["завтра в 16:00","29.12.2026 16:00","29 декабря максим","вторник заявка","2026-12-29 16:00"]){
+   assert.deepEqual(find(q).results.map(l=>l.id),["lesson-4"],q);
+ }
+ assert.equal(find("сегодня 9:00").results[0].id,"lesson-0");
+ assert.equal(find("без отметки").results[0].id,"lesson-0");
+ assert.equal(find("январь").results.length,3);
+ assert.equal(find("1 января").target,"2027-01-01");
+ assert.equal(find(" 28 ДЕКАБРЯ, 2026 ").target,"2026-12-28");
+ assert.equal(find("29.12.2027").results.length,0);
+ assert.equal(find("29.12.2027").target,"2027-12-29");
+ assert.equal(find("отклонена").results.length,0);
+});
+test("date search accepts leap years, excludes invalid dates and phone numbers",()=>{
+ const find=lessonIndex(day());
+ assert.equal(find("29.02").target,"2028-02-29");
+ for(const q of ["31.04","2027-02-29","1.13","12.00","00.00","0 января","29.02.2027","+79001234567"]){
+   assert.equal(find(q).target,"",q);
+   assert.equal(find(q).results.length,0,q);
+ }
+});
+test("search is local to the teacher during year rollover",()=>{
+ const s=day();
+ s.now="2026-12-31T17:10:00Z";s.zone="Asia/Yekaterinburg";
+ s.lessons=[{...s.lessons[0],begins:"2026-12-31T19:05:00Z",ends:"2026-12-31T20:05:00Z"}];
+ const find=lessonIndex(s);
+ assert.equal(find("сегодня").results.length,0);
+ assert.equal(find("завтра 0:05").results.length,1);
+ assert.equal(find("01.01.2027 00:05").results.length,1);
+ assert.equal(find("31.12.2026").results.length,0);
 });
 test("currency and CSV round trips",()=>{
  assert.equal(cost(120000,45),90000);

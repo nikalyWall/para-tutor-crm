@@ -220,7 +220,7 @@ export function Modal({ type, id }: { type: string; id: string }) {
                 name="start"
                 value={next ? dt(next.start) : manual ? id + "T" + p.from : undefined}
               />
-              {manual && !preview.length && <small>Подставлено начало рабочего дня. Выберите время и проверьте его перед записью.</small>}
+              {manual && !preview.length && <small>{id < local(s.now,s.zone).toISODate()! ? "Этот день уже прошёл. Выберите будущую дату и время." : "Подставлено начало рабочего дня. Выберите время и проверьте его перед записью."}</small>}
               {dateError && <p className="error" role="alert">{dateError}</p>}
               <div className="two">
                 <Field

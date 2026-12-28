@@ -334,3 +334,11 @@
  [data-look="glass"] .try-app :is(.panel,.plan-log,.plan-free,dialog) {box-shadow:inset 0 0 0 1px #898990}
 }
 
+
+[data-look="glass"] .try-app dialog .finder .find-clear {background:transparent}
+[data-look="glass"] .try-app dialog .finder .find-clear svg {background:var(--muted);color:#101012;border-radius:50%;width:18px;height:18px;padding:3px;stroke-width:3}
+[data-look="glass"] .try-app dialog .finder .find-shortcuts button {border-radius:16px}
+[data-look="glass"] .try-app dialog .finder .find-results {padding-bottom:max(6px,env(safe-area-inset-bottom))}
+@media (max-width:480px) {
+  [data-look="glass"] .try-app .find-shortcuts span {max-width:6em}
+}

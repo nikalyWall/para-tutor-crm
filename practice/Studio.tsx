@@ -198,7 +198,7 @@ function Agenda(){
   <WeekStrip value={selected} onChange={setDate}/>
   <div role="status" className="para-sr">{date.toFormat("d MMMM")} · уроков и заявок — {items.length}</div>
   <Timeline items={items} day={selected}/>
-  <button type="button" className="studio-link" onClick={()=>go("week")}>Всё расписание <ArrowRight/></button>
+  <button type="button" className="studio-link" onClick={()=>go("week",isToday?"":selected)}>Всё расписание <ArrowRight/></button>
  </section>
 }
 

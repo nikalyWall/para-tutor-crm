@@ -20,11 +20,46 @@
 .query-field button.round {position:absolute;right:3px;min-height:44px;width:44px;background:transparent}
 .desk-search {justify-content:flex-start;gap:10px;min-width:44px;min-height:44px;padding:8px 13px;color:var(--muted);font-weight:550}
 .desk-search kbd {font:600 12px/1.5 "Manrope Variable",system-ui,sans-serif;white-space:nowrap;margin-left:auto;border:1px solid var(--line);border-radius:6px;padding:0 6px}
-.finder {display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+/* Only results scroll, so the query and close control stay within reach. */
+dialog[open]:has(.finder) {display:flex;flex-direction:column;max-height:min(740px,90dvh)}
+dialog[open]:has(.finder) > .stack {min-height:0}
+dialog:has(.finder) > .stack > .spread {flex:none}
+dialog:has(.finder) .round {min-width:44px;min-height:44px}
+.finder {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr);min-height:130px;gap:12px}
+.finder > small {font-size:13px;line-height:1.45}
+.find-results {overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px;min-height:0;scroll-padding-block:6px;padding:3px}
+.find-results > * {flex:none}
+.find-results button {min-height:44px}
+.find-results h3 {display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.find-results h3 small {font-size:12px;font-weight:550;color:var(--muted)}
+.finder .find-more {width:100%;margin-top:3px}
+.finder .find-date {text-align:left;justify-content:flex-start;padding:12px;line-height:1.4;gap:10px}
+.find-date span {flex:1}
+.find-date svg {flex:none}
+.finder :is(button,input):focus-visible {outline:3px solid var(--focus,var(--accent));outline-offset:0}
+.find-results time {font-variant-numeric:tabular-nums}
+.find-results .roster-empty {padding:3px 0}
+.finder .roster-empty p {margin-block:4px 10px}
+@media (hover:hover) {
+ .finder .find-row:hover {background:var(--soft)}
+}
+@media (max-width:380px) {
+ .finder .query-field input {padding-inline:36px 44px}
+ .finder .query-field>svg {left:10px;width:18px}
+ .finder button.find-row {gap:8px;padding-inline:2px;font-size:14px}
+ .finder .find-row>svg:first-child {margin-inline:4px}
+}
+@media (max-height:500px) {
+ dialog:has(.finder) > .stack,.finder {gap:8px}
+ .finder .roster-empty img {width:80px}
+}
+@media (forced-colors:active) {
+ .finder :is(input,button):focus-visible {outline-color:Highlight}
+}
 .finder > small {color:var(--muted)}
 .finder h3 {font-size:14px;margin:2px 0 6px}
 .finder section {min-width:0}
-.find-shortcuts {gap:6px;flex-wrap:wrap}
+.find-shortcuts {gap:6px;flex-wrap:wrap;align-items:stretch}
 .find-shortcuts button {flex:1;padding:8px;min-height:44px;font-size:13px}
 .find-shortcuts svg,.find-row svg {flex:none}
 .find-row {gap:12px;text-align:left;width:100%;border:0;background:transparent;min-height:58px;padding:8px 6px}
@@ -38,7 +73,7 @@
 .roster-empty img {width:min(150px,60%);height:auto;display:block;margin:auto}
 @media (max-width:480px) {
  .find-shortcuts {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
- .find-shortcuts button {flex-direction:column;font-size:12px;padding:10px 4px;overflow-wrap:anywhere}
+ .find-shortcuts button {flex-direction:column;font-size:12px;padding:10px 4px;overflow-wrap:anywhere;text-wrap:balance;line-height:1.35;gap:6px}
 }
 
 nav .desk-sidebar kbd {font:600 12px/1.6 "Manrope Variable",system-ui,sans-serif;margin-left:auto;border:1px solid currentColor;border-radius:6px;opacity:.82;padding:0 6px}

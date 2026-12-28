@@ -48,7 +48,7 @@ export const App = createContext<{
   s: State;
   run: Run;
   show: (type: string, id?: string) => void;
-  go: (page: string) => void;
+  go: (page: string, day?: string) => void;
   page: string;
   busy: boolean;
   connectionNotice?: ReactNode;
@@ -187,8 +187,16 @@ export function Dialog({
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const el = ref.current!;
+    const opener = document.activeElement;
     el.showModal();
-    return () => el.close();
+    return () => {
+      el.close();
+      // React may detach the dialog before the browser can restore its opener.
+      if (opener instanceof HTMLElement && opener.isConnected &&
+          document.activeElement === document.body && !document.querySelector("dialog[open]")) {
+        opener.focus({preventScroll:true});
+      }
+    };
   }, []);
   return (
     <dialog

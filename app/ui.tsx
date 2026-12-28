@@ -35,6 +35,7 @@ import {
 import { App, Brand, Avatar, Data, Login, Public, Status, uid } from "./common";
 import { TeacherFamily } from "./family";
 import { EmotionCat } from "./EmotionCat";
+import { useScheduleSelection } from "./Schedule";
 import { Finder, SearchKeys, useFinderShortcut } from "./Finder";
 import { RoleStart } from "./roles";
 import { KitMenu } from "./personal";
@@ -119,12 +120,17 @@ export default function CRM() {
       delete root.dataset.kit;
     };
   }, [s?.personal?.theme, s?.personal?.brand, s?.personal?.subject]);
+  const calendar = useScheduleSelection();
   function show(type: string, id = "") {
+    if (type === "create" && !id && tab === "week" && calendar.selected) {
+      id = calendar.selected;
+    }
     fail("");
     open({ type, id });
     toggle(false);
   }
-  function go(p: string) {
+  function go(p: string, day = "") {
+    if (p === "week") calendar.openDay(day);
     show("");
     const next = pagePath(p);
     if (location.pathname !== next)
@@ -138,6 +144,7 @@ export default function CRM() {
   );
   useEffect(() => {
     function restore() {
+      if (pageAt(location.pathname) === "week") calendar.openDay();
       goTo(pageAt(location.pathname));
       open({ type: "", id: "" });
       fail("");
@@ -700,7 +707,7 @@ export default function CRM() {
               <Student />
             )
           ) : page === "week" ? (
-            <Schedule />
+            <Schedule key={calendar.navigation} calendar={calendar} />
           ) : page === "requests" ? (
             <Requests />
           ) : page === "students" ? (

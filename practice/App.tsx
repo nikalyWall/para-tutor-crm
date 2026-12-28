@@ -21,6 +21,7 @@ import { EmotionCat } from "../app/EmotionCat";
 import { Kitten } from "../app/kitten";
 import type { ComponentType } from "react";
 import type { StudioProps } from "./Studio";
+import { useScheduleSelection } from "../app/Schedule";
 import { Finder } from "../app/Finder";
 import { Attendance, FamilyRequests } from "../app/Attendance";
 import { familyDiary } from "../lib/diary";
@@ -354,11 +355,16 @@ export function Practice({ Studio }: { Studio?: ComponentType<StudioProps> } = {
       setMemory(true);
     }
   }
+  const calendar = useScheduleSelection();
   function show(type: string, id = "") {
+    if (type === "create" && !id && mode === "week" && calendar.selected) {
+      id = calendar.selected;
+    }
     fail("");
     open({ type, id });
   }
-  function go(to: string) {
+  function go(to: string, day = "") {
+    if (to === "week") calendar.openDay(day);
     notify("");
     if (to === "settings") {
       show("hours");
@@ -496,7 +502,7 @@ export function Practice({ Studio }: { Studio?: ComponentType<StudioProps> } = {
         {mode === "today" ? (
           <Today />
         ) : mode === "week" ? (
-          <Schedule />
+          <Schedule key={calendar.navigation} calendar={calendar} />
         ) : mode === "requests" ? (
           <Requests />
         ) : mode === "students" ? (

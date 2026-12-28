@@ -1,4 +1,4 @@
-import type { Card, Lesson, State } from "./shared";
+import { local, labels, type Card, type Lesson, type State } from "./shared";
 
 export const byStart = (a: Lesson, b: Lesson) =>
   Date.parse(a.begins) - Date.parse(b.begins);
@@ -59,12 +59,100 @@ export function studentDirectory(state: State): StudentEntry[] {
   return [...map.values()];
 }
 
+// Calendar terms stay separate from phone digits and from personal notes.
+// Sort once per snapshot. Formatting local dates lazily keeps name searches cheap.
+const months = [
+  "январь января", "февраль февраля", "март марта", "апрель апреля",
+  "май мая", "июнь июня", "июль июля", "август августа",
+  "сентябрь сентября", "октябрь октября", "ноябрь ноября", "декабрь декабря",
+];
+const weekdays = ["понедельник", "вторник", "среда", "четверг", "пятница", "суббота", "воскресенье"];
+const pad = (n: number) => String(n).padStart(2, "0");
+const monthOf = (word: string) => months.findIndex(m => m.split(" ").includes(word)) + 1;
+const numericDate = /^(\d{1,2})[./](\d{1,2})(?:[./](\d{4}))?$/;
+const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+const time = /^(\d{1,2}):(\d{2})$/;
+
+export function lessonIndex(s: State) {
+  const now = Date.parse(s.now);
+  const today = local(s.now, s.zone).startOf("day");
+  const relative = new Map(
+    ["вчера", "сегодня", "завтра", "послезавтра"].map((word,i) =>
+      [word, today.plus({days:i-1}).toISODate()!] as const)
+  );
+  const formatter = new Intl.DateTimeFormat("ru-RU", {
+    timeZone:s.zone, weekday:"long", day:"2-digit", month:"2-digit", year:"numeric",
+    hour:"2-digit", minute:"2-digit", hourCycle:"h23",
+  });
+  const calendar = new Map<number, {key:string,clock:string,weekday:string}>();
+  function stamp(begin:number) {
+    let v = calendar.get(begin);
+    if (!v) {
+      const {year, month, day, hour, minute, weekday} = Object.fromEntries(
+        formatter.formatToParts(begin).map(p=>[p.type,p.value])
+      );
+      v = {key:year+"-"+month+"-"+day,clock:hour+":"+minute,weekday};
+      calendar.set(begin,v);
+    }
+    return v;
+  }
+  const rows = s.lessons.filter(l=>l.teacher===s.me.id && onCalendar(l))
+    .map(lesson=>{
+      const past=Date.parse(lesson.ends)<=now;
+      const status = lesson.status==="planned" && past ? "Без отметки"
+        : labels[lesson.status] + (lesson.status==="planned"?" "+(labels[lesson.reply]||""):"");
+      return {lesson,begin:Date.parse(lesson.begins),past,text:normalizeSearch(
+        [lesson.sname,lesson.subject,status].join(" ")
+      )};
+    }).filter(row=>Number.isFinite(row.begin))
+    .sort((a,b)=>Number(a.past)-Number(b.past) || (a.past?-1:1)*(a.begin-b.begin));
+
+  function find(query:string) {
+    const clean = normalizeSearch(query).replace(/[,]+/g," ").trim();
+    const parts = clean.split(/\s+/).filter(Boolean);
+    let date = "", month = "", day = "", year = "", clock = "";
+    const words:string[] = [];
+    for (let i=0;i<parts.length;i++) {
+      const word=parts[i], numeric=word.match(numericDate), hm=word.match(time);
+      if ((word==="в"&&time.test(parts[i+1])) || (word==="на"&&relative.has(parts[i+1]))) continue;
+      if (relative.has(word)) date=relative.get(word)!;
+      else if (isoDate.test(word)) date=word;
+      else if (numeric) {
+        day=pad(+numeric[1]);month=pad(+numeric[2]);year=numeric[3]||"";
+      } else if (hm) clock=pad(+hm[1])+":"+hm[2];
+      else if (/^\d{1,2}$/.test(word) && monthOf(parts[i+1])) day=pad(+word);
+      else if (monthOf(word)) month=pad(monthOf(word));
+      else if (/^\d{4}$/.test(word) && month) year=word;
+      else words.push(word);
+    }
+    const explicit = date || (year && day && month ? [year,month,day].join("-") : "");
+    const results=rows.filter(({begin,text})=>{
+      if(!date&&!month&&!clock&&!words.length)return true;
+      if(words.some(w=>!text.includes(w) && !(w.length>=3 && weekdays.some(d=>d.startsWith(w)) && stamp(begin).weekday.startsWith(w))))return false;
+      if(!date&&!month&&!clock)return true;
+      const v=stamp(begin);
+      return (!explicit||v.key===explicit) && (!month||v.key.slice(5,7)===month)
+       && (!day||v.key.slice(8)===day) && (!year||v.key.slice(0,4)===year) && (!clock||v.clock===clock);
+    }).map(r=>r.lesson);
+    let target="";
+    if (!words.length && (explicit || (day && month))) {
+      // For a date without a year prefer the first matching lesson. Otherwise
+      // choose its next occurrence, including 29 February. Display the full year.
+      if(explicit) target=explicit;
+      else if(results.length) target=local(results[0].begins,s.zone).toISODate()!;
+      else for(let y=today.year;y<=today.year+8;y++){
+        const key=[y,month,day].join("-");
+        if(key>=today.toISODate()! && local(key,s.zone).isValid){target=key;break}
+      }
+    }
+    if (target && (!local(target,s.zone).isValid || target.startsWith("0000"))) target="";
+    return {results,target};
+  }
+  return find;
+}
+
 export function searchLessons(s:State, query:string) {
-  return s.lessons.filter(l=>l.teacher===s.me.id && onCalendar(l) && matchesSearch(query,l.sname+" "+l.subject))
-    .sort((a,b)=>{
-      const pastA = Date.parse(a.ends) <= Date.parse(s.now), pastB = Date.parse(b.ends) <= Date.parse(s.now);
-      return Number(pastA)-Number(pastB) || (pastA ? -1 : 1)*byStart(a,b);
-    });
+  return lessonIndex(s)(query).results;
 }
 
 export function balanceTotals(rows: StudentEntry[]) {

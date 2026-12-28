@@ -71,11 +71,23 @@ function StartTimes({day,open,toggle}:{day:AgendaDay;open:boolean;toggle:()=>voi
   );
 }
 
-export function Schedule() {
-  const {s,show}=useApp();
-  const today=local(s.now,s.zone).startOf("day");
+// The heading, quick search and calendar share a single selected day.
+export function useScheduleSelection() {
   const [selected,select]=useState("");
   const [week,mode]=useState(true);
+  const [navigation,jump]=useState(0);
+  const openDay=(day="")=>{
+    select(day);
+    mode(!day);
+    jump(n=>n+1);
+  };
+  return {selected,select,week,mode,navigation,openDay};
+}
+
+export function Schedule({calendar}:{calendar:ReturnType<typeof useScheduleSelection>}) {
+  const {s,show}=useApp();
+  const today=local(s.now,s.zone).startOf("day");
+  const {selected,select,week,mode}=calendar;
   const [picking,setPicking]=useState(false);
   const [showTimes,toggleTimes]=useState(false);
   const anchor=selected||today.toISODate()!;
